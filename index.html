@@ -106,45 +106,6 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
     </nav>
   </div>
 
-  <section aria-labelledby="whatH">
-    <h2 id="whatH" data-i="whatH">What Pico does</h2>
-    <p class="section-note" data-i="whatNote">Three simple checks, in plain words — before you pay or sign anything.</p>
-
-    <a class="row" id="rowAgent" href="chat.html?intent=licence">
-      <span class="num">01</span>
-      <span>
-        <h3 data-i="r1h">Verify the person</h3>
-        <p data-i="r1p">Seller says “licensed, sign today, extra rebate”? Pico walks you through the Insurance Authority’s official register and flags the warning signs — rebates, mainland signing, pressure — before money moves.</p>
-        <span class="go" data-i="r1go">Check a seller →</span>
-      </span>
-    </a>
-
-    <a class="row" id="rowDoc" href="chat.html?intent=policy">
-      <span class="num">02</span>
-      <span>
-        <h3 data-i="r2h">Check your own document</h3>
-        <p data-i="r2p">Upload your policy PDF or a photo. Pico reads it on your phone and explains the figures that matter — guaranteed vs non-guaranteed, surrender value, exclusions — with page citations.</p>
-        <span class="go" data-i="r2go">Upload &amp; ask →</span>
-      </span>
-    </a>
-
-    <a class="row" id="rowClinic" href="clinics.html">
-      <span class="num">03</span>
-      <span>
-        <h3 data-i="r3h">Navigate clinics &amp; cards</h3>
-        <p data-i="r3p">Which hospital, which clinic, does your medical card work there, direct billing or pay first? Start with the map of Hong Kong hospitals and clinic chains.</p>
-        <span class="go" data-i="r3go">Open the clinic map →</span>
-      </span>
-    </a>
-  </section>
-
-  <section aria-labelledby="exH">
-    <h2 id="exH" data-i="exH">How a check sounds</h2>
-    <div class="example">
-      <p class="q" data-i="exQ">“Seller says he’s licensed, licence IA12345, extra rebate if I sign today.”</p>
-      <p class="a" data-i="exA">Let’s check him together — two minutes, on the official register. <span class="flag">Red flag already:</span> rebates are illegal in Hong Kong insurance, and signing must happen in Hong Kong. Screenshot the register result and I’ll read it with you.</p>
-    </div>
-  </section>
 </main>
 
 <div class="trust">
@@ -288,11 +249,8 @@ function applyLang(lang) {
   // Carry the chosen language into chat / clinics / licence check.
   document.getElementById('ctaChat').href = 'chat.html?intent=ask&lang=' + lang;
   document.getElementById('ctaPolicy').href = 'chat.html?intent=policy&lang=' + lang;
-  document.getElementById('rowDoc').href = 'chat.html?intent=policy&lang=' + lang;
   document.getElementById('ctaAgent').href = 'chat.html?intent=licence&lang=' + lang;
-  document.getElementById('rowAgent').href = 'chat.html?intent=licence&lang=' + lang;
   document.getElementById('ctaClinics').href = 'clinics.html?lang=' + lang;
-  document.getElementById('rowClinic').href = 'clinics.html?lang=' + lang;
   try { localStorage.setItem('lumioLandingLang', lang); } catch (_) {}
 }
 
