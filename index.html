@@ -59,6 +59,15 @@
   #policyBar button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:8px 14px;min-height:44px;font-size:12px;cursor:pointer;flex:none}
   .srcchip{display:inline-block;border:1px solid var(--border);background:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--muted-foreground);margin:2px 4px 0 0}
   .srcchip.policy{border-color:#FDBA74;background:#FFF7ED;color:#9A3412}
+  .filethumb{display:block;max-width:240px;max-height:220px;width:auto;height:auto;border-radius:12px;margin-bottom:8px}
+  .filecard{display:flex;gap:12px;align-items:center}
+  .filecard .fic{font-size:30px;line-height:1}
+  .filecard .fname{font-weight:600;word-break:break-all}
+  .filecard .fmeta{font-size:12px;opacity:.75}
+  @keyframes dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+  .analysing .adots span{animation:dots 1.2s infinite}
+  .analysing .adots span:nth-child(2){animation-delay:.2s}
+  .analysing .adots span:nth-child(3){animation-delay:.4s}
   @media(max-width:520px){.starters{grid-template-columns:1fr}.msg{max-width:94%}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -78,8 +87,8 @@
 <div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
 <div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
 <form class="composer" id="form"><div class="inner">
-  <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF" title="Upload policy PDF">📎</button>
-  <input type="file" id="policyFile" accept="application/pdf,.pdf" hidden>
+  <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF or image" title="Upload policy PDF or image">📎</button>
+  <input type="file" id="policyFile" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
   <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
   <button type="submit" class="send" aria-label="Send">↑</button>
 </div></form>
@@ -192,15 +201,15 @@ const STRINGS = {
     newChat: 'New chat', placeholder: 'Ask about insurance…',
     intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (📎) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
     disclaimer: 'Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.',
-    tagline: 'Ask Señor Pico · Hong Kong insurance, explained plainly', trustH: 'Ask Señor Pico. Hong Kong insurance, in plain language.', badges: ['🔒 Policy PDF stays on your phone','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.',
+    tagline: 'Ask Señor Pico · Hong Kong insurance, explained plainly', trustH: 'Ask Señor Pico. Hong Kong insurance, in plain language.', badges: ['🔒 Policy file stays on your phone','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.',
     uploadTitle: 'Upload policy PDF',
-    piiWarning: 'Before uploading: do not upload ID/passport pages. The PDF stays on your device; only the relevant pages\u2019 text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
+    piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
-    remove: 'Remove', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
-    scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Photo/scan reading is coming later.)',
+    greet: '¡Hola! I\u2019m Señor Pico 🌶️ Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap 📎 to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe. 🌶️', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
-    noInfo: 'I do not have enough verified information on that specific point.<br><br>Try asking about a specific cover — VHIS, helper, travel, home, car, life, or critical illness.<br><br>Education only. Always confirm with your insurer.',
+    noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (📎) and ask me about it directly.<br><br>Education only. Always confirm with your insurer.',
     basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
     chips: [
       ['Helper', 'Is employees compensation insurance required for a helper?'],
@@ -222,7 +231,7 @@ const STRINGS = {
     uploadTitle: '上載保單 PDF',
     piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
-    remove: '移除', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    greet: '¡Hola! 我係 Señor Pico 🌶️ 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 📎 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', policyRemoved: '保單已移除，其文字已從本次對話清除。',
     scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
@@ -248,7 +257,7 @@ const STRINGS = {
     uploadTitle: '上传保单 PDF',
     piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
-    remove: '移除', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    greet: '¡Hola! 我是 Señor Pico 🌶️ 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 📎 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', policyRemoved: '保单已移除，其文字已从本次对话清除。',
     scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
     pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
     tooBig: '文件太大（上限 25MB／150 页）。',
@@ -579,6 +588,21 @@ function retrievePolicy(q, n) {
   scored.sort(function(a, b) { return b.s - a.s; });
   return scored.slice(0, n);
 }
+const SUMMARY_INTENT = /analy[sz]e|summar|overview|important details|key (points|details|facts)|main points|what is (this|my) (document|policy|file)|tell me about (this|my) (document|policy)|分析|總結|总结|摘要|重點|重点|重要(資料|资料|內容|内容|詳情|详情)|講下呢份|讲下这份/i;
+function summaryChunks() {
+  if (!policyDoc || !policyDoc.chunks.length) return [];
+  const picked = [], seen = new Set();
+  // First chunk of each page (titles/headings live there), capped at 6 pages.
+  policyDoc.chunks.forEach(function(c) {
+    if (picked.length < 6 && !seen.has(c.page)) { seen.add(c.page); picked.push(c); }
+  });
+  // Then most figure-rich remaining chunks, up to 8 total.
+  const rest = policyDoc.chunks.filter(function(c) { return picked.indexOf(c) === -1; })
+    .map(function(c) { return { c: c, n: (c.text.match(/\d[\d,.%]*/g) || []).length }; })
+    .sort(function(a, b) { return b.n - a.n; });
+  for (let i = 0; i < rest.length && picked.length < 8; i++) picked.push(rest[i].c);
+  return picked.sort(function(a, b) { return a.page - b.page; });
+}
 function clearPolicy(silent) {
   policyDoc = null;
   document.getElementById('policyBar').style.display = 'none';
@@ -586,10 +610,24 @@ function clearPolicy(silent) {
   if (!silent) add(T().policyRemoved, 'bot', false);
 }
 
+let lastSmalltalk = false;
+function smalltalkReply(q) {
+  const t = q.trim().toLowerCase().replace(/[!！。.,，~\s]+$/g, '');
+  if (/^(hi+|hello|hey+|hola|yo|good (morning|afternoon|evening)|你好|您好|哈囉|哈啰|早晨|早上好|下午好|晚上好|在嗎|在吗)$/.test(t)) return T().greet;
+  if (/^(thanks|thank you|thx|多謝|多谢|謝謝|谢谢|唔該|唔该|感恩)$/.test(t)) return T().thanksReply;
+  if (/^(bye|goodbye|see you|再見|再见|拜拜)$/.test(t)) return T().bye;
+  if (/who are you|what are you|what can you do|你係邊個|你是谁|你是什麼|你是什么|你能做|你可以做|介紹下你|介绍一下你/.test(t)) return T().whoami;
+  return null;
+}
 async function ask(q) {
+  lastSmalltalk = false;
+  const st = smalltalkReply(q);
+  if (st) { lastSmalltalk = true; history.push({ role:'user', content:q }, { role:'assistant', content: st }); if (history.length > MAX_TURNS*2) history.splice(0, history.length - MAX_TURNS*2); return escapeHTML(st); }
   const rq = expandQuery(retrievalQuery(q));
-  const matches = retrieveCompound(rq, 8);
-  const policyChunks = retrievePolicy(q, 6);
+  const isSummary = !!(policyDoc && SUMMARY_INTENT.test(q));
+  const matches = isSummary ? [] : retrieveCompound(rq, 8);
+  let policyChunks = isSummary ? summaryChunks() : retrievePolicy(q, 6);
+  if (policyDoc && !policyChunks.length) policyChunks = summaryChunks();
   const absThreshold = rq.trim().split(/\s+/).filter(Boolean).length <= 2 ? 1 : 2;
   const kbOk = matches.length && matches[0].s >= absThreshold;
   if (!kbOk && !policyChunks.length) {
@@ -599,7 +637,19 @@ async function ask(q) {
     return msg;
   }
 
-  const messages = [{ role: 'system', content: buildSystem(kbOk ? matches : [], policyChunks) }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
+  // Proxy rejects any message >8000 chars — cap system context with headroom.
+  // Drop lowest-ranked KB entries first, then trim policy chunk text.
+  let kbItems = kbOk ? matches.slice() : [];
+  let sysContent = buildSystem(kbItems, policyChunks);
+  while (sysContent.length > 7400 && kbItems.length > 1) { kbItems.pop(); sysContent = buildSystem(kbItems, policyChunks); }
+  if (sysContent.length > 7400 && policyChunks.length) {
+    const over = sysContent.length - 7400;
+    const per = Math.ceil(over / policyChunks.length) + 20;
+    policyChunks = policyChunks.map(function(c) { return { page: c.page, text: c.text.slice(0, Math.max(200, c.text.length - per)) }; });
+    sysContent = buildSystem(kbItems, policyChunks);
+  }
+  if (sysContent.length > 7400) sysContent = sysContent.slice(0, 7400);
+  const messages = [{ role: 'system', content: sysContent }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
 
   let res;
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -627,7 +677,7 @@ async function ask(q) {
     const pages = Array.from(new Set(policyChunks.map(function(c) { return c.page; }))).sort(function(a, b) { return a - b; });
     chips += '<span class="srcchip policy">📄 ' + escapeHTML(T().yourPolicy) + ' p.' + pages.join(', p.') + '</span>';
   }
-  if (kbOk) chips += '<span class="srcchip">📘 ' + escapeHTML(T().generalGuide) + ': ' + escapeHTML(sourcesFor(matches)) + '</span>';
+  if (kbItems.length) chips += '<span class="srcchip">📘 ' + escapeHTML(T().generalGuide) + ': ' + escapeHTML(sourcesFor(kbItems)) + '</span>';
   return formatAnswer(plain) + (chips ? '<div class="meta">' + chips + '</div>' : '');
 }
 
@@ -682,25 +732,71 @@ document.getElementById('uploadBtn').onclick = function() {
   document.getElementById('policyFile').click();
 };
 document.getElementById('removePolicyBtn').onclick = function() { clearPolicy(false); };
+
+function fmtSize(n) { return n > 1048576 ? (n/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB'; }
+function addFileBubble(file, isImage) {
+  const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
+  if (isImage) {
+    const url = URL.createObjectURL(file);
+    return add('<img class="filethumb" src="' + url + '" alt="">' +
+      '<div class="filecard"><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
+      '<div class="fmeta">' + fmtSize(file.size) + '</div></div></div>', 'user', true);
+  }
+  return add('<div class="filecard"><span class="fic">📄</span><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
+    '<div class="fmeta">PDF · ' + fmtSize(file.size) + '</div></div></div>', 'user', true);
+}
+let tesseractLoading = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!tesseractLoading) tesseractLoading = new Promise(function(resolve, reject) {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js';
+    sc.onload = resolve; sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+  return tesseractLoading;
+}
+async function extractImage(file, onProgress) {
+  if (file.size > 25 * 1024 * 1024) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  await loadTesseract();
+  const res = await Tesseract.recognize(file, 'eng+chi_tra+chi_sim', {
+    logger: function(m) { if (m.status === 'recognizing text' && onProgress) onProgress(Math.round(m.progress * 100)); }
+  });
+  const text = (res.data.text || '').trim();
+  return { name: file.name, pages: 1, chunks: chunkPageText(1, text), totalChars: text.replace(/\s/g, '').length, isImage: true };
+}
 document.getElementById('policyFile').onchange = async function() {
   const file = this.files && this.files[0];
+  this.value = '';
   if (!file) return;
-  const loading = add('…', 'bot', false);
+  const isImage = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  if (!isImage && !isPdf) { add(T().unsupported, 'bot', false); return; }
+  addFileBubble(file, isImage);
+  const loading = add('<span class="analysing">' + escapeHTML(isImage ? T().analysingImage : T().analysing) +
+    ' <span class="adots"><span>.</span><span>.</span><span>.</span></span> <span class="apct"></span></span>', 'bot', true);
+  const bubble = loading.querySelector('.bubble');
   try {
-    const doc = await extractPolicy(file);
-    if (doc.totalChars < 200 || doc.totalChars / Math.max(doc.pages, 1) < 50) {
+    const doc = isImage
+      ? await extractImage(file, function(pct) { const el = bubble.querySelector('.apct'); if (el) el.textContent = pct + '%'; })
+      : await extractPolicy(file);
+    if (doc.totalChars < 200 || (!isImage && doc.totalChars / Math.max(doc.pages, 1) < 50)) {
       policyDoc = null;
-      loading.querySelector('.bubble').textContent = T().scanned;
-      this.value = '';
+      bubble.textContent = isImage ? T().ocrFail : T().scanned;
       return;
     }
     policyDoc = doc;
     document.getElementById('policyInfo').textContent = T().policyLoaded(doc.name, doc.pages);
     document.getElementById('policyBar').style.display = 'block';
-    loading.querySelector('.bubble').textContent = T().policyLoaded(doc.name, doc.pages);
+    const ans = await ask(T().summaryQ);
+    bubble.innerHTML = ans;
+    if (!lastSmalltalk) attachFeedback(bubble, T().summaryQ);
+    thread.scrollTop = thread.scrollHeight;
   } catch (err) {
-    loading.querySelector('.bubble').textContent = (err && err.code === 'tooBig') ? T().tooBig : T().pdfError;
-    this.value = '';
+    console.error('Lumio document failed:', err);
+    bubble.textContent = (err && err.code === 'tooBig') ? T().tooBig
+      : isImage ? T().ocrFail
+      : (policyDoc ? classifyError(err) : T().pdfError);
   }
 };
 applyLang('en');
@@ -708,6 +804,7 @@ applyLang('en');
 function classifyError(err) {
   const msg = (err && err.message) || String(err);
   if (/Failed to fetch|NetworkError|TypeError/i.test(msg)) return 'Connection problem. Check your internet and try again.';
+  if (/400|invalid message/i.test(msg)) return 'That question with this document was too much at once. Try asking about a specific part — e.g. cover, premium, exclusions, or a page number.';
   if (/429|rate limit/i.test(msg)) return 'Too many requests. Try again in a moment.';
   if (/401|403|unauthor/i.test(msg)) return 'Service temporarily unavailable.';
   if (/500|502|503|504/i.test(msg)) return 'The service is having trouble. Try again shortly.';
@@ -764,8 +861,9 @@ form.onsubmit = async function(e) {
       hint.innerHTML = 'Try a different angle — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong>, <strong>critical illness</strong>.';
       bubble.appendChild(hint);
     }
-    attachFeedback(bubble, q);
+    if (!lastSmalltalk) attachFeedback(bubble, q);
   } catch (err) {
+    console.error('Lumio ask failed:', err);
     loading.querySelector('.bubble').textContent = classifyError(err);
   }
 };

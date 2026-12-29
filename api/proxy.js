@@ -68,7 +68,7 @@ export default async function handler(request, response) {
       body: JSON.stringify({
         model: 'deepseek-chat',
         messages: [
-          { role: 'system', content: SYSTEM_RULES + '\n\nInformation:\n' + context.replace(/^You are Lumio[\s\S]*?Information:\n/, '') },
+          { role: 'system', content: SYSTEM_RULES + '\n\nInformation:\n' + context.replace(/^You are [\s\S]*?Information:\n/, '') },
           ...clean
         ],
         temperature: 0.2,
