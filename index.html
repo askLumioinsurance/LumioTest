@@ -144,6 +144,13 @@
   .bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
   #thread{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
   .badge{letter-spacing:.01em}
+
+  .fxbox{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:9px 11px;background:var(--muted,#faf7f9)}
+  .fxbox label{font-size:12.5px;font-weight:700;color:var(--primary,#51033D)}
+  .fxrow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .fxrow input{width:110px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;font-size:16px}
+  .fxout{font-size:14px;font-weight:600}
+  .fxnote{font-size:11px;color:var(--muted-foreground);margin-top:4px}
 </style>
 </head>
 <body>
@@ -935,15 +942,54 @@ function bindChips() {
     };
   });
 }
+
+/* ===== FX mini-tool (free no-key API: Frankfurter / ECB rates) ===== */
+const FX_LABELS = {
+  en:{t:'Premium in your currency',hkd:'HK$',note:'Indicative ECB rate via Frankfurter — your bank/insurer rate will differ.'},
+  tc:{t:'保費換算',hkd:'港幣',note:'歐洲央行參考匯率（Frankfurter）— 銀行／保險公司匯率會有差異。'},
+  sc:{t:'保费换算',hkd:'港币',note:'欧洲央行参考汇率（Frankfurter）— 银行／保险公司汇率会有差异。'}
+};
+let fxRates = null;
+function fxHTML(){
+  const L = FX_LABELS[currentLang]||FX_LABELS.en;
+  return '<div class="fxbox"><label for="fxAmt">' + L.t + '</label>' +
+    '<div class="fxrow"><span>' + L.hkd + '</span><input id="fxAmt" type="number" inputmode="decimal" value="10000" min="0">' +
+    '<span class="fxout" id="fxOut">…</span></div><div class="fxnote" id="fxNote">' + L.note + '</div></div>';
+}
+function fxRender(){
+  const out=document.getElementById('fxOut'), amt=document.getElementById('fxAmt');
+  if(!out||!amt) return;
+  if(!fxRates){ out.textContent='—'; return; }
+  const v=parseFloat(amt.value)||0;
+  const fmt=function(n){return n.toLocaleString(undefined,{maximumFractionDigits:0});};
+  out.textContent='≈ ¥' + fmt(v*fxRates.CNY) + ' · US$' + fmt(v*fxRates.USD);
+  const note=document.getElementById('fxNote');
+  if(note && fxRates.date) note.textContent=(FX_LABELS[currentLang]||FX_LABELS.en).note+' ('+fxRates.date+')';
+}
+function fxInit(){
+  const amt=document.getElementById('fxAmt');
+  if(amt) amt.addEventListener('input',fxRender);
+  try{
+    const cached=JSON.parse(localStorage.getItem('lumioFx')||'null');
+    if(cached && Date.now()-cached.ts<12*3600*1000){ fxRates=cached; fxRender(); return; }
+  }catch(e){}
+  fetch('https://api.frankfurter.dev/v1/latest?base=HKD&symbols=CNY,USD')
+    .then(function(r){return r.json();})
+    .then(function(d){ fxRates={CNY:d.rates.CNY,USD:d.rates.USD,date:d.date,ts:Date.now()};
+      try{localStorage.setItem('lumioFx',JSON.stringify(fxRates));}catch(e){}
+      fxRender(); })
+    .catch(function(){ fxRender(); });
+}
 function renderIntro() {
   const chips = T().chips.map(function(c) {
     return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
   }).join('');
   const badges = (T().badges||[]).map(function(b) { return '<span class="badge">' + escapeHTML(b) + '</span>'; }).join('');
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="trustcard rise"><h1>' + escapeHTML(T().trustH||'Lumio') + '</h1><p>' + escapeHTML(T().intro) + '</p>' +
-    '<div class="trust">' + badges + '</div>' +
+    '<div class="trust">' + badges + '</div>' + fxHTML() +
     '<div class="starters rise2">' + chips + '</div></div></div>';
   bindChips();
+  fxInit();
 }
 function applyLang(lang) {
   currentLang = lang;
