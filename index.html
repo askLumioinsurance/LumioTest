@@ -53,6 +53,10 @@
   button.upload{background:#fff;border:1px solid var(--border);width:48px;height:48px;min-height:48px;border-radius:50%;cursor:pointer;font-size:18px;flex:none;animation:breathe 3.2s ease-in-out infinite}
   button.upload:hover{border-color:var(--primary)}
   .note{font-size:11.5px;color:var(--muted-foreground);text-align:center;padding:0 16px 10px;max-width:720px;margin:0 auto;line-height:1.5}
+  .history-divider{align-self:center;text-align:center;color:var(--muted-foreground);font-size:12px;line-height:1.6;padding:4px 10px;max-width:92%}
+  .history-divider .hd-line{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary)}
+  .history-divider .hd-line::before,.history-divider .hd-line::after{content:'';flex:1;border-top:1px solid var(--border)}
+  .history-divider button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font:inherit;font-size:12px;margin-top:4px}
   .timestamp{font-size:11px;color:var(--muted,#888);margin-top:4px;padding:0 6px}.msg.user .timestamp{text-align:right}.meta{font-size:11px;color:var(--muted-foreground);margin-top:8px}
   .fb{display:flex;gap:6px;margin-top:10px;align-items:center}
   .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;padding:4px 12px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
@@ -252,7 +256,7 @@ const STRINGS = {
     uploadTitle: 'Upload policy PDF',
     piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
-    greet: '¡Hola! I\u2019m Señor Pico 🌶️ Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap 📎 to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe. 🌶️', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    greet: '¡Hola! I\u2019m Señor Pico 🌶️ Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap 📎 to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe. 🌶️', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: '📄 Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: '🔒 Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
     scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
@@ -278,7 +282,7 @@ const STRINGS = {
     uploadTitle: '上載保單 PDF',
     piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
-    greet: '¡Hola! 我係 Señor Pico 🌶️ 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 📎 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    greet: '¡Hola! 我係 Señor Pico 🌶️ 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 📎 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '📄 已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '🔒 為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
     scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
@@ -304,7 +308,7 @@ const STRINGS = {
     uploadTitle: '上传保单 PDF',
     piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
-    greet: '¡Hola! 我是 Señor Pico 🌶️ 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 📎 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    greet: '¡Hola! 我是 Señor Pico 🌶️ 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 📎 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '📄 已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '🔒 为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
     scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
     pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
     tooBig: '文件太大（上限 25MB／150 页）。',
@@ -546,7 +550,57 @@ const form = document.getElementById('form');
 const input = document.getElementById('input');
 const thread = document.getElementById('thread');
 
-function add(content, role, isHTML) {
+/* ===== Chat history persistence (device-only) =====
+   Messages + timestamps + language are saved in localStorage so the chat
+   survives reload / PWA relaunch. Policy document text and image data are
+   NEVER stored: uploads and policy answers are saved only as privacy
+   placeholders. New chat clears the saved history. */
+const CHAT_KEY = 'lumioChatHistory.v1';
+const CHAT_CAP = 200;            // max stored messages
+const CHAT_MAX_BYTES = 800000;   // size guard (~0.8MB of JSON)
+const CHAT_MAX_MSG = 12000;      // per-message char cap
+function chatLoad() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null');
+    if (!v || !Array.isArray(v.messages)) return null;
+    return v;
+  } catch (_) { return null; }
+}
+function chatSaveAll(messages) {
+  let msgs = messages.slice(-CHAT_CAP);
+  try {
+    let json = JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs });
+    while (json.length > CHAT_MAX_BYTES && msgs.length > 1) {
+      msgs = msgs.slice(Math.ceil(msgs.length / 4));
+      json = JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs });
+    }
+    localStorage.setItem(CHAT_KEY, json);
+  } catch (_) {
+    // Quota: drop the oldest half and retry once; never break the chat.
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs.slice(-Math.ceil(msgs.length / 2)) }));
+    } catch (__) {}
+  }
+}
+function saveMessage(content, role, isHTML, kind) {
+  const saved = chatLoad();
+  const messages = saved ? saved.messages : [];
+  messages.push({ role: role, html: !!isHTML, kind: kind || 'msg',
+    content: String(content).slice(0, CHAT_MAX_MSG), lang: currentLang, t: Date.now() });
+  chatSaveAll(messages);
+}
+function clearSavedChat() {
+  try { localStorage.removeItem(CHAT_KEY); } catch (_) {}
+}
+function fmtMsgTime(t) {
+  const d = new Date(t);
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString()
+    ? time
+    : d.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ' + time;
+}
+function add(content, role, isHTML, opts) {
+  opts = opts || {};
   const d = document.createElement('div');
   d.className = 'msg ' + role;
   const bubble = document.createElement('div');
@@ -556,11 +610,46 @@ function add(content, role, isHTML) {
   d.appendChild(bubble);
   const ts = document.createElement('div');
   ts.className = 'timestamp';
-  ts.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  const when = opts.t || Date.now();
+  ts.textContent = fmtMsgTime(when);
+  ts.title = new Date(when).toLocaleString();
   d.appendChild(ts);
   thread.appendChild(d);
-  thread.scrollTop = thread.scrollHeight;
+  if (!opts.noScroll) thread.scrollTop = thread.scrollHeight;
+  if (!opts.noSave) saveMessage(content, role, isHTML, opts.kind);
   return d;
+}
+function restoreChat() {
+  const saved = chatLoad();
+  if (!saved || !saved.messages.length) return false;
+  const introEl = thread.querySelector('.intro');
+  if (introEl) introEl.classList.add('collapsed');
+  const last = saved.messages[saved.messages.length - 1];
+  const dateStr = new Date(last.t || Date.now()).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+  const divider = document.createElement('div');
+  divider.className = 'history-divider';
+  divider.innerHTML = '<div class="hd-line"><span>' + escapeHTML(T().historyRestored || 'Previous chat restored') +
+    ' · ' + escapeHTML(dateStr) + '</span></div><div>' +
+    escapeHTML(T().historyNote || 'Saved on this device only · documents are not saved') + '</div>';
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.textContent = '🗑 ' + (T().clearHistory || 'Clear saved chat');
+  clearBtn.onclick = function() { document.getElementById('resetBtn').click(); };
+  divider.appendChild(clearBtn);
+  thread.appendChild(divider);
+  saved.messages.slice(-CHAT_CAP).forEach(function(m) {
+    if (!m || (m.role !== 'user' && m.role !== 'bot')) return;
+    // Defence in depth: never render stored blob/data image payloads.
+    const content = String(m.content || '').replace(/<img[^>]*>/gi, '');
+    add(content, m.role, !!m.html, { noSave: true, noScroll: true, t: m.t });
+    if (m.kind !== 'document' && m.kind !== 'policy-answer') {
+      const plain = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (plain) history.push({ role: m.role === 'user' ? 'user' : 'assistant', content: plain.slice(0, 4000) });
+    }
+  });
+  if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+  thread.scrollTop = thread.scrollHeight;
+  return true;
 }
 
 
@@ -656,7 +745,7 @@ function clearPolicy(silent) {
   policyDoc = null;
   document.getElementById('policyBar').style.display = 'none';
   document.getElementById('policyFile').value = '';
-  if (!silent) add(T().policyRemoved, 'bot', false);
+  if (!silent) add(T().policyRemoved, 'bot', false, { noSave: true });
 }
 
 
@@ -816,12 +905,17 @@ function applyLang(lang) {
   document.getElementById('removePolicyBtn').textContent = T().remove;
   if (typeof refreshInstallHint === 'function') refreshInstallHint();
   if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
-  if (!history.length) renderIntro();
+  if (!history.length && !thread.querySelector('.history-divider') && thread.querySelectorAll('.msg').length <= 1) renderIntro();
 }
 document.querySelectorAll('.langbar button').forEach(function(b) {
   b.onclick = function() { applyLang(b.dataset.lang); };
 });
 document.getElementById('resetBtn').onclick = function() {
+  const saved = chatLoad();
+  if ((saved && saved.messages.length) || history.length) {
+    if (!window.confirm(T().clearHistoryConfirm || 'Start a new chat? Your saved chat history on this device will be cleared.')) return;
+  }
+  clearSavedChat();
   history.length = 0;
   currentTopic = '';
   clearPolicy(true);
@@ -831,7 +925,7 @@ document.getElementById('resetBtn').onclick = function() {
 
 /* Policy upload wiring */
 document.getElementById('uploadBtn').onclick = function() {
-  add(T().piiWarning, 'bot', false);
+  add(T().piiWarning, 'bot', false, { noSave: true });
   document.getElementById('policyFile').click();
 };
 document.getElementById('removePolicyBtn').onclick = function() { clearPolicy(false); };
@@ -843,10 +937,10 @@ function addFileBubble(file, isImage) {
     const url = URL.createObjectURL(file);
     return add('<img class="filethumb" src="' + url + '" alt="">' +
       '<div class="filecard"><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
-      '<div class="fmeta">' + fmtSize(file.size) + '</div></div></div>', 'user', true);
+      '<div class="fmeta">' + fmtSize(file.size) + '</div></div></div>', 'user', true, { noSave: true });
   }
   return add('<div class="filecard"><span class="fic">📄</span><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
-    '<div class="fmeta">PDF · ' + fmtSize(file.size) + '</div></div></div>', 'user', true);
+    '<div class="fmeta">PDF · ' + fmtSize(file.size) + '</div></div></div>', 'user', true, { noSave: true });
 }
 let tesseractLoading = null;
 function loadTesseract() {
@@ -874,10 +968,10 @@ document.getElementById('policyFile').onchange = async function() {
   if (!file) return;
   const isImage = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-  if (!isImage && !isPdf) { add(T().unsupported, 'bot', false); return; }
+  if (!isImage && !isPdf) { add(T().unsupported, 'bot', false, { noSave: true }); return; }
   addFileBubble(file, isImage);
   const loading = add('<span class="analysing">' + escapeHTML(isImage ? T().analysingImage : T().analysing) +
-    ' <span class="adots"><span>.</span><span>.</span><span>.</span></span> <span class="apct"></span></span>', 'bot', true);
+    ' <span class="adots"><span>.</span><span>.</span><span>.</span></span> <span class="apct"></span></span>', 'bot', true, { noSave: true });
   const bubble = loading.querySelector('.bubble');
   try {
     const doc = isImage
@@ -893,6 +987,9 @@ document.getElementById('policyFile').onchange = async function() {
     document.getElementById('policyBar').style.display = 'block';
     const ans = await ask(T().summaryQ);
     bubble.innerHTML = ans;
+    // Privacy: store placeholders only — never the document or its summary.
+    saveMessage(T().documentNotSaved, 'user', false, 'document');
+    saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
     if (!lastSmalltalk) attachFeedback(bubble, T().summaryQ, lastReviewId);
     thread.scrollTop = thread.scrollHeight;
   } catch (err) {
@@ -902,7 +999,12 @@ document.getElementById('policyFile').onchange = async function() {
       : (policyDoc ? classifyError(err) : T().pdfError);
   }
 };
-applyLang('en');
+(function initChat() {
+  const saved = chatLoad();
+  const lang = saved && STRINGS[saved.lang] ? saved.lang : 'en';
+  applyLang(lang);
+  restoreChat();
+})();
 
 function classifyError(err) {
   const msg = (err && err.message) || String(err);
@@ -948,11 +1050,13 @@ form.onsubmit = async function(e) {
   const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
   add(q, 'user', false);
   input.value = ''; input.style.height = 'auto';
-  const loading = add('…', 'bot', false);
+  const loading = add('…', 'bot', false, { noSave: true });
   try {
     const ans = await ask(q);
     const bubble = loading.querySelector('.bubble');
     bubble.innerHTML = ans;
+    if (policyDoc) saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
+    else saveMessage(ans, 'bot', true);
     fetch('/api/log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -969,6 +1073,7 @@ form.onsubmit = async function(e) {
   } catch (err) {
     console.error('Lumio ask failed:', err);
     loading.querySelector('.bubble').textContent = classifyError(err);
+    saveMessage(classifyError(err), 'bot', false);
   }
 };
 
