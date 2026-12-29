@@ -1,19 +1,17 @@
 /* Lumio service worker — PWA app-shell cache.
    Bump CACHE_VERSION on every deploy that changes index.html/kb.js,
    otherwise cache-first shell will keep serving the previous version. */
-const CACHE_VERSION = 'lumio-v10';
+const CACHE_VERSION = 'lumio-v11';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
   './',
   'index.html',
+  'chat.html',
   'landing.html',
   'clinics.html',
   'kb.js',
   'manifest.json',
-  'icon.svg',
-  'icon.svg',
-  'icon.svg',
   'icon.svg',
 ];
 
@@ -40,7 +38,7 @@ function offlinePage() {
   const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Lumio — offline</title></head>' +
-    '<body style="font-family:system-ui,sans-serif;background:#51033D;color:#fff;' +
+    '<body style="font-family:system-ui,sans-serif;background:#0E4D45;color:#fff;' +
     'display:flex;min-height:100dvh;align-items:center;justify-content:center;margin:0;padding:24px;text-align:center">' +
     '<div><h1>Lumio</h1>' +
     '<p>You are offline. Reconnect and try again.<br>' +
@@ -68,15 +66,20 @@ self.addEventListener('fetch', function (event) {
   }
   if (req.method !== 'GET') return;
 
-  /* Navigations: cache-first shell, network refresh in background,
-     offline fallback message if nothing is cached yet. */
+  /* Navigations: serve the page actually requested (root/index = landing,
+     chat.html = fresh chat, clinics.html) cache-first with background
+     refresh. Never substitute another page — that made home look jumbled. */
   if (req.mode === 'navigate') {
+    const page = url.pathname.endsWith('/chat.html') ? 'chat.html'
+      : url.pathname.endsWith('/clinics.html') ? 'clinics.html'
+      : url.pathname.endsWith('/landing.html') ? 'landing.html'
+      : 'index.html';
     event.respondWith(
-      caches.match('index.html', { ignoreSearch: true }).then(function (cached) {
+      caches.match(page, { ignoreSearch: true }).then(function (cached) {
         const network = fetch(req).then(function (res) {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(SHELL_CACHE).then(function (c) { c.put('index.html', copy); });
+            caches.open(SHELL_CACHE).then(function (c) { c.put(page, copy); });
           }
           return res;
         }).catch(function () { return null; });

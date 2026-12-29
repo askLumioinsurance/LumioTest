@@ -5,7 +5,7 @@
     "finance",
     "utilities"
   ],
-  "description": "Check before you sign. We earn nothing if you buy. Education only \u2014 not personal advice.",
+  "description": "Check before you sign. We earn nothing if you buy. Education only — not personal advice.",
   "display": "standalone",
   "icons": [
     {
@@ -15,12 +15,12 @@
       "purpose": "any maskable"
     }
   ],
-  "id": "./",
+  "id": "./index.html",
   "lang": "en",
-  "name": "Lumio \u2014 Ask Se\u00f1or Pico",
+  "name": "Lumio — Ask Señor Pico",
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Lumio",
-  "start_url": "./",
+  "start_url": "./index.html",
   "theme_color": "#0E4D45"
 }
