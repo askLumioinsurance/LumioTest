@@ -1,0 +1,26 @@
+{
+  "background_color": "#51033D",
+  "categories": [
+    "education",
+    "finance",
+    "utilities"
+  ],
+  "description": "Hong Kong insurance, explained plainly. Education only \u2014 not personal advice.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "lang": "en",
+  "name": "Lumio \u2014 Ask Se\u00f1or Pico",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Lumio",
+  "start_url": "./",
+  "theme_color": "#51033D"
+}

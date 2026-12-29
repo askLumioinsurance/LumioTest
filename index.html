@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumio — Ask Señor Pico</title>
+<meta name="description" content="Hong Kong insurance, explained plainly. Education only — not personal advice.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#51033D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lumio">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.svg">
 <style>
   :root{--background:#FAF7F5;--foreground:#1C1017;--card:#fff;--primary:#51033D;--accent:#E02050;--muted:#F3ECEF;--muted-foreground:#6B5A66;--border:#E8DCE3;--ring:#E02050;--radius:14px;--shadow:0 1px 2px rgba(81,3,61,.06),0 8px 24px -12px rgba(81,3,61,.18);
   /* legacy aliases */ --plum:var(--primary);--red:var(--accent);--bg:var(--background);--ink:var(--foreground);--line:var(--border)}
@@ -69,21 +79,47 @@
   .analysing .adots span:nth-child(2){animation-delay:.2s}
   .analysing .adots span:nth-child(3){animation-delay:.4s}
   @media(max-width:520px){.starters{grid-template-columns:1fr}.msg{max-width:94%}}
+  #installHint{display:none;flex:none;max-width:720px;margin:0 auto;width:100%;padding:10px 16px 0}
+  #installHint .inner{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow)}
+  #installHint .grow{flex:1;line-height:1.45}
+  #installHint button{border:0;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
+  #installBtn{background:var(--accent);color:#fff;font-weight:700}
+  #installDismiss{background:none;color:var(--muted-foreground);padding:9px 8px}
+  #debugBtn{display:none}
+  #debugPanel{display:none;position:fixed;inset:0;z-index:50;background:var(--background);overflow-y:auto;padding:16px}
+  #debugPanel.open{display:block}
+  #debugPanel .dbgwrap{max-width:860px;margin:0 auto}
+  #debugPanel h2{font-size:19px;color:var(--primary)}
+  #debugPanel .dbgbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  #debugPanel .dbgbar button,.dbgflag{border:1px solid var(--border);background:#fff;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
+  #debugPanel .dbgbar button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .dbgcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+  .dbgcard.flagged{border-color:var(--accent);outline:1px solid var(--accent)}
+  .dbgmeta{font-size:11.5px;color:var(--muted-foreground);margin-bottom:8px;line-height:1.6;word-break:break-word}
+  .dbgq{font-weight:700;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+  .dbga{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.55;background:var(--muted);border-radius:10px;padding:10px;max-height:220px;overflow-y:auto}
+  .dbgchips{margin:8px 0;font-size:11.5px;color:var(--muted-foreground);line-height:1.9;word-break:break-word}
+  .dbgchips code{background:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin-right:4px}
+  .dbgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .dbgnote{flex:1;min-width:180px;min-height:44px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:13px}
+  .dbgflag.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <span><span class="logo">Lumio</span><span class="tag" id="tagline">Hong Kong insurance, explained plainly</span></span>
+  <span><span class="logo" id="logo" title="Lumio">Lumio</span><span class="tag" id="tagline">Hong Kong insurance, explained plainly</span></span>
   <span style="display:flex;gap:8px;align-items:center;">
     <span class="langbar" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="tc">繁體</button>
       <button type="button" data-lang="sc">简体</button>
     </span>
+    <button id="debugBtn" type="button" class="newchat" aria-label="Review / debug">⚙ Review</button>
     <button id="resetBtn" type="button" class="newchat">New chat</button>
   </span>
 </header>
+<div id="installHint"><div class="inner"><span class="grow" id="installText"></span><button type="button" id="installBtn">Install</button><button type="button" id="installDismiss" aria-label="Dismiss">✕</button></div></div>
 <div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
 <div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
 <form class="composer" id="form"><div class="inner">
@@ -92,6 +128,17 @@
   <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
   <button type="submit" class="send" aria-label="Send">↑</button>
 </div></form>
+<section id="debugPanel" aria-label="Review and debug panel"><div class="dbgwrap">
+  <h2>🔎 Review / Debug <span id="dbgCount" style="font-size:13px;color:var(--muted-foreground)"></span></h2>
+  <p style="font-size:13px;color:var(--muted-foreground);margin-top:6px;line-height:1.55">Owner-only. Every Q&amp;A on this device is logged here with the KB entries and policy pages used, so you can check whether answers are good. Stored only in this browser (max 200). Flag bad answers, add a note, then export.</p>
+  <div class="dbgbar">
+    <button type="button" id="dbgExportJson" class="primary">⬇ Export JSON</button>
+    <button type="button" id="dbgExportCsv">⬇ Export CSV</button>
+    <button type="button" id="dbgClear">🗑 Clear log</button>
+    <button type="button" id="dbgClose">✕ Close</button>
+  </div>
+  <div id="dbgList"></div>
+</div></section>
 <div class="note" id="disclaimer">Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -201,7 +248,7 @@ const STRINGS = {
     newChat: 'New chat', placeholder: 'Ask about insurance…',
     intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (📎) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
     disclaimer: 'Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.',
-    tagline: 'Ask Señor Pico · Hong Kong insurance, explained plainly', trustH: 'Ask Señor Pico. Hong Kong insurance, in plain language.', badges: ['🔒 Policy file stays on your phone','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.',
+    tagline: 'Ask Señor Pico · Hong Kong insurance, explained plainly', trustH: 'Ask Señor Pico. Hong Kong insurance, in plain language.', badges: ['🔒 Policy file stays on your phone','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.', installHint: '📲 Add Lumio to your Home Screen for one-tap access — it also works offline for the guide shell.', installBtn: 'Add', installIos: '📲 Add Lumio to your Home Screen: tap Share, then “Add to Home Screen”.',
     uploadTitle: 'Upload policy PDF',
     piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
@@ -227,7 +274,7 @@ const STRINGS = {
     newChat: '新對話', placeholder: '查詢香港保險…',
     intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（📎）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
     disclaimer: '只作教育用途，並非個人化建議。請務必向你的保險公司或持牌中介人確認。',
-    tagline: '問 Señor Pico · 香港保險，講到你明', trustH: '問 Señor Pico。用淺白語言，問清楚香港保險。', badges: ['🔒 保單 PDF 只留在你的手機','EN · 繁體 · 简体'], thanks: '多謝你的意見。',
+    tagline: '問 Señor Pico · 香港保險，講到你明', trustH: '問 Señor Pico。用淺白語言，問清楚香港保險。', badges: ['🔒 保單 PDF 只留在你的手機','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '📲 將 Lumio 加到主畫面，一撳即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '📲 將 Lumio 加到主畫面：撳「分享」，再選「加入主畫面」。',
     uploadTitle: '上載保單 PDF',
     piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
@@ -253,7 +300,7 @@ const STRINGS = {
     newChat: '新对话', placeholder: '查询香港保险…',
     intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（📎）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
     disclaimer: '只作教育用途，并非个人化建议。请务必向你的保险公司或持牌中介人确认。',
-    tagline: '问 Señor Pico · 香港保险，讲到你明白', trustH: '问 Señor Pico。用通俗语言，问清香港保险。', badges: ['🔒 保单 PDF 只留在你的手机','EN · 繁體 · 简体'], thanks: '谢谢你的意见。',
+    tagline: '问 Señor Pico · 香港保险，讲到你明白', trustH: '问 Señor Pico。用通俗语言，问清香港保险。', badges: ['🔒 保单 PDF 只留在你的手机','EN · 繁體 · 简体'], thanks: '谢谢你的意见。', installHint: '📲 将 Lumio 添加到主屏幕，一点即开，离线也可打开指南界面。', installBtn: '添加', installIos: '📲 将 Lumio 添加到主屏幕：点“分享”，再选“添加到主屏幕”。',
     uploadTitle: '上传保单 PDF',
     piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
@@ -526,7 +573,9 @@ function redactPII(text) {
   return text
     .replace(/\b[A-Z]{1,2}\d{6}\(?\d\)?/g, '[ID removed]')
     .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email removed]')
-    .replace(/\b(?:policy|保單|保单)\s*(?:no\.?|number|號|号)?\s*[:：]?\s*[A-Z0-9-]{6,}/gi, 'Policy No. [removed]');
+    .replace(/\b(?:policy|保單|保单)\s*(?:no\.?|number|號|号)?\s*[:：]?\s*[A-Z0-9-]{6,}/gi, 'Policy No. [removed]')
+    .replace(/\bpassport[^A-Z0-9]{0,12}[A-Z]{1,2}\d{5,}[A-Z0-9*]*/gi, 'Passport [removed]')
+    .replace(/\b[A-Z]{2}\d{6,}\b/g, '[document no. removed]');
 }
 function chunkPageText(page, text) {
   const chunks = [];
@@ -610,6 +659,52 @@ function clearPolicy(silent) {
   if (!silent) add(T().policyRemoved, 'bot', false);
 }
 
+
+/* ===== Owner review/debug log (hidden unless ?debug=1 or long-press logo) =====
+   Every Q&A is recorded on THIS device only: question, answer, KB entries +
+   scores, policy pages, language, latency, thumbs rating, flag + note. */
+const REVIEW_KEY = 'lumioReviewLog.v1';
+const REVIEW_CAP = 200;
+let lastReviewId = null;
+function reviewLoad() {
+  try { const v = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+  catch (_) { return []; }
+}
+function reviewSave(log) {
+  try { localStorage.setItem(REVIEW_KEY, JSON.stringify(log.slice(-REVIEW_CAP))); } catch (_) {}
+}
+function reviewAdd(entry) {
+  entry.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  entry.t = Date.now();
+  entry.iso = new Date(entry.t).toISOString();
+  entry.rating = entry.rating || null;
+  entry.flagged = !!entry.flagged;
+  entry.note = entry.note || '';
+  const log = reviewLoad(); log.push(entry); reviewSave(log);
+  lastReviewId = entry.id;
+  if (typeof renderDebug === 'function' && document.getElementById('debugPanel').classList.contains('open')) renderDebug();
+  return entry.id;
+}
+function reviewUpdate(id, patch) {
+  if (!id) return;
+  const log = reviewLoad();
+  const e = log.find(function(x) { return x.id === id; });
+  if (!e) return;
+  Object.assign(e, patch); reviewSave(log);
+  if (typeof renderDebug === 'function' && document.getElementById('debugPanel').classList.contains('open')) renderDebug();
+}
+function kbDebug(items) {
+  return (items || []).map(function(m) {
+    return { id: m.e.id, score: Math.round(m.s * 100) / 100, status: m.e.status || '', sources: m.e.sources || '', q: m.e.q || '' };
+  });
+}
+function policyDebug(chunks) {
+  return (chunks || []).map(function(c) {
+    return { page: c.page, score: (typeof c.s === 'number' ? Math.round(c.s * 100) / 100 : null),
+             preview: String(c.text || '').slice(0, 240) };
+  });
+}
+
 let lastSmalltalk = false;
 function smalltalkReply(q) {
   const t = q.trim().toLowerCase().replace(/[!！。.,，~\s]+$/g, '');
@@ -620,9 +715,11 @@ function smalltalkReply(q) {
   return null;
 }
 async function ask(q) {
+  const _t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  const _lat = function() { return Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - _t0); };
   lastSmalltalk = false;
   const st = smalltalkReply(q);
-  if (st) { lastSmalltalk = true; history.push({ role:'user', content:q }, { role:'assistant', content: st }); if (history.length > MAX_TURNS*2) history.splice(0, history.length - MAX_TURNS*2); return escapeHTML(st); }
+  if (st) { lastSmalltalk = true; reviewAdd({ kind:'smalltalk', lang: currentLang, q: q, a: st, kb: [], policy: [], latencyMs: _lat() }); history.push({ role:'user', content:q }, { role:'assistant', content: st }); if (history.length > MAX_TURNS*2) history.splice(0, history.length - MAX_TURNS*2); return escapeHTML(st); }
   const rq = expandQuery(retrievalQuery(q));
   const isSummary = !!(policyDoc && SUMMARY_INTENT.test(q));
   const matches = isSummary ? [] : retrieveCompound(rq, 8);
@@ -632,6 +729,7 @@ async function ask(q) {
   const kbOk = matches.length && matches[0].s >= absThreshold;
   if (!kbOk && !policyChunks.length) {
     const msg = T().noInfo;
+    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: msg.replace(/<[^>]+>/g, ''), kb: kbDebug(matches), policy: [], latencyMs: _lat() });
     history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
     if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
     return msg;
@@ -660,18 +758,22 @@ async function ask(q) {
         body: JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: 0.2 })
       });
       if (res.ok || res.status < 500 || attempt === 1) break;
-    } catch (e) { if (attempt === 1) throw e; }
+    } catch (e) { if (attempt === 1) { reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: ' + ((e && e.message) || e), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() }); throw e; } }
     await new Promise(function(r) { setTimeout(r, 800); });
   }
 
   if (!res.ok) {
     const errText = await res.text();
+    reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: API ' + res.status + ': ' + errText.slice(0, 200), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
     throw new Error('API ' + res.status + ': ' + errText.slice(0, 200));
   }
   const data = await res.json();
   const plain = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'No response.';
   history.push({ role:'user', content:q }, { role:'assistant', content: plain });
   if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+  reviewAdd({ kind: isSummary ? 'summary' : 'qa', lang: currentLang, q: q, a: plain,
+    kb: kbDebug(kbItems), kbConsidered: kbDebug(matches), policy: policyDebug(policyChunks),
+    policyName: policyDoc ? policyDoc.name : null, latencyMs: _lat() });
   let chips = '';
   if (policyChunks.length) {
     const pages = Array.from(new Set(policyChunks.map(function(c) { return c.page; }))).sort(function(a, b) { return a - b; });
@@ -712,6 +814,7 @@ function applyLang(lang) {
   const ub = document.getElementById('uploadBtn');
   ub.title = T().uploadTitle; ub.setAttribute('aria-label', T().uploadTitle);
   document.getElementById('removePolicyBtn').textContent = T().remove;
+  if (typeof refreshInstallHint === 'function') refreshInstallHint();
   if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
   if (!history.length) renderIntro();
 }
@@ -790,7 +893,7 @@ document.getElementById('policyFile').onchange = async function() {
     document.getElementById('policyBar').style.display = 'block';
     const ans = await ask(T().summaryQ);
     bubble.innerHTML = ans;
-    if (!lastSmalltalk) attachFeedback(bubble, T().summaryQ);
+    if (!lastSmalltalk) attachFeedback(bubble, T().summaryQ, lastReviewId);
     thread.scrollTop = thread.scrollHeight;
   } catch (err) {
     console.error('Lumio document failed:', err);
@@ -811,7 +914,7 @@ function classifyError(err) {
   return 'Something went wrong. Try again.';
 }
 
-function attachFeedback(bubble, q) {
+function attachFeedback(bubble, q, reviewId) {
   const wrap = document.createElement('div');
   wrap.className = 'fb';
   wrap.innerHTML = '<button type="button" data-v="up" aria-label="Helpful">👍</button><button type="button" data-v="down" aria-label="Not helpful">👎</button>';
@@ -821,6 +924,7 @@ function attachFeedback(bubble, q) {
       b.classList.add('active');
       let th = wrap.querySelector('.fbthanks'); if (!th) { th = document.createElement('span'); th.className = 'fbthanks'; wrap.appendChild(th); } th.textContent = T().thanks;
       const entry = { q: q, v: b.dataset.v, t: Date.now() };
+      reviewUpdate(reviewId || lastReviewId, { rating: b.dataset.v, ratedAt: entry.t });
       try {
         const log = JSON.parse(localStorage.getItem('lumioFeedback') || '[]');
         log.push(entry);
@@ -861,7 +965,7 @@ form.onsubmit = async function(e) {
       hint.innerHTML = 'Try a different angle — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong>, <strong>critical illness</strong>.';
       bubble.appendChild(hint);
     }
-    if (!lastSmalltalk) attachFeedback(bubble, q);
+    if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
   } catch (err) {
     console.error('Lumio ask failed:', err);
     loading.querySelector('.bubble').textContent = classifyError(err);
@@ -872,6 +976,184 @@ document.getElementById('input').addEventListener('input', function() {
   this.style.height = 'auto';
   this.style.height = Math.min(this.scrollHeight, 160) + 'px';
 });
+
+/* ===== PWA: service worker + install prompt ===== */
+function refreshInstallHint() {
+  try {
+    const box = document.getElementById('installHint');
+    if (!box) return;
+    const st = window.__lumioInstall || (window.__lumioInstall = { prompt: null });
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('lumioInstallDismissed') === '1'; } catch (_) {}
+    if (standalone || dismissed) { box.style.display = 'none'; return; }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const text = document.getElementById('installText');
+    const btn = document.getElementById('installBtn');
+    if (st.prompt) {
+      text.textContent = T().installHint || '';
+      btn.textContent = T().installBtn || 'Add';
+      btn.style.display = '';
+      box.style.display = 'block';
+    } else if (isIos) {
+      text.textContent = T().installIos || T().installHint || '';
+      btn.style.display = 'none';
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  } catch (_) {}
+}
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  (window.__lumioInstall || (window.__lumioInstall = {})).prompt = e;
+  refreshInstallHint();
+});
+window.addEventListener('appinstalled', function() {
+  try { localStorage.setItem('lumioInstallDismissed', '1'); } catch (_) {}
+  refreshInstallHint();
+});
+document.getElementById('installBtn').onclick = async function() {
+  const st = window.__lumioInstall || {};
+  if (!st.prompt) return;
+  st.prompt.prompt();
+  try { await st.prompt.userChoice; } catch (_) {}
+  st.prompt = null;
+  refreshInstallHint();
+};
+document.getElementById('installDismiss').onclick = function() {
+  try { localStorage.setItem('lumioInstallDismissed', '1'); } catch (_) {}
+  refreshInstallHint();
+};
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').catch(function(err) { console.warn('Lumio SW registration failed:', err); });
+  });
+}
+refreshInstallHint();
+
+/* ===== Owner debug/review panel ===== */
+function debugEnabled() {
+  try {
+    const q = new URLSearchParams(location.search).get('debug');
+    if (q === '1') localStorage.setItem('lumioDebug', '1');
+    if (q === '0') localStorage.removeItem('lumioDebug');
+    return localStorage.getItem('lumioDebug') === '1';
+  } catch (_) { return /[?&]debug=1/.test(location.search); }
+}
+function setDebug(on) {
+  try { on ? localStorage.setItem('lumioDebug', '1') : localStorage.removeItem('lumioDebug'); } catch (_) {}
+  document.getElementById('debugBtn').style.display = on ? 'inline-block' : 'none';
+  if (!on) document.getElementById('debugPanel').classList.remove('open');
+}
+function renderDebug() {
+  const log = reviewLoad().slice().reverse();
+  document.getElementById('dbgCount').textContent =
+    '· ' + log.length + ' logged · ' + log.filter(function(e) { return e.flagged; }).length + ' flagged';
+  const list = document.getElementById('dbgList');
+  if (!log.length) {
+    list.innerHTML = '<div class="dbgcard">No Q&amp;A logged yet on this device. Ask Señor Pico something, then come back here.</div>';
+    return;
+  }
+  list.innerHTML = log.map(function(e) {
+    const when = e.iso ? e.iso.replace('T', ' ').slice(0, 19) : '';
+    const kb = (e.kb || []).map(function(k) {
+      return '<code>' + escapeHTML(k.id) + ' · ' + escapeHTML(String(k.score)) + (k.status ? ' · ' + escapeHTML(k.status) : '') + '</code>';
+    }).join('') || '<span>no KB entries</span>';
+    const pol = (e.policy || []).length
+      ? '📄 ' + escapeHTML(e.policyName || 'policy') + ' p.' +
+        Array.from(new Set(e.policy.map(function(c) { return c.page; }))).join(', p.')
+      : 'no policy chunks';
+    const rating = e.rating === 'up' ? '👍' : (e.rating === 'down' ? '👎' : '—');
+    return '<article class="dbgcard' + (e.flagged ? ' flagged' : '') + '" data-id="' + escapeHTML(e.id) + '">' +
+      '<div class="dbgmeta">' + escapeHTML(when) + ' · ' + escapeHTML(e.lang || '') + ' · ' + escapeHTML(e.kind || 'qa') +
+      ' · ' + (e.latencyMs != null ? e.latencyMs + ' ms' : '—') + ' · rating ' + rating + '</div>' +
+      '<div class="dbgq">Q: ' + escapeHTML(e.q || '') + '</div>' +
+      '<div class="dbga">' + escapeHTML(e.a || '') + '</div>' +
+      '<div class="dbgchips">KB used: ' + kb + '<br>' + pol + '</div>' +
+      '<div class="dbgrow">' +
+        '<button type="button" class="dbgflag' + (e.flagged ? ' on' : '') + '" data-act="flag">' + (e.flagged ? '🚩 Flagged bad' : '🚩 Flag bad answer') + '</button>' +
+        '<input class="dbgnote" data-act="note" placeholder="Note: what is wrong / what should it say?" value="' + escapeHTML(e.note || '') + '">' +
+        '<button type="button" class="dbgflag" data-act="savenote">Save note</button>' +
+      '</div></article>';
+  }).join('');
+}
+document.getElementById('debugBtn').onclick = function() {
+  const panel = document.getElementById('debugPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) renderDebug();
+};
+document.getElementById('dbgClose').onclick = function() {
+  document.getElementById('debugPanel').classList.remove('open');
+};
+document.getElementById('dbgList').addEventListener('click', function(ev) {
+  const btn = ev.target.closest('[data-act]');
+  if (!btn) return;
+  const card = ev.target.closest('.dbgcard');
+  if (!card) return;
+  const id = card.dataset.id;
+  const entry = reviewLoad().find(function(x) { return x.id === id; });
+  if (!entry) return;
+  if (btn.dataset.act === 'flag') reviewUpdate(id, { flagged: !entry.flagged });
+  if (btn.dataset.act === 'savenote') {
+    const input = card.querySelector('.dbgnote');
+    reviewUpdate(id, { note: input ? input.value.trim() : '' });
+  }
+  renderDebug();
+});
+function downloadFile(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type: type }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+}
+function exportStamp() { return new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'); }
+document.getElementById('dbgExportJson').onclick = function() {
+  downloadFile('lumio-review-' + exportStamp() + '.json',
+    JSON.stringify({ exportedAt: new Date().toISOString(), count: reviewLoad().length, entries: reviewLoad() }, null, 2),
+    'application/json');
+};
+document.getElementById('dbgExportCsv').onclick = function() {
+  const esc = function(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  const rows = [['id','timestamp','language','kind','question','answer','kb_entries','policy_pages','latency_ms','rating','flagged','note'].join(',')];
+  reviewLoad().forEach(function(e) {
+    rows.push([e.id, e.iso || '', e.lang || '', e.kind || '', e.q || '', e.a || '',
+      (e.kb || []).map(function(k) { return k.id + ':' + k.score; }).join(' '),
+      Array.from(new Set((e.policy || []).map(function(c) { return c.page; }))).join(' '),
+      e.latencyMs != null ? e.latencyMs : '', e.rating || '', e.flagged ? 'yes' : '', e.note || ''
+    ].map(esc).join(','));
+  });
+  downloadFile('lumio-review-' + exportStamp() + '.csv', '\ufeff' + rows.join('\n'), 'text/csv;charset=utf-8');
+};
+document.getElementById('dbgClear').onclick = function() {
+  if (!window.confirm('Clear the review log on this device? Export first if you want to keep it.')) return;
+  try { localStorage.removeItem(REVIEW_KEY); } catch (_) {}
+  renderDebug();
+};
+/* Long-press (or long-click) the Lumio logo toggles debug — owner shortcut. */
+(function() {
+  const logo = document.getElementById('logo');
+  let timer = null;
+  const start = function() {
+    timer = setTimeout(function() {
+      const on = !debugEnabled();
+      setDebug(on);
+      if (on) { document.getElementById('debugPanel').classList.add('open'); renderDebug(); }
+    }, 800);
+  };
+  const cancel = function() { if (timer) clearTimeout(timer); timer = null; };
+  logo.addEventListener('pointerdown', start);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev) { logo.addEventListener(ev, cancel); });
+  logo.style.cursor = 'pointer';
+  logo.style.userSelect = 'none';
+  logo.style.webkitUserSelect = 'none';
+})();
+setDebug(debugEnabled());
+if (debugEnabled() && /[?&]debug=1/.test(location.search)) {
+  document.getElementById('debugPanel').classList.add('open');
+  renderDebug();
+}
 </script>
 </body>
 </html>
