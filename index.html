@@ -1154,6 +1154,23 @@ if (debugEnabled() && /[?&]debug=1/.test(location.search)) {
   document.getElementById('debugPanel').classList.add('open');
   renderDebug();
 }
+
+// Long-press any bubble to copy
+(function(){
+  let timer=null;
+  function toast(msg){const t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#51033D;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(t);setTimeout(()=>t.remove(),1600);}
+  document.addEventListener('touchstart',function(e){
+    const b=e.target.closest('.bubble'); if(!b) return;
+    timer=setTimeout(async function(){
+      const text=b.innerText.trim();
+      try{await navigator.clipboard.writeText(text);toast('Copied ✓');}
+      catch(_){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied ✓');}
+      if(navigator.vibrate)navigator.vibrate(30);
+    },550);
+  },{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(timer),{passive:true}));
+  document.addEventListener('contextmenu',function(e){ if(e.target.closest('.bubble')) e.preventDefault(); });
+})();
 </script>
 </body>
 </html>
