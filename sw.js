@@ -1,7 +1,9 @@
 /* Lumio service worker — PWA app-shell cache.
    Bump CACHE_VERSION on every deploy that changes index.html/kb.js,
-   otherwise cache-first shell will keep serving the previous version. */
-const CACHE_VERSION = 'lumio-v13';
+   otherwise cache-first shell will keep serving the previous version.
+   30 Dec 2026: navigations are network-first now, so a deploy is live on the
+   next load instead of the load after that. */
+const CACHE_VERSION = 'lumio-v14';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
@@ -10,9 +12,14 @@ const APP_SHELL = [
   'chat.html',
   'landing.html',
   'clinics.html',
+  'privacy.html',
   'kb.js',
+  'lang.js',
   'manifest.json',
   'icon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png',
 ];
 
 self.addEventListener('install', function (event) {
@@ -66,28 +73,24 @@ self.addEventListener('fetch', function (event) {
   }
   if (req.method !== 'GET') return;
 
-  /* Navigations: serve the page actually requested (root/index = landing,
-     chat.html = fresh chat, clinics.html) cache-first with background
-     refresh. Never substitute another page — that made home look jumbled. */
+  /* Navigations: the network wins so a deploy lands immediately, with the
+     cached page as the offline fallback. Never substitute another page. */
   if (req.mode === 'navigate') {
     const page = url.pathname.endsWith('/chat.html') ? 'chat.html'
       : url.pathname.endsWith('/clinics.html') ? 'clinics.html'
+      : url.pathname.endsWith('/privacy.html') ? 'privacy.html'
       : url.pathname.endsWith('/landing.html') ? 'landing.html'
       : 'index.html';
     event.respondWith(
-      caches.match(page, { ignoreSearch: true }).then(function (cached) {
-        const network = fetch(req).then(function (res) {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(SHELL_CACHE).then(function (c) { c.put(page, copy); });
-          }
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then(function (c) { c.put(page, copy); });
           return res;
-        }).catch(function () { return null; });
-        if (cached) {
-          event.waitUntil(network);
-          return cached;
         }
-        return network.then(function (res) { return res || offlinePage(); });
+        return caches.match(page, { ignoreSearch: true }).then(function (cached) { return cached || offlinePage(); });
+      }).catch(function () {
+        return caches.match(page, { ignoreSearch: true }).then(function (cached) { return cached || offlinePage(); });
       })
     );
     return;
@@ -117,8 +120,8 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* Cross-origin CDN (pdf.js etc.): network-first, runtime-cache fallback.
-     Tesseract language data is intentionally not precached. */
+  /* Cross-origin CDN (pdf.js, Tesseract, Leaflet): network-first, runtime-cache
+     fallback. Tesseract language data is intentionally not precached. */
   event.respondWith(
     fetch(req).then(function (res) {
       if (res && (res.ok || res.type === 'opaque')) {
