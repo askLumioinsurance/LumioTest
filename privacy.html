@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy &amp; data — Lumio</title>
+<meta name="description" content="What Lumio keeps on your device, what leaves it, and how to delete it. Education only, no accounts, no tracking.">
+<meta name="theme-color" content="#0E4D45">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--plum:#0E4D45;--marker:#FFE58A;--mist:#EAF3F0;--paper:#FFFFFF;--ink:#17211F;--muted:#4A5A56;--line:#D3E0DB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK",sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.62}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header{border-bottom:3px double var(--plum);padding:calc(14px + env(safe-area-inset-top)) 0 12px}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.logo{font-weight:700;font-size:28px;letter-spacing:-.03em;color:var(--plum);text-decoration:none;line-height:1}
+.logo small{display:block;font-size:12px;color:var(--muted);margin-top:4px;font-weight:400}
+.langbar{display:flex;gap:2px}
+.langbar button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px 9px;min-height:40px;cursor:pointer;border-bottom:2px solid transparent}
+.langbar button.active{color:var(--plum);border-bottom-color:var(--plum)}
+main{padding:30px 0 40px}
+h1{font-size:clamp(30px,7.5vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:10px}
+.dateline{font-size:13px;color:var(--muted);margin-bottom:22px}
+.lede{font-size:17px;margin-bottom:8px}
+h2{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--plum);margin:30px 0 10px}
+h2:after{content:"";display:block;width:34px;height:3px;background:var(--plum);margin-top:7px}
+ul{list-style:none;margin-top:8px}
+li{padding:11px 0 11px 24px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
+li:before{content:"·";position:absolute;left:8px;color:var(--plum);font-weight:800}
+li b{font-weight:700}
+p.note{font-size:15px;color:#3A4643;margin-top:10px}
+.card{background:var(--mist);border-radius:14px;padding:18px 18px 16px;margin-top:26px}
+.card h2{margin-top:0}
+button.danger{border:0;background:var(--plum);color:#fff;font:inherit;font-weight:700;padding:13px 18px;border-radius:999px;min-height:44px;cursor:pointer;margin-top:12px}
+button.danger:active{transform:scale(.99)}
+.done{font-size:14px;color:var(--plum);font-weight:700;margin-top:10px;min-height:20px}
+footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--plum)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./">Lumio<small id="tagline">Hong Kong insurance, explained plainly</small></a>
+  <span class="langbar" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="tc">繁體</button>
+    <button type="button" data-lang="sc">简体</button>
+  </span>
+</div></header>
+
+<main class="wrap">
+  <h1 data-i="h1">Privacy &amp; data</h1>
+  <p class="dateline" data-i="effective">Effective 30 December 2026 · test build</p>
+  <p class="lede" data-i="lede">Lumio is an education-only insurance guide. This page says exactly what stays on your phone, what leaves it, and how to delete it.</p>
+
+  <h2 data-i="stayH">What stays on your device</h2>
+  <ul>
+    <li data-i="stay1"><b>Your chat history.</b> Saved in this browser only, at most 200 messages. “New chat” clears it.</li>
+    <li data-i="stay2"><b>Your language choice</b> and a 12-hour cache of exchange rates.</li>
+    <li data-i="stay3"><b>The review log</b>, only if you switch Review on (long-press the Lumio name). It is off by default, kept for 7 days, and never sent anywhere unless you export it.</li>
+    <li data-i="stay4"><b>No account, no tracking cookies, no advertising, no third-party analytics.</b></li>
+  </ul>
+
+  <h2 data-i="leaveH">What leaves your device</h2>
+  <ul>
+    <li data-i="leave1"><b>Your typed question</b> goes to our server and then to DeepSeek, an AI provider, so an answer can be written. DeepSeek processes text outside Hong Kong.</li>
+    <li data-i="leave2"><b>When you ask about a policy</b>, only the page excerpts needed to answer are sent, after ID numbers, passport numbers, emails and policy numbers are automatically removed. The file itself is never uploaded.</li>
+    <li data-i="leave3"><b>A rating</b> (“helpful” or “not helpful”) with no text, so we know whether answers land.</li>
+    <li data-i="leave4"><b>We do not store your questions, answers or documents on our server.</b> Server logs record counts and error codes only.</li>
+  </ul>
+
+  <h2 data-i="docH">Your policy document</h2>
+  <p class="note" data-i="doc1">PDFs are read inside your browser and photos are read by on-device text recognition. Nothing is saved: the chat shows a “not saved for privacy” placeholder where the answer was. Removing the policy, or starting a new chat, clears its text from the conversation.</p>
+
+  <h2 data-i="cantH">What Lumio cannot do</h2>
+  <ul>
+    <li data-i="cant1">It does not verify any person. It walks you through the regulator’s register; you read the result.</li>
+    <li data-i="cant2">It does not recommend products, insurers or advisers, and earns no commission.</li>
+    <li data-i="cant3">It has not checked which medical cards clinics accept. Call before you go.</li>
+    <li data-i="cant4">Its knowledge base was last reviewed on 29 December 2026 and will age. Rules and figures change.</li>
+    <li data-i="cant5">Chinese answers are machine translations of English source text. Where wording matters, the English is authoritative.</li>
+    <li data-i="cant6">It is not a licensed intermediary and does not give personal advice on what to buy, keep, cancel or claim.</li>
+  </ul>
+
+  <div class="card">
+    <h2 data-i="ctrlH">Delete everything on this device</h2>
+    <p class="note" data-i="ctrl1">Removes the saved chat, the review log, your language choice and cached rates from this browser. Nothing is deleted on our side because nothing is kept there.</p>
+    <button type="button" class="danger" id="wipe" data-i="ctrlBtn">Delete everything</button>
+    <div class="done" id="done" role="status" aria-live="polite"></div>
+  </div>
+
+  <h2 data-i="contactH">Questions about your data</h2>
+  <p class="note" data-i="contact1">This is a test build. Ask the person who shared the link with you, or open an issue on the project’s repository.</p>
+</main>
+
+<footer><div class="wrap">
+  <p data-i="footer">Education only, not personal advice. Always confirm with your insurer or a licensed intermediary.</p>
+  <p style="margin-top:8px"><a href="./" data-i="home">Back to Lumio</a></p>
+</div></footer>
+
+<script src="lang.js"></script>
+<script>
+const T = {
+  en: {
+    h1: 'Privacy &amp; data', effective: 'Effective 30 December 2026 · test build',
+    lede: 'Lumio is an education-only insurance guide. This page says exactly what stays on your phone, what leaves it, and how to delete it.',
+    stayH: 'What stays on your device',
+    stay1: '<b>Your chat history.</b> Saved in this browser only, at most 200 messages. “New chat” clears it.',
+    stay2: '<b>Your language choice</b> and a 12-hour cache of exchange rates.',
+    stay3: '<b>The review log</b>, only if you switch Review on (long-press the Lumio name). It is off by default, kept for 7 days, and never sent anywhere unless you export it.',
+    stay4: '<b>No account, no tracking cookies, no advertising, no third-party analytics.</b>',
+    leaveH: 'What leaves your device',
+    leave1: '<b>Your typed question</b> goes to our server and then to DeepSeek, an AI provider, so an answer can be written. DeepSeek processes text outside Hong Kong.',
+    leave2: '<b>When you ask about a policy</b>, only the page excerpts needed to answer are sent, after ID numbers, passport numbers, emails and policy numbers are automatically removed. The file itself is never uploaded.',
+    leave3: '<b>A rating</b> (“helpful” or “not helpful”) with no text, so we know whether answers land.',
+    leave4: '<b>We do not store your questions, answers or documents on our server.</b> Server logs record counts and error codes only.',
+    docH: 'Your policy document',
+    doc1: 'PDFs are read inside your browser and photos are read by on-device text recognition. Nothing is saved: the chat shows a “not saved for privacy” placeholder where the answer was. Removing the policy, or starting a new chat, clears its text from the conversation.',
+    cantH: 'What Lumio cannot do',
+    cant1: 'It does not verify any person. It walks you through the regulator’s register; you read the result.',
+    cant2: 'It does not recommend products, insurers or advisers, and earns no commission.',
+    cant3: 'It has not checked which medical cards clinics accept. Call before you go.',
+    cant4: 'Its knowledge base was last reviewed on 29 December 2026 and will age. Rules and figures change.',
+    cant5: 'Chinese answers are machine translations of English source text. Where wording matters, the English is authoritative.',
+    cant6: 'It is not a licensed intermediary and does not give personal advice on what to buy, keep, cancel or claim.',
+    ctrlH: 'Delete everything on this device',
+    ctrl1: 'Removes the saved chat, the review log, your language choice and cached rates from this browser. Nothing is deleted on our side because nothing is kept there.',
+    ctrlBtn: 'Delete everything',
+    contactH: 'Questions about your data',
+    contact1: 'This is a test build. Ask the person who shared the link with you, or open an issue on the project’s repository.',
+    footer: 'Education only, not personal advice. Always confirm with your insurer or a licensed intermediary.',
+    home: 'Back to Lumio', done: 'Deleted from this browser.'
+  },
+  tc: {
+    h1: '私隱與資料', effective: '生效日期 2026年12月30日 · 測試版本',
+    lede: 'Lumio 是只作教育用途的保險指南。本頁說明哪些資料留在你的手機、哪些會離開，以及如何刪除。',
+    stayH: '留在你裝置上的資料',
+    stay1: '<b>對話紀錄。</b>只儲存在此瀏覽器，最多 200 條訊息。撳「新對話」即會清除。',
+    stay2: '<b>你的語言選擇</b>，以及 12 小時的匯率快取。',
+    stay3: '<b>檢視紀錄</b>，只有你開啟「檢視」時才會記錄（長按 Lumio 名稱）。預設關閉，保留 7 日，除非你匯出，否則不會傳送出去。',
+    stay4: '<b>無帳戶、無追蹤 cookie、無廣告、無第三方分析。</b>',
+    leaveH: '會離開你裝置的資料',
+    leave1: '<b>你輸入的問題</b>會送到我們的伺服器，再送到 AI 服務商 DeepSeek 以撰寫答案。DeepSeek 於香港以外處理文字。',
+    leave2: '<b>查詢保單時</b>，只會傳送作答所需的頁面節錄，並已自動移除身份證號碼、護照號碼、電郵及保單號碼。檔案本身不會上載。',
+    leave3: '<b>評分</b>（「有幫助」或「沒有幫助」），不含文字，用來了解答案是否到位。',
+    leave4: '<b>我們不會在伺服器儲存你的問題、答案或文件。</b>伺服器日誌只記錄次數及錯誤代碼。',
+    docH: '你的保單文件',
+    doc1: 'PDF 在你的瀏覽器內讀取，相片由裝置上的文字辨識處理。所有內容都不會儲存：對話中會顯示「為保障私隱，不會儲存」的代替訊息。移除保單或開始新對話，即會從對話中清除其文字。',
+    cantH: 'Lumio 做不到的事',
+    cant1: '不會核實任何人。它帶你使用監管機構的登記冊，結果由你自己閱讀。',
+    cant2: '不推薦產品、保險公司或中介人，亦不收佣金。',
+    cant3: '未核實各診所接受哪些醫療卡。前往前請先致電。',
+    cant4: '知識庫最後於 2026年12月29日 覆核，並會逐漸過時。規則與數字會變。',
+    cant5: '中文答案為英文原文的機器翻譯。如字眼有出入，以英文原文為準。',
+    cant6: '並非持牌中介人，不會就應該買、保留、取消或索償哪一份保單給予個人化建議。',
+    ctrlH: '刪除此裝置上的所有資料',
+    ctrl1: '從此瀏覽器移除已儲存的對話、檢視紀錄、語言選擇及匯率快取。我們一方沒有資料可刪，因為我們不保存。',
+    ctrlBtn: '全部刪除',
+    contactH: '關於你的資料',
+    contact1: '此為測試版本。請向與你分享連結的人查詢，或在專案儲存庫提出問題。',
+    footer: '只作教育用途，並非個人化建議。請向你的保險公司或持牌中介確認。',
+    home: '返回 Lumio', done: '已從此瀏覽器刪除。'
+  },
+  sc: {
+    h1: '隐私与数据', effective: '生效日期 2026年12月30日 · 测试版本',
+    lede: 'Lumio 是仅作教育用途的保险指南。本页说明哪些数据留在你的手机、哪些会离开，以及如何删除。',
+    stayH: '留在你设备上的数据',
+    stay1: '<b>对话记录。</b>只保存在此浏览器，最多 200 条消息。点“新对话”即会清除。',
+    stay2: '<b>你的语言选择</b>，以及 12 小时的汇率缓存。',
+    stay3: '<b>查看记录</b>，只有你开启“查看”时才会记录（长按 Lumio 名称）。默认关闭，保留 7 天，除非你导出，否则不会发送出去。',
+    stay4: '<b>无账户、无追踪 cookie、无广告、无第三方分析。</b>',
+    leaveH: '会离开你设备的数据',
+    leave1: '<b>你输入的问题</b>会送到我们的服务器，再送到 AI 服务商 DeepSeek 以撰写答案。DeepSeek 在香港以外处理文字。',
+    leave2: '<b>查询保单时</b>，只会传送作答所需的页面摘录，并已自动移除身份证号、护照号、邮箱及保单号。文件本身不会上传。',
+    leave3: '<b>评分</b>（“有帮助”或“没有帮助”），不含文字，用于了解答案是否到位。',
+    leave4: '<b>我们不会在服务器保存你的问题、答案或文件。</b>服务器日志只记录次数和错误代码。',
+    docH: '你的保单文件',
+    doc1: 'PDF 在你的浏览器内读取，照片由设备上的文字识别处理。所有内容都不会保存：对话中会显示“为保护隐私，不保存”的替代信息。移除保单或开始新对话，即会从对话中清除其文字。',
+    cantH: 'Lumio 做不到的事',
+    cant1: '不会核实任何人。它带你使用监管机构的登记册，结果由你自己阅读。',
+    cant2: '不推荐产品、保险公司或中介，也不收佣金。',
+    cant3: '未核实各诊所接受哪些医疗卡。前往前请先致电。',
+    cant4: '知识库最后于 2026年12月29日 复核，并会逐渐过时。规则和数字会变。',
+    cant5: '中文答案为英文原文的机器翻译。如措辞有出入，以英文原文为准。',
+    cant6: '并非持牌中介人，不会就应买、保留、取消或索赔哪份保单给出个人化建议。',
+    ctrlH: '删除此设备上的所有数据',
+    ctrl1: '从此浏览器移除已保存的对话、查看记录、语言选择及汇率缓存。我们一方没有数据可删，因为我们不保存。',
+    ctrlBtn: '全部删除',
+    contactH: '关于你的数据',
+    contact1: '这是测试版本。请向与你分享链接的人查询，或在项目仓库提出问题。',
+    footer: '仅作教育用途，并非个人化建议。请向你的保险公司或持牌中介确认。',
+    home: '返回 Lumio', done: '已从此浏览器删除。'
+  }
+};
+
+function apply(lang) {
+  const t = T[lang] || T.en;
+  document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans');
+  document.title = t.h1.replace(/&amp;/g, '&') + ' — Lumio';
+  document.querySelectorAll('[data-i]').forEach(function (el) {
+    const v = t[el.dataset.i];
+    if (v == null) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = v;
+    else if (el.dataset.i === 'ctrlBtn') el.textContent = v;
+    else el.innerHTML = v;
+  });
+  document.getElementById('tagline').textContent = (window.LumioLang ? LumioLang.t(lang, 'tagline') : '');
+  document.querySelectorAll('.langbar button').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+    b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+  });
+  window.LumioLang && LumioLang.set(lang);
+}
+
+document.querySelectorAll('.langbar button').forEach(function (b) {
+  b.onclick = function () { apply(b.dataset.lang); };
+});
+
+document.getElementById('wipe').onclick = function () {
+  if (window.LumioLang) LumioLang.clear();
+  else { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('lumio') === 0) localStorage.removeItem(k); }); } catch (_) {} }
+  const t = T[document.documentElement.lang === 'zh-Hant' ? 'tc' : document.documentElement.lang === 'zh-Hans' ? 'sc' : 'en'];
+  document.getElementById('done').textContent = t.done;
+};
+
+apply(window.LumioLang ? LumioLang.pick() : 'en');
+</script>
+</body>
+</html>
