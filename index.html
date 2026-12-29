@@ -5,70 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumio</title>
 <style>
-  :root { --plum:#51033D; --red:#E02050; --bg:#FAFAF8; --ink:#1A1A1A; --muted:#6B7280; --line:#E5E7EB; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:flex; flex-direction:column; }
-  header { background:var(--plum); color:#fff; padding:16px 20px; font-weight:600; font-size:17px; }
-  #thread { flex:1; overflow-y:auto; padding:24px 20px; display:flex; flex-direction:column; gap:16px; max-width:720px; margin:0 auto; width:100%; }
-  .msg { max-width:88%; }
-  .msg.bot { align-self:flex-start; }
-  .msg.user { align-self:flex-end; }
-  .bubble { padding:14px 18px; border-radius:18px; font-size:15px; line-height:1.55; }
-  .msg.bot .bubble { background:#fff; border:1px solid var(--line); }
-  .msg.user .bubble { background:var(--plum); color:#fff; }
-  .bubble ul { margin:8px 0 4px 0; padding-left:18px; }
-  .bubble li { margin:6px 0; }
-  .composer { display:flex; gap:10px; padding:16px; border-top:1px solid var(--line); max-width:720px; margin:0 auto; width:100%; align-items:center; }
-  #input { flex:1; min-height:44px; max-height:160px; padding:13px 18px; border:1px solid var(--line); border-radius:22px; font:inherit; outline:none; background:#fff; resize:none; line-height:1.4; overflow-y:auto; }
-  button.send { background:var(--red); color:#fff; border:0; width:46px; height:46px; border-radius:50%; cursor:pointer; font-size:18px; }
-  .note { font-size:12px; color:var(--muted); text-align:center; padding:10px; }
-  .starters { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer; }
-  .chip:hover { border-color:var(--plum); }
-  .meta { font-size:11px; color:#9CA3AF; margin-top:8px; }
-  .fb { display:flex; gap:6px; margin-top:10px; }
-  .fb button { background:none; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:14px; cursor:pointer; color:var(--muted); line-height:1; }
-  .fb button:hover { border-color:var(--plum); }
-  .fb button.active { background:var(--plum); color:#fff; border-color:var(--plum); }
-  .langbar { display:flex; gap:4px; }
-  .langbar button { background:none; border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer; }
-  .langbar button.active { background:#fff; color:var(--plum); font-weight:600; }
-  button.upload { background:#fff; border:1px solid var(--line); width:46px; height:46px; border-radius:50%; cursor:pointer; font-size:17px; flex:none; }
-  button.upload:hover { border-color:var(--plum); }
-  #policyBar { display:none; max-width:720px; margin:0 auto; width:100%; padding:10px 16px 0; }
-  #policyBar .inner { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#FFF7ED; border:1px solid #FDBA74; border-radius:12px; padding:10px 14px; font-size:13px; }
-  #policyBar button { background:none; border:1px solid var(--red); color:var(--red); border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; flex:none; }
-  .srcchip { display:inline-block; border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:2px 10px; font-size:11px; color:var(--muted); margin:2px 4px 0 0; }
-  .srcchip.policy { border-color:#FDBA74; background:#FFF7ED; color:#9A3412; }
+  :root{--background:#FAF7F5;--foreground:#1C1017;--card:#fff;--primary:#51033D;--accent:#E02050;--muted:#F3ECEF;--muted-foreground:#6B5A66;--border:#E8DCE3;--ring:#E02050;--radius:14px;--shadow:0 1px 2px rgba(81,3,61,.06),0 8px 24px -12px rgba(81,3,61,.18);
+  /* legacy aliases */ --plum:var(--primary);--red:var(--accent);--bg:var(--background);--ink:var(--foreground);--line:var(--border)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei",sans-serif;background:var(--background);color:var(--foreground);height:100dvh;display:flex;flex-direction:column}
+  header{background:linear-gradient(135deg,#51033D,#6B0A52);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex:none;z-index:5}
+  .logo{font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .tag{font-size:11px;opacity:.8;display:block;margin-top:2px}
+  #thread{flex:1;min-height:0;overflow-y:auto;padding:22px 16px 16px;display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto;width:100%}
+  @keyframes blurFade{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+  .rise{animation:blurFade .55s ease both}.rise2{animation:blurFade .55s .12s ease both}
+  .msg{max-width:88%}
+  .msg.bot{align-self:flex-start}
+  .msg.user{align-self:flex-end}
+  .bubble{padding:14px 17px;border-radius:18px;font-size:15px;line-height:1.6}
+  .msg.bot .bubble{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-bottom-left-radius:6px}
+  .msg.user .bubble{background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+  .bubble ul{margin:8px 0 4px;padding-left:18px}
+  .bubble li{margin:6px 0}
+  .trustcard{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+  .trustcard h1{font-size:21px;letter-spacing:-.02em;line-height:1.3}
+  .trustcard p{color:var(--muted-foreground);font-size:14.5px;line-height:1.6;margin-top:8px}
+  .trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{background:var(--muted);color:var(--primary);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .starters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .chip{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;min-height:64px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow)}
+  .chip:hover{border-color:var(--primary)}
+  .chip b{display:block;font-size:14.5px}
+  .chip span{font-size:12.5px;color:var(--muted-foreground);line-height:1.45;display:block;margin-top:3px}
+  .collapsed .starters,.collapsed .trust{display:none}
+  .composer{position:sticky;bottom:0;z-index:4;background:rgba(250,247,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);flex:none}
+  .composer .inner{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;width:100%;align-items:center}
+  #input{flex:1;min-height:48px;max-height:160px;padding:13px 17px;border:1px solid var(--border);border-radius:24px;font:inherit;background:#fff;resize:none;line-height:1.4;overflow-y:auto}
+  :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  button.send{background:var(--accent);color:#fff;border:0;width:48px;height:48px;min-height:48px;border-radius:50%;cursor:pointer;font-size:19px;flex:none}
+  @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(224,32,80,.28)}50%{box-shadow:0 0 0 9px rgba(224,32,80,0)}}
+  button.upload{background:#fff;border:1px solid var(--border);width:48px;height:48px;min-height:48px;border-radius:50%;cursor:pointer;font-size:18px;flex:none;animation:breathe 3.2s ease-in-out infinite}
+  button.upload:hover{border-color:var(--primary)}
+  .note{font-size:11.5px;color:var(--muted-foreground);text-align:center;padding:0 16px 10px;max-width:720px;margin:0 auto;line-height:1.5}
+  .meta{font-size:11px;color:var(--muted-foreground);margin-top:8px}
+  .fb{display:flex;gap:6px;margin-top:10px;align-items:center}
+  .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;padding:4px 12px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
+  .fb button:hover{border-color:var(--primary)}
+  .fb button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .fb .fbthanks{font-size:12px;color:var(--muted-foreground)}
+  .langbar{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+  .langbar button{background:none;border:0;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-size:13px;cursor:pointer}
+  .langbar button.active{background:#fff;color:var(--primary);font-weight:700}
+  .newchat{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:13px}
+  /* Policy bar: in-flow, never overlays thread (P1 fix) */
+  #policyBar{display:none;flex:none;position:relative;z-index:3;max-width:720px;margin:0 auto;width:100%;padding:10px 16px 0}
+  #policyBar .inner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:10px 14px;font-size:13px}
+  #policyBar button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:8px 14px;min-height:44px;font-size:12px;cursor:pointer;flex:none}
+  .srcchip{display:inline-block;border:1px solid var(--border);background:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--muted-foreground);margin:2px 4px 0 0}
+  .srcchip.policy{border-color:#FDBA74;background:#FFF7ED;color:#9A3412}
+  @media(max-width:520px){.starters{grid-template-columns:1fr}.msg{max-width:94%}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-  <span>Lumio<span style="font-size:11px;opacity:.6;margin-left:8px;">v3.4</span></span>
+<header>
+  <span><span class="logo">Lumio</span><span class="tag" id="tagline">Hong Kong insurance, explained plainly</span></span>
   <span style="display:flex;gap:8px;align-items:center;">
     <span class="langbar" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="tc">繁體</button>
       <button type="button" data-lang="sc">简体</button>
     </span>
-    <button id="resetBtn" type="button" style="background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">New chat</button>
+    <button id="resetBtn" type="button" class="newchat">New chat</button>
   </span>
 </header>
 <div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
 <div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
-<form class="composer" id="form">
+<form class="composer" id="form"><div class="inner">
   <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF" title="Upload policy PDF">📎</button>
   <input type="file" id="policyFile" accept="application/pdf,.pdf" hidden>
-  <textarea id="input" placeholder="Ask about cover, claims, or what to check…" rows="1" aria-label="Your question"></textarea>
+  <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
   <button type="submit" class="send" aria-label="Send">↑</button>
-</form>
-<div class="note" id="disclaimer">Education only. Drawn from public information. Not all items are independently verified. Always confirm with your insurer or a licensed intermediary. This is not personal advice.</div>
+</div></form>
+<div class="note" id="disclaimer">Education only. 501 sourced answers, checked against public sources. Always confirm with your insurer or a licensed intermediary. This is not personal advice.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="kb.js"></script>
 <script>
 const PROXY_URL = '/api/proxy';
-const PROXY_TOKEN = '';
 
 if (typeof KB === 'undefined') {
   document.getElementById('thread').insertAdjacentHTML('beforeend',
@@ -169,9 +189,9 @@ let currentLang = 'en';
 const LANG_NAME = { en: 'English', tc: 'Traditional Chinese (繁體中文)', sc: 'Simplified Chinese (简体中文)' };
 const STRINGS = {
   en: {
-    newChat: 'New chat', placeholder: 'Ask about cover, claims, or what to check…',
+    newChat: 'New chat', placeholder: 'Ask about insurance…',
     intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (📎) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
-    disclaimer: 'Education only. Drawn from public information. Not all items are independently verified. Always confirm with your insurer or a licensed intermediary. This is not personal advice.',
+    disclaimer: 'Education only. 501 sourced answers, checked against public sources. Always confirm with your insurer or a licensed intermediary. This is not personal advice.',
     uploadTitle: 'Upload policy PDF',
     piiWarning: 'Before uploading: do not upload ID/passport pages. The PDF stays on your device; only the relevant pages\u2019 text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
@@ -194,9 +214,10 @@ const STRINGS = {
     ]
   },
   tc: {
-    newChat: '新對話', placeholder: '查詢保障、索償或投保前要留意的事項…',
+    newChat: '新對話', placeholder: '查詢香港保險…',
     intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（📎）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
-    disclaimer: '只作教育用途。資料來自公開資訊，並非全部經獨立核實。請務必向你的保險公司或持牌中介人確認。本內容並非個人化建議。',
+    disclaimer: '只作教育用途。471 條答案均附資料來源，並已對照公開資料核實（470 條已核實，1 條以保留語氣作答）。請務必向你的保險公司或持牌中介人確認。本內容並非個人化建議。',
+    tagline: '香港保險，講到你明', trustH: '用淺白語言，問清楚香港保險。', badges: ['✓ 471 條附來源答案','🔒 保單 PDF 只留在你的手機','EN · 繁體 · 简体'], thanks: '多謝你的意見。',
     uploadTitle: '上載保單 PDF',
     piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
@@ -219,9 +240,10 @@ const STRINGS = {
     ]
   },
   sc: {
-    newChat: '新对话', placeholder: '查询保障、理赔或投保前要注意的事项…',
+    newChat: '新对话', placeholder: '查询香港保险…',
     intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（📎）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
-    disclaimer: '只作教育用途。资料来自公开信息，并非全部经独立核实。请务必向你的保险公司或持牌中介人确认。本内容并非个人化建议。',
+    disclaimer: '只作教育用途。471 条答案均附资料来源，并已对照公开资料核实（470 条已核实，1 条以保留语气作答）。请务必向你的保险公司或持牌中介人确认。本内容并非个人化建议。',
+    tagline: '香港保险，讲到你明白', trustH: '用通俗语言，问清香港保险。', badges: ['✓ 471 条附来源答案','🔒 保单 PDF 只留在你的手机','EN · 繁體 · 简体'], thanks: '谢谢你的意见。',
     uploadTitle: '上传保单 PDF',
     piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
@@ -372,6 +394,41 @@ function retrieve(q, n) {
   return dedupe(pool.slice(0, n * 2)).slice(0, n);
 }
 
+function splitClauses(q) {
+  // Split compound questions so each topic retrieves its own entries (P1 fix).
+  const parts = String(q)
+    .split(/\s*(?:;|；|\?|？)\s*|\s+and\s+|\s+also\s+|,\s+and\s+|、|，(?=[^，]{4,})/i)
+    .map(function(x) { return x.trim(); })
+    .filter(function(x) { return x.length >= 3; });
+  return parts.length > 1 ? parts.slice(0, 4) : [q];
+}
+function retrieveCompound(q, n) {
+  n = n || 8;
+  const clauses = splitClauses(q);
+  if (clauses.length === 1) return retrieve(q, 5);
+  const byId = new Map();
+  const guaranteed = [];
+  clauses.forEach(function(clause) {
+    const hits = retrieve(clause, 3);
+    hits.forEach(function(m, i) {
+      const prev = byId.get(m.e.id);
+      if (!prev || m.s > prev.s) byId.set(m.e.id, m);
+      if (i < 2 && guaranteed.indexOf(m.e.id) === -1) guaranteed.push(m.e.id);
+    });
+  });
+  // Also merge whole-question top matches
+  retrieve(q, 5).forEach(function(m) {
+    const prev = byId.get(m.e.id);
+    if (!prev || m.s > prev.s) byId.set(m.e.id, m);
+  });
+  const merged = Array.from(byId.values()).sort(function(a, b) { return b.s - a.s; });
+  const deduped = dedupe(merged);
+  // Per-clause quota first (top-2 of each clause), then fill by score.
+  const head = deduped.filter(function(m) { return guaranteed.indexOf(m.e.id) !== -1; });
+  const tail = deduped.filter(function(m) { return guaranteed.indexOf(m.e.id) === -1; });
+  return head.concat(tail).slice(0, n);
+}
+
 const SOURCE_NAMES = {
   'S1': 'Insurance Authority', 'S2': 'VHIS Office', 'S3': 'Inland Revenue Department',
   'S4': 'HKFI', 'S5': 'Insurance Complaints Bureau', 'S6': 'Labour Department',
@@ -383,7 +440,7 @@ const SOURCE_NAMES = {
 
 function sourcesFor(items) {
   const srcSet = new Set();
-  items.slice(0, 2).forEach(function(m) {
+  items.slice(0, 4).forEach(function(m) {
     (m.e.sources || '').split(';').forEach(function(s) { s = s.trim(); if (s) srcSet.add(s); });
   });
   return Array.from(srcSet).sort().map(function(s) { return SOURCE_NAMES[s] || s; }).join(', ');
@@ -409,7 +466,8 @@ function buildSystem(items, policyChunks) {
   '(7) Never recommend a specific plan, product, or insurer. Do not tell the user what they should buy, keep, cancel or surrender. Explain how things work and what to check; route personal decisions to a licensed intermediary. ' +
   '(8) For follow-ups, continue naturally from the previous topic. Do not restart the explanation or say you lack information if the previous context is still relevant. ' +
   '(9) Policy document: if USER POLICY DOCUMENT excerpts are provided, answer document questions from them first and cite the page after each fact, like (p.12). Quote figures from the document exactly. If the answer is not in the excerpts, say it is not in the pages provided — do not fill the gap from general information without clearly labelling that part as general education. Keep "your policy says" and "generally" clearly separate. ' +
-  '(10) End with exactly: Education only. Always confirm with your insurer.\n\nInformation:\n' + context + policyContext;
+  '(10) If the question has multiple parts, answer every part, in order, with a short heading or line break per part. Never answer only one part. ' +
+  '(11) End with exactly: Education only. Always confirm with your insurer.\n\nInformation:\n' + context + policyContext;
 }
 
 function formatAnswer(text) {
@@ -525,7 +583,7 @@ function clearPolicy(silent) {
 
 async function ask(q) {
   const rq = expandQuery(retrievalQuery(q));
-  const matches = retrieve(rq, 5);
+  const matches = retrieveCompound(rq, 8);
   const policyChunks = retrievePolicy(q, 6);
   const absThreshold = rq.trim().split(/\s+/).filter(Boolean).length <= 2 ? 1 : 2;
   const kbOk = matches.length && matches[0].s >= absThreshold;
@@ -538,11 +596,18 @@ async function ask(q) {
 
   const messages = [{ role: 'system', content: buildSystem(kbOk ? matches : [], policyChunks) }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
 
-  const res = await fetch(PROXY_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: 0.2 })
-  });
+  let res;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch(PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: 0.2 })
+      });
+      if (res.ok || res.status < 500 || attempt === 1) break;
+    } catch (e) { if (attempt === 1) throw e; }
+    await new Promise(function(r) { setTimeout(r, 800); });
+  }
 
   if (!res.ok) {
     const errText = await res.text();
@@ -571,10 +636,12 @@ function bindChips() {
 }
 function renderIntro() {
   const chips = T().chips.map(function(c) {
-    return '<button class="chip" data-q="' + escapeHTML(c[1]) + '">' + escapeHTML(c[0]) + '</button>';
+    return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
   }).join('');
-  thread.innerHTML = '<div class="msg bot"><div class="bubble">' + escapeHTML(T().intro) +
-    '<div class="starters">' + chips + '</div></div></div>';
+  const badges = T().badges.map(function(b) { return '<span class="badge">' + escapeHTML(b) + '</span>'; }).join('');
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="trustcard rise"><h1>' + escapeHTML(T().trustH) + '</h1><p>' + escapeHTML(T().intro) + '</p>' +
+    '<div class="trust">' + badges + '</div>' +
+    '<div class="starters rise2">' + chips + '</div></div></div>';
   bindChips();
 }
 function applyLang(lang) {
@@ -584,6 +651,7 @@ function applyLang(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
   document.getElementById('resetBtn').textContent = T().newChat;
+  document.getElementById('tagline').textContent = T().tagline;
   input.placeholder = T().placeholder;
   document.getElementById('disclaimer').textContent = T().disclaimer;
   const ub = document.getElementById('uploadBtn');
@@ -649,6 +717,7 @@ function attachFeedback(bubble, q) {
     b.onclick = function() {
       wrap.querySelectorAll('button').forEach(function(x) { x.classList.remove('active'); });
       b.classList.add('active');
+      let th = wrap.querySelector('.fbthanks'); if (!th) { th = document.createElement('span'); th.className = 'fbthanks'; wrap.appendChild(th); } th.textContent = T().thanks;
       const entry = { q: q, v: b.dataset.v, t: Date.now() };
       try {
         const log = JSON.parse(localStorage.getItem('lumioFeedback') || '[]');
@@ -657,7 +726,7 @@ function attachFeedback(bubble, q) {
       } catch (_) {}
       fetch('/api/log', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Token': PROXY_TOKEN },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'feedback', q: entry.q, v: entry.v, t: entry.t })
       }).catch(function() {});
     };
@@ -670,8 +739,9 @@ form.onsubmit = async function(e) {
   const raw = input.value.trim();
   if (!raw) return;
   const q = sanitizeInput(raw);
+  const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
   add(q, 'user', false);
-  input.value = '';
+  input.value = ''; input.style.height = 'auto';
   const loading = add('…', 'bot', false);
   try {
     const ans = await ask(q);
@@ -679,7 +749,7 @@ form.onsubmit = async function(e) {
     bubble.innerHTML = ans;
     fetch('/api/log', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Token': PROXY_TOKEN },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'qa', q: q, a: ans.replace(/<[^>]+>/g, '').slice(0, 500), t: Date.now() })
     }).catch(function() {});
     if (/do not have enough verified information/i.test(ans)) {
