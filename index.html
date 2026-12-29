@@ -20,9 +20,9 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:system-ui,-apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei",sans-serif;font-size:15px;background:var(--background);color:var(--foreground);height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
-  header{background:linear-gradient(135deg,#51033D,#6B0A52);color:#fff;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;flex:none;z-index:5;min-height:52px}
+  header{background:#51033D;color:#fff;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;flex:none;z-index:5;min-height:52px}
   .brand{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1 1 auto;overflow:hidden}
-  .logo{font-weight:700;font-size:17px;letter-spacing:-.02em;flex:none;line-height:1.2}
+  .logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;font-weight:700;font-size:17px;letter-spacing:-.02em;flex:none;line-height:1.2}
   .hactions{display:flex;gap:6px;align-items:center;flex:none}
   .tag{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   #thread{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;max-width:720px;margin:0 auto;width:100%}
@@ -130,7 +130,7 @@
   /* Design polish: taste + micro-interactions (Instagram design repos roundup) */
   *{-webkit-tap-highlight-color:transparent}
   ::selection{background:rgba(224,32,80,.18)}
-  h1,.logo{letter-spacing:-.02em}
+  h1,.logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;letter-spacing:-.02em}
   .trustcard h1{font-size:21px;line-height:1.25;font-weight:800}
   button,.chip,.langbar button{transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s,background .16s,box-shadow .16s}
   button:active,.chip:active{transform:scale(.97)}
