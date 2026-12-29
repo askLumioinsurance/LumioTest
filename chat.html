@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lumio">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.svg">
 <style>
@@ -251,6 +251,21 @@
   .starters2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
   .starters2 .chip{border:1.5px solid var(--border);border-radius:14px;box-shadow:none;min-height:64px;padding:12px}
   @media(max-width:380px){.home h1{font-size:30px}.starters2{grid-template-columns:1fr}}
+  /* --- additions 30 Dec 2026 --- */
+  .srcchip.note-chip{background:#FFF6D6;color:#6B4E00;border-radius:6px;padding:1px 6px}
+  .transnote{margin-top:8px;font-size:12.5px;color:var(--muted-foreground);border-left:2px solid var(--border);padding-left:9px;line-height:1.45}
+  .verdict{margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.45}
+  .verdict.ok{color:var(--jade)} .verdict.warn{color:var(--chop)}
+  .calcgrid{margin-top:6px}
+  .calcgrid .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .calcgrid label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+  .calcgrid input,.calcgrid select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink2);min-height:48px}
+  .calcresult{margin-top:18px;background:var(--mist);border-radius:14px;padding:15px 16px;font-size:14.5px;line-height:1.5}
+  .calcresult b{display:block;font-size:23px;margin-top:3px;color:var(--jade);letter-spacing:-.02em}
+  .calcresult .sub{font-size:12.5px;color:var(--muted-foreground);margin-top:6px}
+  #privacyLine{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #privacyLine a{color:var(--jade);font-weight:700;text-decoration:none;border-bottom:1px solid var(--jade)}
+  @media(max-width:520px){.calcgrid .row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,13 +300,16 @@
     <button type="button" id="dbgExportJson" class="primary">Export JSON</button>
     <button type="button" id="dbgExportCsv">Export CSV</button>
     <button type="button" id="dbgClear">Clear log</button>
+    <button type="button" id="dbgWipe">Delete my data</button>
     <button type="button" id="dbgClose">✕ Close</button>
   </div>
   <div id="dbgList"></div>
 </div></section>
 <div class="note" id="disclaimer">Education only, not personal advice.</div>
+<div class="note" id="privacyLine"><a href="privacy.html" id="privacyLink">Privacy &amp; data</a></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="lang.js"></script>
 <script src="kb.js"></script>
 <script>
 const PROXY_URL = '/api/proxy';
@@ -408,6 +426,18 @@ const STRINGS = {
     tooBig: 'That file is too large (max 25MB / 150 pages).',
     noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (+) and ask me about it directly.',
     basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
+    kbChecked: function(d, m) { return 'KB checked ' + d + (m >= 6 ? ' · ' + m + ' months old, confirm current rules' : ''); },
+    generalNote: 'General practice, not a named official document.',
+    calcH: 'Calculators', calcNote: 'Illustration only. Not a recommendation and not a quote.',
+    calcCover: 'Cover check', calcCoverSub: 'Income multiple, minus what you already have',
+    calcIncome: 'Annual income (HK$)', calcExisting: 'Existing life cover (HK$)', calcMultiple: 'Income multiple',
+    calcGap: 'Illustrative cover to consider', calcNoGap: 'Your existing cover already exceeds this illustration.',
+    calcPremium: 'Premium illustration', calcPremiumSub: 'What you pay, against an assumed return',
+    calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
+    calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
+    copy: 'Copy details', copied: 'Copied',
+    verdictAll: 'All four match. Confirm with the company anyway.',
+    verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
     chips: [
       ['Helper', 'Is employees compensation insurance required for a helper?'],
       ['VHIS', 'What is the difference between VHIS Standard and Flexi?'],
@@ -434,6 +464,18 @@ const STRINGS = {
     tooBig: '檔案太大（上限 25MB／150 頁）。',
     noInfo: '我沒有足夠經核實的資料回答這一點。<br><br>可以查詢具體保障——自願醫保、外傭、旅遊、家居、汽車、人壽或危疾。',
     basedOn: '資料來源：', yourPolicy: '你的保單', generalGuide: '一般指南',
+    kbChecked: function(d, m) { return '知識庫覆核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 個月，請確認最新規則' : ''); },
+    generalNote: '一般行業做法，並非具名官方文件。',
+    calcH: '計算工具', calcNote: '只作示意，並非建議，亦非報價。',
+    calcCover: '保障需要試算', calcCoverSub: '收入倍數，減去你已有的保障',
+    calcIncome: '年薪（港幣）', calcExisting: '現有人壽保障（港幣）', calcMultiple: '收入倍數',
+    calcGap: '可考慮的示意保障額', calcNoGap: '你現有的保障已高於此示意金額。',
+    calcPremium: '保費示意', calcPremiumSub: '你付的錢，對比假設回報',
+    calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
+    calcPaid: '總供款', calcValue: '期末示意價值',
+    copy: '複製資料', copied: '已複製',
+    verdictAll: '四項都吻合。仍請向公司確認。',
+    verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
     chips: [
       ['外傭', '聘請外傭是否必須購買勞工保險？'],
       ['自願醫保', '自願醫保標準計劃與靈活計劃有甚麼分別？'],
@@ -460,6 +502,18 @@ const STRINGS = {
     tooBig: '文件太大（上限 25MB／150 页）。',
     noInfo: '我没有足够经核实的资料回答这一点。<br><br>可以查询具体保障——自愿医保、外佣、旅游、家居、汽车、人寿或重疾。',
     basedOn: '资料来源：', yourPolicy: '你的保单', generalGuide: '一般指南',
+    kbChecked: function(d, m) { return '知识库复核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 个月，请确认最新规则' : ''); },
+    generalNote: '一般行业做法，并非具名官方文件。',
+    calcH: '计算工具', calcNote: '仅作示意，并非建议，也非报价。',
+    calcCover: '保障需要试算', calcCoverSub: '收入倍数，减去你已有的保障',
+    calcIncome: '年薪（港币）', calcExisting: '现有人寿保障（港币）', calcMultiple: '收入倍数',
+    calcGap: '可考虑的示意保障额', calcNoGap: '你现有的保障已高于此示意金额。',
+    calcPremium: '保费示意', calcPremiumSub: '你付的钱，对比假设回报',
+    calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
+    calcPaid: '总供款', calcValue: '期末示意价值',
+    copy: '复制资料', copied: '已复制',
+    verdictAll: '四项都吻合。仍请向公司确认。',
+    verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
     chips: [
       ['外佣', '聘请外佣是否必须购买劳工保险？'],
       ['自愿医保', '自愿医保标准计划与灵活计划有什么分别？'],
@@ -657,43 +711,32 @@ const SOURCE_URLS = {
   'Department of Health': 'https://www.dh.gov.hk/english/',
   'Hospital Authority': 'https://www.ha.org.hk/visitor/ha_index.asp?Lang=ENG'
 };
-const CHECKED_LABEL = { en: 'Checked 29 Dec 2026', tc: '2026年12月29日查核', sc: '2026年12月29日查核' };
-function sourcesHTML(items) {
-  return sourcesFor(items).split(', ').filter(Boolean).map(function(n) {
+// S8 and S20 have no single named document behind them. They are shown as
+// "general practice" rather than as an official anchor, so the page never
+// claims a source it cannot point at.
+const GENERAL_SOURCES = new Set(['S8', 'S20']);
+function sourcesFromUsed(used) {
+  const official = new Set(), general = new Set();
+  (used || []).forEach(function(u) {
+    (u.sources || '').split(';').forEach(function(s) {
+      s = s.trim(); if (!s) return;
+      const name = SOURCE_NAMES[s] || s;
+      if (GENERAL_SOURCES.has(s)) general.add(name); else official.add(name);
+    });
+  });
+  const link = function(n) {
     const u = SOURCE_URLS[n];
     return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + escapeHTML(n) + '</a>' : escapeHTML(n);
-  }).join(', ');
+  };
+  return { official: Array.from(official).sort().map(link).join(', '), general: Array.from(general).sort() };
 }
-function sourcesFor(items) {
-  const srcSet = new Set();
-  items.slice(0, 4).forEach(function(m) {
-    (m.e.sources || '').split(';').forEach(function(s) { s = s.trim(); if (s) srcSet.add(s); });
-  });
-  return Array.from(srcSet).sort().map(function(s) { return SOURCE_NAMES[s] || s; }).join(', ');
-}
-
-function buildSystem(items, policyChunks) {
-  const context = items.map(function(m) {
-    const tag = (m.e.status !== 'G' && m.e.status !== 'V') ? ' [Partial]' : '';
-    return 'Topic: ' + m.e.q + tag + '\nInformation: ' + m.e.a;
-  }).join('\n---\n');
-  let policyContext = '';
-  if (policyChunks && policyChunks.length) {
-    policyContext = '\n\nUSER POLICY DOCUMENT (excerpts from the user\u2019s own uploaded policy; page numbers in brackets):\n' +
-      policyChunks.map(function(c) { return '[p.' + c.page + '] ' + c.text; }).join('\n---\n');
-  }
-  return 'You are Señor Pico, the friendly guide inside Lumio, an education-only insurance guide for Hong Kong. Answer from the information below in a clear, practical style. Rules: ' +
-  '(1) Answer in ' + LANG_NAME[currentLang] + ', regardless of the language of the information below. Keep proper nouns, plan names and figures as written. ' +
-  '(2) Exact figures first: if the information contains a hard limit, range, percentage, date or specific rule, state it plainly in the first two lines, quoted exactly — never round, estimate or invent figures. ' +
-  '(3) BE BRIEF: default under 150 words, summary under 250 words. Lead with the answer, then key figures as short bullets. No repeating tables already shown, no generic checklists, max 3 next steps only if truly useful. Prefer short, clear points. When the question is about what to check, what to do, or what is usually covered, use a short checklist (lines starting with "- "). ' +
-  '(4) Worked examples: when numbers help, give one simple worked example and label it clearly, e.g. "Example (illustration only):". Never present an example as the user\u2019s own outcome. ' +
-  '(5) If an entry is marked [Partial], hedge naturally inside the sentence (e.g. "subject to the policy wording" or "confirm with the insurer"). Never show the raw [Partial] tag. ' +
-  '(6) Only say you do not have enough information if nothing useful is in the context. Do not invent figures or rules. ' +
-  '(7) Never recommend a specific plan, product, or insurer. Do not tell the user what they should buy, keep, cancel or surrender. Explain how things work and what to check; route personal decisions to a licensed intermediary. ' +
-  '(8) For follow-ups, continue naturally from the previous topic. Do not restart the explanation or say you lack information if the previous context is still relevant. ' +
-  '(9) Policy document: if USER POLICY DOCUMENT excerpts are provided, answer document questions from them first and cite the page after each fact, like (p.12). Quote figures from the document exactly. If the answer is not in the excerpts, say it is not in the pages provided — do not fill the gap from general information without clearly labelling that part as general education. Keep "your policy says" and "generally" clearly separate. ' +
-  '(10) If the question has multiple parts, answer every part, in order, with a short heading or line break per part. Never answer only one part. ' +
-  '(11) Do not add an education-only footer; the page already shows it once. Scannable answers: key number or answer first, then what it means, then what to check.\n\nInformation:\n' + context + policyContext;
+function checkedLabel(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return '';
+  const months = Math.max(0, Math.round((Date.now() - d.getTime()) / 2592000000));
+  const locale = currentLang === 'tc' ? 'zh-HK' : currentLang === 'sc' ? 'zh-CN' : 'en-GB';
+  return T().kbChecked(d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }), months);
 }
 
 function formatAnswer(text) {
@@ -941,14 +984,23 @@ function clearPolicy(silent) {
 const REVIEW_KEY = 'lumioReviewLog.v1';
 const REVIEW_CAP = 200;
 let lastReviewId = null;
+const REVIEW_DAYS = 7;
+let debugOn = false; // the log only exists while Review is switched on
 function reviewLoad() {
-  try { const v = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]'); return Array.isArray(v) ? v : []; }
-  catch (_) { return []; }
+  try {
+    const v = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]');
+    if (!Array.isArray(v)) return [];
+    const cutoff = Date.now() - REVIEW_DAYS * 24 * 3600 * 1000;
+    return v.filter(function (e) { return (e && e.t ? e.t : 0) >= cutoff; });
+  } catch (_) { return []; }
 }
 function reviewSave(log) {
-  try { localStorage.setItem(REVIEW_KEY, JSON.stringify(log.slice(-REVIEW_CAP))); } catch (_) {}
+  const cutoff = Date.now() - REVIEW_DAYS * 24 * 3600 * 1000;
+  const kept = log.filter(function (e) { return (e && e.t ? e.t : 0) >= cutoff; }).slice(-REVIEW_CAP);
+  try { localStorage.setItem(REVIEW_KEY, JSON.stringify(kept)); } catch (_) {}
 }
 function reviewAdd(entry) {
+  if (!debugOn) return null; // nothing is kept unless the owner switches Review on
   entry.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   entry.t = Date.now();
   entry.iso = new Date(entry.t).toISOString();
@@ -981,6 +1033,7 @@ function policyDebug(chunks) {
 }
 
 let lastSmalltalk = false;
+let lastNoInfo = false;
 function smalltalkReply(q) {
   const t = q.trim().toLowerCase().replace(/[!！。.,，~\s]+$/g, '');
   if (/^(hi+|hello|hey+|hola|yo|good (morning|afternoon|evening)|你好|您好|哈囉|哈啰|早晨|早上好|下午好|晚上好|在嗎|在吗)$/.test(t)) return T().greet;
@@ -992,73 +1045,92 @@ function smalltalkReply(q) {
 async function ask(q) {
   const _t0 = (window.performance && performance.now) ? performance.now() : Date.now();
   const _lat = function() { return Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - _t0); };
-  lastSmalltalk = false;
+  lastSmalltalk = false; lastNoInfo = false;
   const st = smalltalkReply(q);
   if (st) { lastSmalltalk = true; reviewAdd({ kind:'smalltalk', lang: currentLang, q: q, a: st, kb: [], policy: [], latencyMs: _lat() }); history.push({ role:'user', content:q }, { role:'assistant', content: st }); if (history.length > MAX_TURNS*2) history.splice(0, history.length - MAX_TURNS*2); return escapeHTML(st); }
   const rq = expandQuery(retrievalQuery(q));
   const isSummary = !!(policyDoc && SUMMARY_INTENT.test(q));
   const matches = isSummary ? [] : retrieveCompound(rq, 8);
-  let policyChunks = isSummary ? summaryChunks() : retrievePolicy(q, 6);
-  if (policyDoc && !policyChunks.length) policyChunks = summaryChunks();
+  // Only the document's own summary question pulls summary chunks. An unrelated
+  // question used to drag 8 policy excerpts in and answer through the document.
+  const policyChunks = isSummary ? summaryChunks() : retrievePolicy(q, 6);
   const absThreshold = rq.trim().split(/\s+/).filter(Boolean).length <= 2 ? 1 : 2;
   const kbOk = matches.length && matches[0].s >= absThreshold;
   if (!kbOk && !policyChunks.length) {
-    const msg = T().noInfo;
-    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: msg.replace(/<[^>]+>/g, ''), kb: kbDebug(matches), policy: [], latencyMs: _lat() });
+    lastNoInfo = true;
+    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: T().noInfo.replace(/<[^>]+>/g, ''), kb: kbDebug(matches), policy: [], latencyMs: _lat() });
     history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
     if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
-    return msg;
+    return T().noInfo;
   }
 
-  // Proxy rejects any message >8000 chars — cap system context with headroom.
-  // Drop lowest-ranked KB entries first, then trim policy chunk text.
-  let kbItems = kbOk ? matches.slice() : [];
-  let sysContent = buildSystem(kbItems, policyChunks);
-  while (sysContent.length > 7400 && kbItems.length > 1) { kbItems.pop(); sysContent = buildSystem(kbItems, policyChunks); }
-  if (sysContent.length > 7400 && policyChunks.length) {
-    const over = sysContent.length - 7400;
-    const per = Math.ceil(over / policyChunks.length) + 20;
-    policyChunks = policyChunks.map(function(c) { return { page: c.page, text: c.text.slice(0, Math.max(200, c.text.length - per)) }; });
-    sysContent = buildSystem(kbItems, policyChunks);
-  }
-  if (sysContent.length > 7400) sysContent = sysContent.slice(0, 7400);
-  const messages = [{ role: 'system', content: sysContent }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
+  // The page sends entry IDs and page excerpts, never prompt text. The server
+  // looks the entries up itself and owns the rules, so nothing here can inject
+  // a system prompt or put words in Lumio's mouth.
+  const kbItems = kbOk ? matches.slice(0, 6) : [];
+  const payload = {
+    question: q,
+    entryIds: kbItems.map(function(m) { return m.e.id; }),
+    policy: policyChunks.map(function(c) { return { page: c.page, text: String(c.text).slice(0, 900) }; }),
+    history: history.slice(-MAX_TURNS),
+    lang: currentLang
+  };
 
-  let res;
+  let res = null, data = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       res = await fetch(PROXY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'deepseek-chat', messages: messages, temperature: 0.2 })
+        body: JSON.stringify(payload)
       });
       if (res.ok || res.status < 500 || attempt === 1) break;
-    } catch (e) { if (attempt === 1) { reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: ' + ((e && e.message) || e), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() }); throw e; } }
+    } catch (e) {
+      if (attempt === 1) { reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: ' + ((e && e.message) || e), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() }); throw e; }
+    }
     await new Promise(function(r) { setTimeout(r, 800); });
   }
 
-  if (!res.ok) {
-    const errText = await res.text();
-    reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: API ' + res.status + ': ' + errText.slice(0, 200), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
-    throw new Error('API ' + res.status + ': ' + errText.slice(0, 200));
+  if (!res || !res.ok) {
+    const errText = res ? await res.text() : 'network';
+    reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: API ' + (res ? res.status : 'network') + ': ' + errText.slice(0, 200), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
+    throw new Error('API ' + (res ? res.status : 'network') + ': ' + errText.slice(0, 200));
   }
-  const data = await res.json();
-  const plain = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'No response.';
+  data = await res.json();
+
+  if (data && data.noInfo) {
+    lastNoInfo = true;
+    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: T().noInfo.replace(/<[^>]+>/g, ''), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
+    history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
+    if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+    return T().noInfo;
+  }
+
+  const plain = (data && data.answer) || 'No response.';
   history.push({ role:'user', content:q }, { role:'assistant', content: plain });
   if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
   reviewAdd({ kind: isSummary ? 'summary' : 'qa', lang: currentLang, q: q, a: plain,
     kb: kbDebug(kbItems), kbConsidered: kbDebug(matches), policy: policyDebug(policyChunks),
     policyName: policyDoc ? policyDoc.name : null, latencyMs: _lat() });
+
   let chips = '';
-  if (policyChunks.length) {
-    const pages = Array.from(new Set(policyChunks.map(function(c) { return c.page; }))).sort(function(a, b) { return a - b; });
-    chips += '<span class="srcchip policy">' + escapeHTML(T().yourPolicy) + ' p.' + pages.join(', p.') + '</span>';
+  if (data.policyPages && data.policyPages.length) {
+    chips += '<span class="srcchip policy">' + escapeHTML(T().yourPolicy) + ' p.' + data.policyPages.join(', p.') + '</span>';
   }
-  if (kbItems.length) chips += '<span class="srcchip">' + escapeHTML(T().generalGuide) + ': ' + sourcesHTML(kbItems) + ' · ' + escapeHTML(CHECKED_LABEL[currentLang] || CHECKED_LABEL.en) + '</span>';
+  if (data.used && data.used.length) {
+    const src = sourcesFromUsed(data.used);
+    let line = escapeHTML(T().generalGuide) + ': ' + (src.official || escapeHTML(src.general.join(', ')));
+    if (src.official && src.general.length) line += ', ' + escapeHTML(src.general.join(', '));
+    line += ' · ' + escapeHTML(checkedLabel(data.checked));
+    chips += '<span class="srcchip">' + line + '</span>';
+    if (src.general.length) chips += '<span class="srcchip note-chip">' + escapeHTML(T().generalNote) + '</span>';
+  }
   let fx = '';
   if (/HK\$|premium|保費|保费|surrender|退保|¥|RMB|CNY|人民幣|人民币/i.test(q + ' ' + plain) &&
       !document.getElementById('fxAmt')) fx = fxHTML();
-  const out = formatAnswer(plain) + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
+  const trans = (currentLang !== 'en' && window.LumioLang)
+    ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
+  const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
   if (fx) setTimeout(fxInit, 0);
   return out;
 }
@@ -1205,6 +1277,8 @@ function renderIntro() {
     '<div class="also"><h2>' + escapeHTML(h.also) + '</h2>' +
       '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
       '<button type="button" class="link" id="alsoSurrender">' + escapeHTML(h.surrenderQ) + ' →</button>' +
+      '<button type="button" class="link" id="alsoCover">' + escapeHTML(T().calcCover) + ' →</button>' +
+      '<button type="button" class="link" id="alsoPremium">' + escapeHTML(T().calcPremium) + ' →</button>' +
     '</div></div></div>';
   const pc = document.getElementById('prevChat');
   if (pc) pc.onclick = function() { restoreChat(); };
@@ -1216,6 +1290,8 @@ function renderIntro() {
     input.value = chips[5] ? chips[5][1] : h.surrenderQ;
     form.requestSubmit();
   };
+  document.getElementById('alsoCover').onclick = renderCover;
+  document.getElementById('alsoPremium').onclick = renderPremium;
 }
 function renderSeller() {
   const h = H();
@@ -1233,6 +1309,13 @@ function renderSeller() {
     '<p class="sub" style="margin-top:12px">' + escapeHTML(h.honest) + '</p>' +
     '</div></div>';
   document.getElementById('sellerBack').onclick = renderIntro;
+  ['sellerName', 'sellerLicence', 'sellerCompany'].forEach(function(id) {
+    const el = document.getElementById(id);
+    try { const v = sessionStorage.getItem('lumio.' + id); if (v) el.value = v; } catch (_) {}
+    el.addEventListener('input', function() {
+      try { sessionStorage.setItem('lumio.' + id, el.value); } catch (_) {}
+    });
+  });
   document.getElementById('sellerStart').onclick = function() {
     renderSellerResult(
       document.getElementById('sellerName').value.trim(),
@@ -1255,12 +1338,29 @@ function renderSellerResult(name, licence, company) {
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickActive) + '</span></label>' +
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickCo) + '</span></label>' +
     '</div>' +
+    '<div class="verdict" id="sellerVerdict" role="status" aria-live="polite"></div>' +
     '<p class="mismatch">' + h.mismatch + '</p>' +
+    '<button type="button" class="ghostbtn" id="copySeller">' + escapeHTML(T().copy) + '</button>' +
     '<button type="button" class="ghostbtn" id="uploadShot">' + escapeHTML(h.uploadShot) + '</button>' +
     '<p class="sub" style="margin-top:12px">' + escapeHTML(h.honest) + '</p>' +
     '</div></div>';
   document.getElementById('resultBack').onclick = renderSeller;
   document.getElementById('uploadShot').onclick = function() { document.getElementById('uploadBtn').click(); };
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('.ticklist input'));
+  const updateVerdict = function() {
+    const n = boxes.filter(function(b) { return b.checked; }).length;
+    const el = document.getElementById('sellerVerdict');
+    el.textContent = n === 4 ? T().verdictAll : T().verdictSome;
+    el.className = 'verdict ' + (n === 4 ? 'ok' : 'warn');
+  };
+  boxes.forEach(function(b) { b.addEventListener('change', updateVerdict); });
+  const copyBtn = document.getElementById('copySeller');
+  copyBtn.onclick = function() {
+    const txt = [name, licence, company].filter(Boolean).join('\n');
+    const done = function() { copyBtn.textContent = T().copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+    else done();
+  };
 }
 function renderAsk() {
   const h = H();
@@ -1275,8 +1375,84 @@ function renderAsk() {
   bindChips();
   input.focus();
 }
+function renderCover() {
+  const t = T();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="coverBack">← ' + escapeHTML(H().back) + '</button>' +
+    '<h1>' + escapeHTML(t.calcCover) + '</h1><p class="sub">' + escapeHTML(t.calcCoverSub) + '</p>' +
+    '<div class="calcgrid">' +
+      '<label for="cvIncome">' + escapeHTML(t.calcIncome) + '</label>' +
+      '<input id="cvIncome" type="number" inputmode="numeric" min="0" step="1000" value="600000">' +
+      '<label for="cvExisting">' + escapeHTML(t.calcExisting) + '</label>' +
+      '<input id="cvExisting" type="number" inputmode="numeric" min="0" step="1000" value="0">' +
+      '<label for="cvMult">' + escapeHTML(t.calcMultiple) + '</label>' +
+      '<select id="cvMult"><option value="5">5×</option><option value="10" selected>10×</option><option value="15">15×</option></select>' +
+    '</div>' +
+    '<div class="calcresult" id="cvOut" role="status" aria-live="polite"></div>' +
+    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
+    '</div></div>';
+  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
+  const calc = function() {
+    const income = Math.max(0, Number(document.getElementById('cvIncome').value) || 0);
+    const existing = Math.max(0, Number(document.getElementById('cvExisting').value) || 0);
+    const mult = Number(document.getElementById('cvMult').value) || 10;
+    const target = income * mult;
+    const gap = target - existing;
+    document.getElementById('cvOut').innerHTML = gap > 0
+      ? '<div>' + escapeHTML(t.calcGap) + '<b>' + money(gap) + '</b>' +
+        '<div class="sub">' + mult + '× ' + money(income) + ' − ' + money(existing) + '</div></div>'
+      : '<div><b>' + money(0) + '</b><div class="sub">' + escapeHTML(t.calcNoGap) + '</div></div>';
+  };
+  document.getElementById('coverBack').onclick = renderIntro;
+  ['cvIncome', 'cvExisting', 'cvMult'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+}
+
+function renderPremium() {
+  const t = T();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="premBack">← ' + escapeHTML(H().back) + '</button>' +
+    '<h1>' + escapeHTML(t.calcPremium) + '</h1><p class="sub">' + escapeHTML(t.calcPremiumSub) + '</p>' +
+    '<div class="calcgrid">' +
+      '<div class="row2">' +
+        '<div><label for="pmMonthly">' + escapeHTML(t.calcMonthly) + '</label>' +
+        '<input id="pmMonthly" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>' +
+        '<div><label for="pmYears">' + escapeHTML(t.calcYears) + '</label>' +
+        '<input id="pmYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="10"></div>' +
+      '</div>' +
+      '<label for="pmRate">' + escapeHTML(t.calcRate) + '</label>' +
+      '<select id="pmRate"><option value="0">0%</option><option value="0.02">2%</option><option value="0.04" selected>4%</option><option value="0.06">6%</option></select>' +
+    '</div>' +
+    '<div class="calcresult" id="pmOut" role="status" aria-live="polite"></div>' +
+    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
+    '</div></div>';
+  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
+  const calc = function() {
+    const m = Math.max(0, Number(document.getElementById('pmMonthly').value) || 0);
+    const y = Math.min(40, Math.max(1, Number(document.getElementById('pmYears').value) || 1));
+    const r = Number(document.getElementById('pmRate').value) || 0;
+    const paid = m * 12 * y;
+    const months = y * 12;
+    const i = r / 12;
+    const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
+    document.getElementById('pmOut').innerHTML =
+      '<div>' + escapeHTML(t.calcPaid) + '<b>' + money(paid) + '</b>' +
+      '<div class="sub">' + escapeHTML(t.calcValue) + ': ' + money(value) + ' · ' + Math.round(r * 100) + '%</div></div>';
+  };
+  document.getElementById('premBack').onclick = renderIntro;
+  ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+}
+
 function applyLang(lang) {
   currentLang = lang;
+  if (window.LumioLang) LumioLang.set(lang);
   document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans');
   document.querySelectorAll('.langbar button').forEach(function(b) {
     b.classList.toggle('active', b.dataset.lang === lang);
@@ -1288,6 +1464,8 @@ function applyLang(lang) {
   const ub = document.getElementById('uploadBtn');
   ub.title = T().uploadTitle; ub.setAttribute('aria-label', T().uploadTitle);
   document.getElementById('removePolicyBtn').textContent = T().remove;
+  const pl = document.getElementById('privacyLink');
+  if (pl && window.LumioLang) pl.textContent = LumioLang.t(lang, 'privacy');
   if (typeof refreshInstallHint === 'function') refreshInstallHint();
   if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
   if (!history.length && !thread.querySelector('.history-divider') && thread.querySelectorAll('.msg').length <= 1) renderIntro();
@@ -1335,6 +1513,8 @@ function loadTesseract() {
   if (!tesseractLoading) tesseractLoading = new Promise(function(resolve, reject) {
     const sc = document.createElement('script');
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js';
+    sc.integrity = 'sha384-sZlPHqJ8Pk1GMyFXfg9vOgDjyUZZe7wE2c0NoPg2z1vs2fmI4wOC0O1ONVyr73qa';
+    sc.crossOrigin = 'anonymous';
     sc.onload = resolve; sc.onerror = reject;
     document.head.appendChild(sc);
   });
@@ -1426,7 +1606,7 @@ async function sendAttachment(att, rawQuestion) {
   const saved = chatLoad();
   const params = new URLSearchParams(location.search);
   const qLang = params.get('lang');
-  const lang = STRINGS[qLang] ? qLang : (saved && STRINGS[saved.lang] ? saved.lang : 'en');
+  const lang = STRINGS[qLang] ? qLang : (saved && STRINGS[saved.lang] ? saved.lang : (window.LumioLang ? LumioLang.pick() : 'en'));
   applyLang(lang); // renders clean three-choice home
   if (params.get('restore') === '1') restoreChat();
   if (params.get('intent') === 'licence') renderSeller();
@@ -1466,7 +1646,7 @@ function attachFeedback(bubble, q, reviewId) {
       fetch('/api/log', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'feedback', q: entry.q, v: entry.v, t: entry.t })
+        body: JSON.stringify({ type: 'rating', v: entry.v, lang: currentLang })
       }).catch(function() {});
     };
   });
@@ -1508,12 +1688,14 @@ form.onsubmit = async function(e) {
     bubble.innerHTML = ans;
     if (policyDoc) saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
     else saveMessage(ans, 'bot', true);
-    fetch('/api/log', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'qa', q: q, a: ans.replace(/<[^>]+>/g, '').slice(0, 500), t: Date.now() })
-    }).catch(function() {});
-    if (/do not have enough verified information/i.test(ans)) {
+    if (lastNoInfo) {
+      fetch('/api/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'no-info', lang: currentLang })
+      }).catch(function() {});
+    }
+    if (lastNoInfo) {
       const hint = document.createElement('div');
       hint.className = 'meta';
       hint.style.marginTop = '8px';
@@ -1599,9 +1781,13 @@ function debugEnabled() {
   } catch (_) { return /[?&]debug=1/.test(location.search); }
 }
 function setDebug(on) {
+  debugOn = !!on;
   try { on ? localStorage.setItem('lumioDebug', '1') : localStorage.removeItem('lumioDebug'); } catch (_) {}
   document.getElementById('debugBtn').style.display = on ? 'inline-block' : 'none';
-  if (!on) document.getElementById('debugPanel').classList.remove('open');
+  if (!on) {
+    document.getElementById('debugPanel').classList.remove('open');
+    try { localStorage.removeItem(REVIEW_KEY); } catch (_) {} // private until shared
+  }
 }
 function renderDebug() {
   const log = reviewLoad().slice().reverse();
@@ -1682,6 +1868,14 @@ document.getElementById('dbgExportCsv').onclick = function() {
     ].map(esc).join(','));
   });
   downloadFile('lumio-review-' + exportStamp() + '.csv', '\ufeff' + rows.join('\n'), 'text/csv;charset=utf-8');
+};
+document.getElementById('dbgWipe').onclick = function() {
+  if (!window.confirm('Delete the saved chat, the review log, your language choice and cached rates from this browser?')) return;
+  if (window.LumioLang) LumioLang.clear();
+  else { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('lumio') === 0) localStorage.removeItem(k); }); } catch (_) {} }
+  history.length = 0; currentTopic = '';
+  clearPolicy(true);
+  renderIntro();
 };
 document.getElementById('dbgClear').onclick = function() {
   if (!window.confirm('Clear the review log on this device? Export first if you want to keep it.')) return;
