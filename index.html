@@ -30,36 +30,41 @@
   .fb button { background:none; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:14px; cursor:pointer; color:var(--muted); line-height:1; }
   .fb button:hover { border-color:var(--plum); }
   .fb button.active { background:var(--plum); color:#fff; border-color:var(--plum); }
+  .langbar { display:flex; gap:4px; }
+  .langbar button { background:none; border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer; }
+  .langbar button.active { background:#fff; color:var(--plum); font-weight:600; }
+  button.upload { background:#fff; border:1px solid var(--line); width:46px; height:46px; border-radius:50%; cursor:pointer; font-size:17px; flex:none; }
+  button.upload:hover { border-color:var(--plum); }
+  #policyBar { display:none; max-width:720px; margin:0 auto; width:100%; padding:10px 16px 0; }
+  #policyBar .inner { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#FFF7ED; border:1px solid #FDBA74; border-radius:12px; padding:10px 14px; font-size:13px; }
+  #policyBar button { background:none; border:1px solid var(--red); color:var(--red); border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; flex:none; }
+  .srcchip { display:inline-block; border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:2px 10px; font-size:11px; color:var(--muted); margin:2px 4px 0 0; }
+  .srcchip.policy { border-color:#FDBA74; background:#FFF7ED; color:#9A3412; }
 </style>
 </head>
 <body>
-<header style="display:flex;justify-content:space-between;align-items:center;">
-  <span>Lumio</span><span style="font-size:11px;opacity:.6;margin-left:8px;">v3.3</span>
-  <button id="resetBtn" type="button" style="background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">New chat</button>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+  <span>Lumio<span style="font-size:11px;opacity:.6;margin-left:8px;">v3.4</span></span>
+  <span style="display:flex;gap:8px;align-items:center;">
+    <span class="langbar" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="tc">繁體</button>
+      <button type="button" data-lang="sc">简体</button>
+    </span>
+    <button id="resetBtn" type="button" style="background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">New chat</button>
+  </span>
 </header>
-<div id="thread" aria-live="polite" aria-relevant="additions" role="log">
-  <div class="msg bot">
-    <div class="bubble">
-      Ask about insurance in Hong Kong. I explain what to look for, using public information. This is education only, not advice.
-      <div class="starters">
-        <button class="chip" data-q="Is employees compensation insurance required for a helper?">Helper</button>
-        <button class="chip" data-q="What is the difference between VHIS Standard and Flexi?">VHIS</button>
-        <button class="chip" data-q="What should I check before buying car insurance?">Car</button>
-        <button class="chip" data-q="Does home insurance cover water damage?">Home</button>
-        <button class="chip" data-q="What should I do if my flight is delayed?">Travel</button>
-        <button class="chip" data-q="What is the difference between critical illness and medical insurance?">Critical illness</button>
-        <button class="chip" data-q="How is life insurance sum assured usually thought about?">Life</button>
-        <button class="chip" data-q="What is HSBC Life Health Pass?">Health Pass</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
+<div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
 <form class="composer" id="form">
+  <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF" title="Upload policy PDF">📎</button>
+  <input type="file" id="policyFile" accept="application/pdf,.pdf" hidden>
   <textarea id="input" placeholder="Ask about cover, claims, or what to check…" rows="1" aria-label="Your question"></textarea>
   <button type="submit" class="send" aria-label="Send">↑</button>
 </form>
-<div class="note">Education only. Drawn from public information. Not all items are independently verified. Always confirm with your insurer or a licensed intermediary. This is not personal advice.</div>
+<div class="note" id="disclaimer">Education only. Drawn from public information. Not all items are independently verified. Always confirm with your insurer or a licensed intermediary. This is not personal advice.</div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="kb.js"></script>
 <script>
 const PROXY_URL = '/api/proxy';
@@ -159,6 +164,89 @@ function entryWords(e) {
 const history = [];
 let currentTopic = '';
 
+/* ===== Trilingual UI (EN / 繁體 / 简体) ===== */
+let currentLang = 'en';
+const LANG_NAME = { en: 'English', tc: 'Traditional Chinese (繁體中文)', sc: 'Simplified Chinese (简体中文)' };
+const STRINGS = {
+  en: {
+    newChat: 'New chat', placeholder: 'Ask about cover, claims, or what to check…',
+    intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (📎) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
+    disclaimer: 'Education only. Drawn from public information. Not all items are independently verified. Always confirm with your insurer or a licensed intermediary. This is not personal advice.',
+    uploadTitle: 'Upload policy PDF',
+    piiWarning: 'Before uploading: do not upload ID/passport pages. The PDF stays on your device; only the relevant pages\u2019 text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
+    policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
+    remove: 'Remove', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Photo/scan reading is coming later.)',
+    pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
+    tooBig: 'That file is too large (max 25MB / 150 pages).',
+    noInfo: 'I do not have enough verified information on that specific point.<br><br>Try asking about a specific cover — VHIS, helper, travel, home, car, life, or critical illness.<br><br>Education only. Always confirm with your insurer.',
+    basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
+    chips: [
+      ['Helper', 'Is employees compensation insurance required for a helper?'],
+      ['VHIS', 'What is the difference between VHIS Standard and Flexi?'],
+      ['Travel', 'What should I do if my flight is delayed?'],
+      ['Critical illness', 'What is the difference between critical illness and medical insurance?'],
+      ['🛡 Insurer safety', 'How safe is my insurer? What happens if a Hong Kong insurer fails, and how do I check its solvency and dividend fulfilment ratio?'],
+      ['💸 Surrender check', 'If I surrender my savings or life policy early, how much do I get back and what should I check in the surrender value table?'],
+      ['🇨🇳 Mainland claim', 'I live in mainland China and bought insurance in Hong Kong. How do I make a claim from the mainland, what documents do I need, and how is the money paid to me?'],
+      ['⚠ Premium financing risk', 'What are the risks of premium financing for a Hong Kong life policy, including margin calls and rising interest rates?'],
+      ['🔎 Licence check', 'How do I check whether an insurance agent or seller in Hong Kong is licensed, and what are the warning signs of an unlicensed seller or rebate scam?']
+    ]
+  },
+  tc: {
+    newChat: '新對話', placeholder: '查詢保障、索償或投保前要留意的事項…',
+    intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（📎）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
+    disclaimer: '只作教育用途。資料來自公開資訊，並非全部經獨立核實。請務必向你的保險公司或持牌中介人確認。本內容並非個人化建議。',
+    uploadTitle: '上載保單 PDF',
+    piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
+    policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
+    remove: '移除', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
+    pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
+    tooBig: '檔案太大（上限 25MB／150 頁）。',
+    noInfo: '我沒有足夠經核實的資料回答這一點。<br><br>可以查詢具體保障——自願醫保、外傭、旅遊、家居、汽車、人壽或危疾。<br><br>只作教育用途，請向你的保險公司確認。',
+    basedOn: '資料來源：', yourPolicy: '你的保單', generalGuide: '一般指南',
+    chips: [
+      ['外傭', '聘請外傭是否必須購買勞工保險？'],
+      ['自願醫保', '自願醫保標準計劃與靈活計劃有甚麼分別？'],
+      ['旅遊', '航班延誤應該怎樣做？'],
+      ['危疾', '危疾保險與醫療保險有甚麼分別？'],
+      ['🛡 保險公司安全', '我的保險公司安全嗎？如果香港保險公司倒閉會怎樣？如何查核其償付能力及紅利實現率？'],
+      ['💸 退保檢查', '如果我提早退保儲蓄或人壽保單，可以取回多少？查看退保價值表時要留意甚麼？'],
+      ['🇨🇳 內地索償', '我住在內地，在香港買了保險。如何在內地索償？需要甚麼文件？賠款如何支付給我？'],
+      ['⚠ 保費融資風險', '香港人壽保單保費融資有甚麼風險，包括追加保證金（margin call）及利率上升？'],
+      ['🔎 查核牌照', '如何查核香港保險代理或銷售人員是否持牌？無牌銷售或回佣騙局有甚麼警號？']
+    ]
+  },
+  sc: {
+    newChat: '新对话', placeholder: '查询保障、理赔或投保前要注意的事项…',
+    intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（📎）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
+    disclaimer: '只作教育用途。资料来自公开信息，并非全部经独立核实。请务必向你的保险公司或持牌中介人确认。本内容并非个人化建议。',
+    uploadTitle: '上传保单 PDF',
+    piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
+    policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
+    remove: '移除', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
+    pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
+    tooBig: '文件太大（上限 25MB／150 页）。',
+    noInfo: '我没有足够经核实的资料回答这一点。<br><br>可以查询具体保障——自愿医保、外佣、旅游、家居、汽车、人寿或重疾。<br><br>只作教育用途，请向你的保险公司确认。',
+    basedOn: '资料来源：', yourPolicy: '你的保单', generalGuide: '一般指南',
+    chips: [
+      ['外佣', '聘请外佣是否必须购买劳工保险？'],
+      ['自愿医保', '自愿医保标准计划与灵活计划有什么分别？'],
+      ['旅游', '航班延误应该怎样做？'],
+      ['重疾', '重疾保险与医疗保险有什么分别？'],
+      ['🛡 保险公司安全', '我的保险公司安全吗？如果香港保险公司倒闭会怎样？如何查核其偿付能力及红利实现率？'],
+      ['💸 退保检查', '如果我提早退保储蓄或人寿保单，可以取回多少？查看退保价值表时要注意什么？'],
+      ['🇨🇳 内地理赔', '我住在内地，在香港买了保险。如何在内地理赔？需要什么文件？赔款如何支付给我？'],
+      ['⚠ 保费融资风险', '香港人寿保单保费融资有什么风险，包括追加保证金（margin call）及利率上升？'],
+      ['🔎 查核牌照', '如何查核香港保险代理或销售人员是否持牌？无牌销售或返佣骗局有什么警号？']
+    ]
+  }
+};
+function T() { return STRINGS[currentLang]; }
+
+
 function retrievalQuery(q) {
   const isFollow = currentTopic && FOLLOWUP.test(q);
   if (!isFollow) currentTopic = q;
@@ -238,7 +326,8 @@ function score(entry, q, preferred) {
   if (/^(CB|NA)-/.test(entry.id || '') && !PERSONA.test(qLow)) return 0;
   entryWords(entry);
   const qtc = (entry.q_tc || '').toLowerCase();
-  const text = ((entry.q || '') + ' ' + (entry.a || '') + ' ' + qtc).toLowerCase();
+  const qsc = (entry.q_sc || '').toLowerCase();
+  const text = ((entry.q || '') + ' ' + (entry.a || '') + ' ' + qtc + ' ' + qsc).toLowerCase();
   let s = 0;
   wordSet(qLow).forEach(function(w) {
     const weak = WEAK.has(w);
@@ -246,7 +335,7 @@ function score(entry, q, preferred) {
     else if (entry._wa.has(w)) s += weak ? 0.25 : 1;
   });
   cjkBigrams(qLow).forEach(function(bg) {
-    if (qtc.indexOf(bg) !== -1) s += 2;
+    if (qtc.indexOf(bg) !== -1 || qsc.indexOf(bg) !== -1) s += 2;
     else if (text.indexOf(bg) !== -1) s += 1;
   });
   if (s > 0 && preferred && entry.section && entry.section.toLowerCase().indexOf(preferred.toLowerCase()) !== -1) s += 2;
@@ -300,20 +389,27 @@ function sourcesFor(items) {
   return Array.from(srcSet).sort().map(function(s) { return SOURCE_NAMES[s] || s; }).join(', ');
 }
 
-function buildSystem(items) {
+function buildSystem(items, policyChunks) {
   const context = items.map(function(m) {
     const tag = (m.e.status !== 'G' && m.e.status !== 'V') ? ' [Partial]' : '';
     return 'Topic: ' + m.e.q + tag + '\nInformation: ' + m.e.a;
   }).join('\n---\n');
+  let policyContext = '';
+  if (policyChunks && policyChunks.length) {
+    policyContext = '\n\nUSER POLICY DOCUMENT (excerpts from the user\u2019s own uploaded policy; page numbers in brackets):\n' +
+      policyChunks.map(function(c) { return '[p.' + c.page + '] ' + c.text; }).join('\n---\n');
+  }
   return 'You are Lumio, an education-only insurance guide for Hong Kong. Answer from the information below in a clear, practical style. Rules: ' +
-  '(1) Prefer short, clear points or short paragraphs. Use practical checklists when the question is about what to check, what to do, or what is usually covered. ' +
-  '(2) If the information contains a hard limit, range, percentage, or specific rule, state it plainly near the top. ' +
-  '(3) If an entry is marked [Partial], hedge naturally inside the sentence (e.g. “subject to the policy wording” or “confirm with the insurer”). Never show the raw [Partial] tag. ' +
-  '(4) Only say you do not have enough information if nothing useful is in the context. Do not invent figures or rules. ' +
-  '(5) Never recommend a specific plan, product, or insurer. Do not tell the user what they should buy. ' +
-  '(6) For follow-ups, continue naturally from the previous topic. Do not restart the explanation or say you lack information if the previous context is still relevant. ' +
-  '(7) When an illustration or example is present in the information, you may use it but label it clearly as an example. ' +
-  '(8) End with exactly: Education only. Always confirm with your insurer.\n\nInformation:\n' + context;
+  '(1) Answer in ' + LANG_NAME[currentLang] + ', regardless of the language of the information below. Keep proper nouns, plan names and figures as written. ' +
+  '(2) Exact figures first: if the information contains a hard limit, range, percentage, date or specific rule, state it plainly in the first two lines, quoted exactly — never round, estimate or invent figures. ' +
+  '(3) Prefer short, clear points. When the question is about what to check, what to do, or what is usually covered, use a short checklist (lines starting with "- "). ' +
+  '(4) Worked examples: when numbers help, give one simple worked example and label it clearly, e.g. "Example (illustration only):". Never present an example as the user\u2019s own outcome. ' +
+  '(5) If an entry is marked [Partial], hedge naturally inside the sentence (e.g. "subject to the policy wording" or "confirm with the insurer"). Never show the raw [Partial] tag. ' +
+  '(6) Only say you do not have enough information if nothing useful is in the context. Do not invent figures or rules. ' +
+  '(7) Never recommend a specific plan, product, or insurer. Do not tell the user what they should buy, keep, cancel or surrender. Explain how things work and what to check; route personal decisions to a licensed intermediary. ' +
+  '(8) For follow-ups, continue naturally from the previous topic. Do not restart the explanation or say you lack information if the previous context is still relevant. ' +
+  '(9) Policy document: if USER POLICY DOCUMENT excerpts are provided, answer document questions from them first and cite the page after each fact, like (p.12). Quote figures from the document exactly. If the answer is not in the excerpts, say it is not in the pages provided — do not fill the gap from general information without clearly labelling that part as general education. Keep "your policy says" and "generally" clearly separate. ' +
+  '(10) End with exactly: Education only. Always confirm with your insurer.\n\nInformation:\n' + context + policyContext;
 }
 
 function formatAnswer(text) {
@@ -348,18 +444,99 @@ function add(content, role, isHTML) {
   return d;
 }
 
+
+/* ===== Policy PDF upload (pdf.js, browser-only extraction) ===== */
+let policyDoc = null; // { name, pages, chunks: [{page, text}] } — memory only, never stored
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+function redactPII(text) {
+  return text
+    .replace(/\b[A-Z]{1,2}\d{6}\(?\d\)?/g, '[ID removed]')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email removed]')
+    .replace(/\b(?:policy|保單|保单)\s*(?:no\.?|number|號|号)?\s*[:：]?\s*[A-Z0-9-]{6,}/gi, 'Policy No. [removed]');
+}
+function chunkPageText(page, text) {
+  const chunks = [];
+  const clean = text.replace(/[ \t]+/g, ' ').trim();
+  let start = 0;
+  while (start < clean.length) {
+    let end = Math.min(start + 850, clean.length);
+    if (end < clean.length) {
+      const cut = clean.lastIndexOf('\n', end);
+      if (cut > start + 300) end = cut;
+    }
+    const piece = clean.slice(start, end).trim();
+    if (piece.length > 40) chunks.push({ page: page, text: redactPII(piece) });
+    if (end >= clean.length) break;
+    start = Math.max(end - 100, start + 1);
+  }
+  return chunks;
+}
+async function extractPolicy(file) {
+  if (!window.pdfjsLib) throw new Error('pdf.js unavailable');
+  if (file.size > 25 * 1024 * 1024) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  if (pdf.numPages > 150) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  const chunks = [];
+  let totalChars = 0;
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const tc = await page.getTextContent();
+    // Group text items into lines by y-coordinate so table rows stay intact.
+    const lines = new Map();
+    tc.items.forEach(function(it) {
+      const y = Math.round(it.transform[5]);
+      if (!lines.has(y)) lines.set(y, []);
+      lines.get(y).push(it.str);
+    });
+    const text = Array.from(lines.entries()).sort(function(a, b) { return b[0] - a[0]; })
+      .map(function(e) { return e[1].join(' '); }).join('\n');
+    totalChars += text.replace(/\s/g, '').length;
+    chunks.push.apply(chunks, chunkPageText(i, text));
+  }
+  return { name: file.name, pages: pdf.numPages, chunks: chunks, totalChars: totalChars };
+}
+function retrievePolicy(q, n) {
+  if (!policyDoc || !policyDoc.chunks.length) return [];
+  n = n || 6;
+  const qw = wordSet(q);
+  const bgs = cjkBigrams(q.toLowerCase());
+  const scored = policyDoc.chunks.map(function(c) {
+    const low = c.text.toLowerCase();
+    const cw = wordSet(low);
+    let sc = 0;
+    qw.forEach(function(w) { if (cw.has(w)) sc += WEAK.has(w) ? 0.25 : 1; });
+    bgs.forEach(function(bg) { if (low.indexOf(bg) !== -1) sc += 1; });
+    // Boost chunks containing figures/dates mentioned in the question.
+    (q.match(/\d[\d,.%]*/g) || []).forEach(function(num) { if (low.indexOf(num.toLowerCase()) !== -1) sc += 2; });
+    return { page: c.page, text: c.text, s: sc };
+  }).filter(function(x) { return x.s > 0; });
+  scored.sort(function(a, b) { return b.s - a.s; });
+  return scored.slice(0, n);
+}
+function clearPolicy(silent) {
+  policyDoc = null;
+  document.getElementById('policyBar').style.display = 'none';
+  document.getElementById('policyFile').value = '';
+  if (!silent) add(T().policyRemoved, 'bot', false);
+}
+
 async function ask(q) {
   const rq = expandQuery(retrievalQuery(q));
   const matches = retrieve(rq, 5);
+  const policyChunks = retrievePolicy(q, 6);
   const absThreshold = rq.trim().split(/\s+/).filter(Boolean).length <= 2 ? 1 : 2;
-  if (!matches.length || matches[0].s < absThreshold) {
-    const msg = 'I do not have enough verified information on that specific point.<br><br>Try asking about a specific cover — VHIS, helper, travel, home, car, life, or critical illness.<br><br>Education only. Always confirm with your insurer.';
+  const kbOk = matches.length && matches[0].s >= absThreshold;
+  if (!kbOk && !policyChunks.length) {
+    const msg = T().noInfo;
     history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
     if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
     return msg;
   }
 
-  const messages = [{ role: 'system', content: buildSystem(matches) }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
+  const messages = [{ role: 'system', content: buildSystem(kbOk ? matches : [], policyChunks) }].concat(history.slice(-MAX_TURNS)).concat([{ role: 'user', content: q }]);
 
   const res = await fetch(PROXY_URL, {
     method: 'POST',
@@ -375,26 +552,85 @@ async function ask(q) {
   const plain = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'No response.';
   history.push({ role:'user', content:q }, { role:'assistant', content: plain });
   if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
-  return formatAnswer(plain) + '<div class="meta">Based on: ' + sourcesFor(matches) + '</div>';
+  let chips = '';
+  if (policyChunks.length) {
+    const pages = Array.from(new Set(policyChunks.map(function(c) { return c.page; }))).sort(function(a, b) { return a - b; });
+    chips += '<span class="srcchip policy">📄 ' + escapeHTML(T().yourPolicy) + ' p.' + pages.join(', p.') + '</span>';
+  }
+  if (kbOk) chips += '<span class="srcchip">📘 ' + escapeHTML(T().generalGuide) + ': ' + escapeHTML(sourcesFor(matches)) + '</span>';
+  return formatAnswer(plain) + (chips ? '<div class="meta">' + chips + '</div>' : '');
 }
 
-document.querySelectorAll('.chip').forEach(function(b) {
-  b.onclick = function() {
-    input.value = b.dataset.q;
-    form.requestSubmit();
-  };
+function bindChips() {
+  document.querySelectorAll('.chip').forEach(function(b) {
+    b.onclick = function() {
+      input.value = b.dataset.q;
+      form.requestSubmit();
+    };
+  });
+}
+function renderIntro() {
+  const chips = T().chips.map(function(c) {
+    return '<button class="chip" data-q="' + escapeHTML(c[1]) + '">' + escapeHTML(c[0]) + '</button>';
+  }).join('');
+  thread.innerHTML = '<div class="msg bot"><div class="bubble">' + escapeHTML(T().intro) +
+    '<div class="starters">' + chips + '</div></div></div>';
+  bindChips();
+}
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans');
+  document.querySelectorAll('.langbar button').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.getElementById('resetBtn').textContent = T().newChat;
+  input.placeholder = T().placeholder;
+  document.getElementById('disclaimer').textContent = T().disclaimer;
+  const ub = document.getElementById('uploadBtn');
+  ub.title = T().uploadTitle; ub.setAttribute('aria-label', T().uploadTitle);
+  document.getElementById('removePolicyBtn').textContent = T().remove;
+  if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
+  if (!history.length) renderIntro();
+}
+document.querySelectorAll('.langbar button').forEach(function(b) {
+  b.onclick = function() { applyLang(b.dataset.lang); };
 });
-
-const INTRO_HTML = document.getElementById('thread').innerHTML;
 document.getElementById('resetBtn').onclick = function() {
   history.length = 0;
   currentTopic = '';
-  document.getElementById('thread').innerHTML = INTRO_HTML;
-  document.querySelectorAll('.chip').forEach(function(b) {
-    b.onclick = function() { input.value = b.dataset.q; form.requestSubmit(); };
-  });
+  clearPolicy(true);
+  renderIntro();
   input.focus();
 };
+
+/* Policy upload wiring */
+document.getElementById('uploadBtn').onclick = function() {
+  add(T().piiWarning, 'bot', false);
+  document.getElementById('policyFile').click();
+};
+document.getElementById('removePolicyBtn').onclick = function() { clearPolicy(false); };
+document.getElementById('policyFile').onchange = async function() {
+  const file = this.files && this.files[0];
+  if (!file) return;
+  const loading = add('…', 'bot', false);
+  try {
+    const doc = await extractPolicy(file);
+    if (doc.totalChars < 200 || doc.totalChars / Math.max(doc.pages, 1) < 50) {
+      policyDoc = null;
+      loading.querySelector('.bubble').textContent = T().scanned;
+      this.value = '';
+      return;
+    }
+    policyDoc = doc;
+    document.getElementById('policyInfo').textContent = T().policyLoaded(doc.name, doc.pages);
+    document.getElementById('policyBar').style.display = 'block';
+    loading.querySelector('.bubble').textContent = T().policyLoaded(doc.name, doc.pages);
+  } catch (err) {
+    loading.querySelector('.bubble').textContent = (err && err.code === 'tooBig') ? T().tooBig : T().pdfError;
+    this.value = '';
+  }
+};
+applyLang('en');
 
 function classifyError(err) {
   const msg = (err && err.message) || String(err);
