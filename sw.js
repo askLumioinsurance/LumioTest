@@ -1,12 +1,14 @@
 /* Lumio service worker — PWA app-shell cache.
    Bump CACHE_VERSION on every deploy that changes index.html/kb.js,
    otherwise cache-first shell will keep serving the previous version. */
-const CACHE_VERSION = 'lumio-v8';
+const CACHE_VERSION = 'lumio-v10';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
   './',
   'index.html',
+  'landing.html',
+  'clinics.html',
   'kb.js',
   'manifest.json',
   'icon.svg',

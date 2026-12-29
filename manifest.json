@@ -1,11 +1,11 @@
 {
-  "background_color": "#51033D",
+  "background_color": "#0E4D45",
   "categories": [
     "education",
     "finance",
     "utilities"
   ],
-  "description": "Hong Kong insurance, explained plainly. Education only \u2014 not personal advice.",
+  "description": "Check before you sign. We earn nothing if you buy. Education only \u2014 not personal advice.",
   "display": "standalone",
   "icons": [
     {
@@ -22,5 +22,5 @@
   "scope": "./",
   "short_name": "Lumio",
   "start_url": "./",
-  "theme_color": "#51033D"
+  "theme_color": "#0E4D45"
 }
