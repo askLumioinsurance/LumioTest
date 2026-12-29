@@ -43,7 +43,7 @@
   button.upload{background:#fff;border:1px solid var(--border);width:48px;height:48px;min-height:48px;border-radius:50%;cursor:pointer;font-size:18px;flex:none;animation:breathe 3.2s ease-in-out infinite}
   button.upload:hover{border-color:var(--primary)}
   .note{font-size:11.5px;color:var(--muted-foreground);text-align:center;padding:0 16px 10px;max-width:720px;margin:0 auto;line-height:1.5}
-  .meta{font-size:11px;color:var(--muted-foreground);margin-top:8px}
+  .timestamp{font-size:11px;color:var(--muted,#888);margin-top:4px;padding:0 6px}.msg.user .timestamp{text-align:right}.meta{font-size:11px;color:var(--muted-foreground);margin-top:8px}
   .fb{display:flex;gap:6px;margin-top:10px;align-items:center}
   .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;padding:4px 12px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
   .fb button:hover{border-color:var(--primary)}
@@ -498,6 +498,10 @@ function add(content, role, isHTML) {
   if (isHTML) bubble.innerHTML = content;
   else bubble.textContent = content;
   d.appendChild(bubble);
+  const ts = document.createElement('div');
+  ts.className = 'timestamp';
+  ts.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  d.appendChild(ts);
   thread.appendChild(d);
   thread.scrollTop = thread.scrollHeight;
   return d;
