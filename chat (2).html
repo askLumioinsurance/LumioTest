@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumio — Check before you sign | Ask Señor Pico</title>
+<meta name="description" content="Check before you sign. Hong Kong insurance in plain words. We earn nothing if you buy. Education only — not personal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0E4D45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lumio">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.svg">
+<style>
+  :root{--background:#FFFFFF;--foreground:#1C1017;--card:#fff;--primary:#0E4D45;--accent:#0E4D45;--muted:#F3ECEF;--muted-foreground:#6B5A66;--border:#E8DCE3;--ring:#0E4D45;--radius:14px;--shadow:0 1px 2px rgba(81,3,61,.06),0 8px 24px -12px rgba(81,3,61,.18);
+  /* legacy aliases */ --plum:var(--primary);--red:var(--accent);--bg:var(--background);--ink:var(--foreground);--line:var(--border)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:system-ui,-apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei",sans-serif;font-size:15px;background:var(--background);color:var(--foreground);height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+  header{background:#0E4D45;color:#fff;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;flex:none;z-index:5;min-height:52px}
+  .brand{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1 1 auto;overflow:hidden}
+  .logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;font-weight:700;font-size:17px;letter-spacing:-.02em;flex:none;line-height:1.2}
+  .hactions{display:flex;gap:6px;align-items:center;flex:none}
+  .tag{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #thread{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;max-width:720px;margin:0 auto;width:100%}
+  @keyframes blurFade{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+  .rise{animation:blurFade .55s ease both}.rise2{animation:blurFade .55s .12s ease both}
+  .msg{max-width:88%}
+  .msg.bot{align-self:flex-start}
+  .msg.user{align-self:flex-end}
+  .bubble{padding:8px 11px;border-radius:14px;font-size:15px;line-height:1.45;overflow-wrap:break-word}
+  .bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
+  .bubble h3{font-size:15px;margin:8px 0 3px}.bubble h3:first-child{margin-top:0}
+  .msg.bot .bubble{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-bottom-left-radius:6px}
+  .msg.user .bubble{background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+  .bubble ul{margin:3px 0 6px;padding-left:17px}
+  .bubble li{margin:2px 0}
+  .trustcard{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+  .trustcard h1{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+  .trustcard p{color:var(--muted-foreground);font-size:14.5px;line-height:1.45;margin-top:5px}
+  .trust{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .badge{background:var(--muted);color:var(--primary);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600}
+  .starters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .chip{background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:11px;padding:8px 9px;min-height:48px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow);min-width:0}
+  .chip:hover{border-color:var(--primary)}
+  .chip b{display:block;font-size:13.5px;color:var(--primary);line-height:1.3}
+  .chip span{font-size:11.5px;color:var(--muted-foreground);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+  .collapsed .starters,.collapsed .trust{display:none}
+  .composer{position:sticky;bottom:0;z-index:4;background:rgba(250,247,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none;padding:5px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left))}
+  .composerBox{max-width:720px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:4px}
+  .composerBox:focus-within{border-color:var(--primary)}
+  .composer .inner{display:flex;gap:2px;align-items:flex-end}
+  #input{flex:1;min-width:0;height:40px;min-height:40px;max-height:110px;padding:9px 6px;border:0;font:inherit;font-size:16px;background:transparent;resize:none;line-height:1.35;overflow-y:auto}
+  #input:focus{outline:none}
+  :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  button.send{background:var(--accent);color:#fff;border:0;width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:17px;flex:none}
+  button.send:disabled{opacity:.45}
+  button.upload{background:none;border:0;color:var(--primary);width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:26px;font-weight:300;line-height:1;flex:none}
+  button.upload:hover{background:var(--muted)}
+  button.upload:disabled{opacity:.45}
+  #attachPreview{display:none;padding:6px 6px 2px}
+  #attachPreview.show{display:block}
+  .attachCard{position:relative;display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--muted);border:1px solid var(--border);border-radius:14px;padding:6px 30px 6px 6px}
+  .attachCard img{width:58px;height:58px;object-fit:cover;border-radius:10px;display:block;flex:none}
+  .attachCard .aic{font-size:26px;line-height:1;padding:0 4px 0 6px;flex:none}
+  .attachCard .aname{font-size:13px;font-weight:600;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .attachCard .ameta{font-size:11.5px;color:var(--muted-foreground);margin-top:1px}
+  .attachX{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#3A2A34;color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .note{font-size:10.5px;color:var(--muted-foreground);text-align:center;padding:3px 10px calc(4px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+  .history-divider{align-self:center;text-align:center;color:var(--muted-foreground);font-size:12px;line-height:1.6;padding:4px 10px;max-width:92%}
+  .history-divider .hd-line{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary)}
+  .history-divider .hd-line::before,.history-divider .hd-line::after{content:'';flex:1;border-top:1px solid var(--border)}
+  .history-divider button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font:inherit;font-size:12px;margin-top:4px}
+  .timestamp{font-size:11px;color:#8a7a84;font-weight:500;margin-top:2px;padding:0 6px}.msg.user .timestamp{text-align:right}.meta{font-size:11px;color:var(--muted-foreground);margin-top:5px;line-height:1.4}
+  .fb{display:flex;gap:6px;margin-top:6px;align-items:center}
+  .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:40px;min-height:36px;padding:3px 10px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
+  .fb button:hover{border-color:var(--primary)}
+  .fb button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .fb .fbthanks{font-size:12px;color:var(--muted-foreground)}
+  .langbar{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:2px;flex:none}
+  .langbar button{background:none;border:0;color:#fff;border-radius:999px;padding:5px 9px;min-height:32px;font-size:12px;cursor:pointer;line-height:1.2}
+  .langbar button.active{background:#fff;color:var(--primary);font-weight:700}
+  .newchat{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:5px 11px;min-height:36px;cursor:pointer;font-size:12.5px;white-space:nowrap;line-height:1.2}
+  /* Policy bar: in-flow, never overlays thread (P1 fix) */
+  #policyBar{display:none;flex:none;position:relative;z-index:3;max-width:720px;margin:0 auto;width:100%;padding:6px 10px 0}
+  #policyBar .inner{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:6px 10px;font-size:12.5px}
+  #policyBar button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:5px 11px;min-height:34px;font-size:12px;cursor:pointer;flex:none}
+  .srcchip{display:inline;background:none;border:none;padding:0;font-size:11.5px;color:#8a7a84;margin-right:8px}
+  .srcchip.policy{color:#9A3412}
+  .filethumb{display:block;max-width:240px;max-height:220px;width:auto;height:auto;border-radius:10px;margin-bottom:5px}
+  .filecard{display:flex;gap:12px;align-items:center}
+  .filecard .fic{font-size:30px;line-height:1}
+  .filecard .fname{font-weight:600;word-break:break-all}
+  .filecard .fmeta{font-size:12px;opacity:.75}
+  @keyframes dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+  .analysing .adots span{animation:dots 1.2s infinite}
+  .analysing .adots span:nth-child(2){animation-delay:.2s}
+  .analysing .adots span:nth-child(3){animation-delay:.4s}
+  @media(max-width:520px){.msg{max-width:94%}.msg.intro{max-width:100%}}
+  @media(max-width:520px){.tag{display:none}}@media(max-width:380px){.tag{display:none}.chip{padding:9px 10px}.trustcard{padding:14px}.trustcard h1{font-size:20px}}
+  #installHint{display:none;flex:none;max-width:720px;margin:0 auto;width:100%;padding:10px 16px 0}
+  #installHint .inner{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow)}
+  #installHint .grow{flex:1;line-height:1.45}
+  #installHint button{border:0;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
+  #installBtn{background:var(--accent);color:#fff;font-weight:700}
+  #installDismiss{background:none;color:var(--muted-foreground);padding:9px 8px}
+  #debugBtn{display:none}
+  #debugPanel{display:none;position:fixed;inset:0;z-index:50;background:var(--background);overflow-y:auto;padding:16px}
+  #debugPanel.open{display:block}
+  #debugPanel .dbgwrap{max-width:860px;margin:0 auto}
+  #debugPanel h2{font-size:19px;color:var(--primary)}
+  #debugPanel .dbgbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  #debugPanel .dbgbar button,.dbgflag{border:1px solid var(--border);background:#fff;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
+  #debugPanel .dbgbar button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .dbgcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+  .dbgcard.flagged{border-color:var(--accent);outline:1px solid var(--accent)}
+  .dbgmeta{font-size:11.5px;color:var(--muted-foreground);margin-bottom:8px;line-height:1.6;word-break:break-word}
+  .dbgq{font-weight:700;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+  .dbga{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.55;background:var(--muted);border-radius:10px;padding:10px;max-height:220px;overflow-y:auto}
+  .dbgchips{margin:8px 0;font-size:11.5px;color:var(--muted-foreground);line-height:1.9;word-break:break-word}
+  .dbgchips code{background:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin-right:4px}
+  .dbgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .dbgnote{flex:1;min-width:180px;min-height:44px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:13px}
+  .dbgflag.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* Design polish: taste + micro-interactions (Instagram design repos roundup) */
+  *{-webkit-tap-highlight-color:transparent}
+  ::selection{background:rgba(224,32,80,.18)}
+  h1,.logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;letter-spacing:-.02em}
+  .trustcard h1{font-size:21px;line-height:1.25;font-weight:800}
+  button,.chip,.langbar button{transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s,background .16s,box-shadow .16s}
+  button:active,.chip:active{transform:scale(.97)}
+  .chip:hover{transform:translateY(-1px);box-shadow:0 4px 14px -6px rgba(81,3,61,.25)}
+  .msg{animation:msgIn .28s cubic-bezier(.22,1,.36,1)}
+  @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .composerBox{transition:border-color .18s,box-shadow .18s}
+  .composerBox:focus-within{box-shadow:0 0 0 3px rgba(224,32,80,.14),var(--shadow)}
+  button.send:hover{filter:brightness(1.07)}
+  .bubble{line-height:1.5}
+  .bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
+  #thread{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  .badge{letter-spacing:.01em}
+
+  .fxbox{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:9px 11px;background:var(--muted,#faf7f9)}
+  .fxbox label{font-size:12.5px;font-weight:700;color:var(--primary,#0E4D45)}
+  .fxrow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .fxrow input{width:110px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;font-size:16px}
+  .fxout{font-size:14px;font-weight:600}
+  .fxnote{font-size:11px;color:var(--muted-foreground);margin-top:4px}
+
+  /* Editorial redesign (TasteSkill 6/3/3, Impeccable audit, Emil motion): paper-white, ink rules, no card/pill chrome */
+  header{background:#fff;color:var(--primary);border-bottom:3px double var(--primary);min-height:54px}
+  .logo{color:var(--primary)!important;font-size:21px}
+  .tag{color:var(--muted-foreground);opacity:1}
+  .langbar{background:none}
+  .langbar button{color:var(--muted-foreground);border-radius:0;border-bottom:2px solid transparent}
+  .langbar button.active{background:none;color:var(--primary);border-bottom-color:var(--accent)}
+  .newchat{border:0;color:var(--primary);border-radius:0;font-weight:700;border-bottom:2px solid var(--accent);padding:5px 2px}
+  .trustcard{background:none;border:0;box-shadow:none;border-radius:0;padding:18px 4px 4px;border-top:2px solid var(--foreground)}
+  .trustcard h1{font-family:-apple-system,system-ui,"PingFang HK","PingFang SC",sans-serif;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.18;max-width:14em}
+  .trustcard p{font-size:15px;line-height:1.6;color:#45313D;max-width:34em}
+  .badge{background:none;border:0;border-radius:0;padding:0;color:var(--muted-foreground);font-weight:600}
+  .badge:not(:last-child):after{content:"·";margin-left:6px;color:var(--accent)}
+  .starters{gap:0;border-top:1px solid var(--border);margin-top:14px}
+  .chip{border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;padding:11px 8px;min-height:54px}
+  .chip:nth-child(odd){border-right:1px solid var(--border)}
+  .chip:hover{transform:none;box-shadow:none;background:#FBF5F8}
+  .chip b{color:var(--foreground);font-size:14px}
+  .msg{animation:msgIn .22s cubic-bezier(.23,1,.32,1)}
+  button:active,.chip:active{transform:scale(.98)}
+  .composer{background:rgba(255,255,255,.94)}
+  .fxbox{border-radius:0;background:#fff;border-left:3px solid var(--accent)}
+
+  /* === Redesign 29 Dec 2026 (concept PDF): jade buttons, chop red warnings only,
+         marker highlights, mist facts, ink text. Inter / Noto Sans. No emoji. === */
+  :root{--jade:#0E4D45;--chop:#C23B2E;--marker:#FFE58A;--mist:#EAF3F0;--ink2:#17211F;
+    --background:#FFFFFF;--foreground:#17211F;--card:#fff;--primary:#0E4D45;--accent:#0E4D45;
+    --muted:#EAF3F0;--muted-foreground:#4A5A56;--border:#D3E0DB;--ring:#0E4D45;
+    --shadow:0 1px 2px rgba(23,33,31,.05),0 8px 24px -14px rgba(14,77,69,.25)}
+  body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK","PingFang SC",sans-serif;color:var(--ink2)}
+  ::selection{background:var(--marker)}
+  header{background:#fff;color:var(--ink2);border-bottom:1px solid var(--border);min-height:54px}
+  .logo{font-family:Inter,"Noto Sans TC","Noto Sans SC",sans-serif;color:var(--jade)!important;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  .tag{color:var(--muted-foreground)}
+  .langbar button{color:var(--muted-foreground);border-radius:0;border-bottom:2px solid transparent}
+  .langbar button.active{background:none;color:var(--jade);border-bottom-color:var(--jade);font-weight:800}
+  .newchat{border:0;color:var(--jade);border-radius:0;font-weight:700;border-bottom:2px solid var(--jade);padding:5px 2px}
+  .msg.user .bubble{background:var(--jade)}
+  .msg.bot .bubble{border-color:var(--border)}
+  button.send{background:var(--jade)}
+  button.upload{color:var(--jade)}
+  .composerBox:focus-within{border-color:var(--jade);box-shadow:0 0 0 3px rgba(14,77,69,.14),var(--shadow)}
+  .chip:hover{background:var(--mist)}
+  .chip b{color:var(--ink2)}
+  .fb button.active{background:var(--jade);border-color:var(--jade)}
+  .history-divider .hd-line{color:var(--jade)}
+  .history-divider button{color:var(--jade)}
+  #policyBar .inner{background:var(--mist);border-color:var(--border)}
+  #policyBar button{color:var(--jade)}
+  .srcchip{color:var(--muted-foreground)} .srcchip.policy{color:var(--jade);font-weight:700}
+  .srcchip a{color:var(--jade);font-weight:700}
+  .fxbox{border-radius:12px;background:var(--mist);border:1px solid var(--border);border-left:1px solid var(--border)}
+  .fxbox label{color:var(--jade)}
+  #installBtn{background:var(--jade)}
+  /* Home: three choices */
+  h1,.logo{font-family:Inter,"Noto Sans TC","Noto Sans SC",sans-serif}
+  .home{max-width:100%;padding:10px 2px 4px}
+  .home .pico-line{font-size:13px;font-weight:700;color:var(--jade);letter-spacing:.01em}
+  .home h1{font-size:34px;line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:8px 0 8px;max-width:12em}
+  .home h1 .hl{box-shadow:inset 0 -12px 0 var(--marker)}
+  .home .lede{font-size:15.5px;line-height:1.55;color:var(--muted-foreground);max-width:32em}
+  .choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .choice{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;width:100%;
+    background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:17px 18px;cursor:pointer;font:inherit;color:var(--ink2)}
+  .choice b{display:block;font-size:18px;letter-spacing:-.02em}
+  .choice span{display:block;font-size:13.5px;color:var(--muted-foreground);margin-top:3px;line-height:1.45}
+  .choice .arrow{color:var(--jade);font-size:20px;font-weight:800;flex:none}
+  .choice.primary{background:var(--jade);border-color:var(--jade);color:#fff}
+  .choice.primary span{color:rgba(255,255,255,.85)} .choice.primary .arrow{color:#fff}
+  .choice:hover{border-color:var(--jade)} .choice:active{transform:scale(.99)}
+  .also{margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  .also h2{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground)}
+  .also a,.also button.link{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;cursor:pointer;
+    color:var(--jade);font-weight:700;font-size:15px;padding:11px 2px;text-decoration:none;border-bottom:1px solid var(--border)}
+  .home .edu{margin-top:16px;font-size:12.5px;color:var(--muted-foreground)}
+  /* Seller / ask panels */
+  .panel{max-width:100%;padding:6px 2px}
+  .back{background:none;border:0;font:inherit;font-weight:700;color:var(--jade);cursor:pointer;padding:8px 0;font-size:14px}
+  .panel h1{font-size:27px;letter-spacing:-.03em;line-height:1.18;font-weight:800;margin:4px 0 6px}
+  .panel .sub{color:var(--muted-foreground);font-size:14.5px;line-height:1.55}
+  .field{margin-top:16px} .field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .field input{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink2)}
+  .field input:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px rgba(14,77,69,.14)}
+  .warn{margin-top:18px;border:1.5px solid var(--chop);border-radius:14px;padding:13px 15px;color:var(--ink2);font-size:14.5px;line-height:1.55}
+  .warn b{color:var(--chop)}
+  .bigbtn{display:block;width:100%;margin-top:18px;background:var(--jade);color:#fff;border:0;border-radius:14px;
+    padding:16px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+  .bigbtn:active{transform:scale(.99)}
+  .ghostbtn{display:block;width:100%;margin-top:10px;background:#fff;color:var(--jade);border:1.5px solid var(--jade);
+    border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+  .ticklist{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .ticklist label{display:flex;gap:11px;align-items:flex-start;background:var(--mist);border-radius:12px;padding:13px 14px;font-size:15px;cursor:pointer;line-height:1.45}
+  .ticklist input{width:20px;height:20px;accent-color:var(--jade);flex:none;margin-top:1px}
+  .mismatch{margin-top:16px;font-size:14.5px;line-height:1.6}
+  .mismatch b{color:var(--chop)}
+  .starters2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .starters2 .chip{border:1.5px solid var(--border);border-radius:14px;box-shadow:none;min-height:64px;padding:12px}
+  @media(max-width:380px){.home h1{font-size:30px}.starters2{grid-template-columns:1fr}}
+  /* --- additions 30 Dec 2026 --- */
+  .srcchip.note-chip{background:#FFF6D6;color:#6B4E00;border-radius:6px;padding:1px 6px}
+  .transnote{margin-top:8px;font-size:12.5px;color:var(--muted-foreground);border-left:2px solid var(--border);padding-left:9px;line-height:1.45}
+  .verdict{margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.45}
+  .verdict.ok{color:var(--jade)} .verdict.warn{color:var(--chop)}
+  .calcgrid{margin-top:6px}
+  .calcgrid .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .calcgrid label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+  .calcgrid input,.calcgrid select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink2);min-height:48px}
+  .calcresult{margin-top:18px;background:var(--mist);border-radius:14px;padding:15px 16px;font-size:14.5px;line-height:1.5}
+  .calcresult b{display:block;font-size:23px;margin-top:3px;color:var(--jade);letter-spacing:-.02em}
+  .calcresult .sub{font-size:12.5px;color:var(--muted-foreground);margin-top:6px}
+  #privacyLine{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #privacyLine a{color:var(--jade);font-weight:700;text-decoration:none;border-bottom:1px solid var(--jade)}
+  @media(max-width:520px){.calcgrid .row2{grid-template-columns:1fr}}
+  /* --- anti-slop pass, 30 Dec 2026: dark home with a glow, kinetic numbers --- */
+  .home{position:relative;background:#0A0F0E;color:#F4F1EC;border-radius:22px;padding:26px 18px 22px;overflow:hidden}
+  .home:before{content:"";position:absolute;width:460px;height:460px;left:50%;top:-190px;transform:translateX(-50%);
+    background:radial-gradient(circle at 50% 50%,rgba(23,163,152,.55),rgba(122,90,248,.34) 46%,transparent 70%);
+    filter:blur(28px);pointer-events:none;animation:glowDrift 15s ease-in-out infinite alternate}
+  @keyframes glowDrift{from{transform:translateX(-50%) translateY(-4px) scale(1)}to{transform:translateX(-50%) translateY(12px) scale(1.07)}}
+  .home>*{position:relative}
+  .home .pico-line{color:#9FD8CF;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .home h1{color:#fff;font-size:34px;line-height:1.04;letter-spacing:-.04em}
+  .home h1 .hl{color:#FFE58A;box-shadow:none;font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .home .lede{color:#CFD8D5}
+  .home .choice{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);color:#fff}
+  .home .choice b{color:#fff}
+  .home .choice span span{color:#9FB0AC}
+  .home .choice.primary{background:rgba(255,229,138,.12);border-color:rgba(255,229,138,.45)}
+  .home .choice .arrow{color:#FFE58A}
+  .home .also h2{color:#9FD8CF}
+  .home .also a,.home .also .link{color:#F4F1EC;border-color:rgba(255,255,255,.22)}
+  .home .choice,.home .also a,.home .also .link{transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+  .home .choice:hover,.home .also a:hover,.home .also .link:hover{transform:translateY(-1px);border-color:rgba(255,229,138,.6)}
+  .calcresult b{font-variant-numeric:tabular-nums}
+  .premchart{margin-top:14px}
+  .premchart svg{width:100%;height:96px;display:block}
+  .premchart .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted-foreground);margin-top:6px}
+  .premchart .legend i{display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle}
+  :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.home:before{animation:none}.home .choice,.home .also a,.home .also .link{transition:none}}
+  /* --- type and spacing pass, 30 Dec 2026 --- */
+  :root{--font-ui:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+    --font-display:Inter,"Noto Sans TC","Noto Sans SC",sans-serif;--font-accent:Georgia,"Times New Roman",serif;
+    --r-sm:10px;--r-md:14px;--r-lg:20px}
+  body{font-family:var(--font-ui);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .logo{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em}
+  #thread{padding:14px 14px 12px;gap:12px}
+  .bubble{padding:11px 14px;border-radius:var(--r-md);font-size:15.5px;line-height:1.55}
+  .bubble p{margin:0 0 8px}
+  .bubble h3{font-size:15.5px;margin:10px 0 4px}
+  .msg{max-width:min(92%,640px)}
+  .home{padding:28px 22px 24px;border-radius:var(--r-lg)}
+  .home h1{font-size:clamp(30px,8vw,38px);line-height:1.05;margin:10px 0 12px}
+  .home .lede{font-size:15.5px;line-height:1.55;margin-bottom:18px}
+  .home .choice{padding:16px;border-radius:var(--r-md);margin-bottom:10px}
+  .home .choice b{font-size:16.5px}
+  .home .choice span span{font-size:13px;line-height:1.4;margin-top:3px}
+  .home .also{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+  .home .also h2{font-size:11px;letter-spacing:.2em;margin-bottom:8px}
+  .home .also a,.home .also .link{display:block;padding:11px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .composerBox{padding:6px}
+  #input{font-size:16px;line-height:1.45;padding:10px 4px}
+  .timestamp{font-size:10.5px;margin-top:4px}
+  .meta{font-size:11.5px;line-height:1.5;margin-top:8px}
+  .panel h1{font-size:26px;line-height:1.2;margin:6px 0 8px}
+  .panel .sub{font-size:14.5px;line-height:1.55}
+  .field{margin-top:18px}
+  .field input{padding:14px}
+  .bigbtn{padding:16px;border-radius:var(--r-md)}
+  .calcgrid label{margin:16px 0 8px}
+  .calcresult{padding:18px;border-radius:var(--r-md)}
+  .calcresult b{font-size:26px;margin-top:4px}
+  #disclaimer,#privacyLine{font-size:11px;padding:4px 12px}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><a class="logo" id="logo" href="./" title="Lumio — home" style="color:#fff;text-decoration:none">Lumio</a><span class="tag" id="tagline">Hong Kong insurance, explained plainly</span></span>
+  <span class="hactions">
+    <span class="langbar" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="tc">繁體</button>
+      <button type="button" data-lang="sc">简体</button>
+    </span>
+    <button id="debugBtn" type="button" class="newchat" aria-label="Review / debug">Review</button>
+    <button id="resetBtn" type="button" class="newchat">New chat</button>
+  </span>
+</header>
+<div id="installHint"><div class="inner"><span class="grow" id="installText"></span><button type="button" id="installBtn">Install</button><button type="button" id="installDismiss" aria-label="Dismiss">✕</button></div></div>
+<div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
+<div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
+<form class="composer" id="form"><div class="composerBox">
+  <div id="attachPreview" aria-live="polite"></div>
+  <div class="inner">
+    <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF or image" title="Upload policy PDF or image">+</button>
+    <input type="file" id="policyFile" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+    <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
+    <button type="submit" class="send" id="sendBtn" aria-label="Send">↑</button>
+  </div>
+</div></form>
+<section id="debugPanel" aria-label="Review and debug panel"><div class="dbgwrap">
+  <h2>Review / Debug <span id="dbgCount" style="font-size:13px;color:var(--muted-foreground)"></span></h2>
+  <p style="font-size:13px;color:var(--muted-foreground);margin-top:6px;line-height:1.55">Owner-only. Every Q&amp;A on this device is logged here with the KB entries and policy pages used, so you can check whether answers are good. Stored only in this browser (max 200). Flag bad answers, add a note, then export.</p>
+  <div class="dbgbar">
+    <button type="button" id="dbgExportJson" class="primary">Export JSON</button>
+    <button type="button" id="dbgExportCsv">Export CSV</button>
+    <button type="button" id="dbgClear">Clear log</button>
+    <button type="button" id="dbgWipe">Delete my data</button>
+    <button type="button" id="dbgClose">✕ Close</button>
+  </div>
+  <div id="dbgList"></div>
+</div></section>
+<div class="note" id="disclaimer">Education only, not personal advice.</div>
+<div class="note" id="privacyLine"><a href="privacy.html" id="privacyLink">Privacy &amp; data</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="lang.js"></script>
+<script src="kb.js"></script>
+<script>
+const PROXY_URL = '/api/proxy';
+
+if (typeof KB === 'undefined') {
+  document.getElementById('thread').insertAdjacentHTML('beforeend',
+    '<div class="msg bot"><div class="bubble">Setup problem: kb.js was not found next to chat.html.</div></div>');
+  throw new Error('kb.js missing');
+}
+
+const SECTION_BY_PREFIX = {
+  L: 'Life and Savings Insurance', M: 'Health and Medical Insurance, including VHIS',
+  C: 'Critical Illness Insurance', H: 'Domestic Helper Insurance',
+  HM: 'Home and Property Insurance', T: 'Travel Insurance',
+  X: 'Tax, Retirement and Estate Planning', CL: 'Claims and Complaints',
+  R: 'Regulation and Consumer Protection', P: 'Other Insurance Products',
+  CB: 'Cross-Border and Personas', MO: 'Car',
+  CM: 'Consumer Education and Agent Conduct', NA: 'Cross-Border and Personas',
+  PH: 'Private Hospital and Costs', EL: 'Elderly Support',
+  TY: 'Weather and Warnings', PD: 'Policy Documents', OV: 'Overview'
+};
+
+function sectionFor(id) {
+  if (!id) return null;
+  if (id.startsWith('E-')) {
+    const n = parseInt(id.slice(2), 10);
+    if (!Number.isFinite(n)) return null;
+    if (n <= 9) return 'Health and Medical Insurance, including VHIS';
+    if (n <= 15) return 'Domestic Helper Insurance';
+    if (n <= 20) return 'Travel Insurance';
+    return 'Home and Property Insurance';
+  }
+  for (const p of Object.keys(SECTION_BY_PREFIX)) {
+    if (id.startsWith(p + '-')) return SECTION_BY_PREFIX[p];
+  }
+  return null;
+}
+
+KB.forEach(function(e) { if (!e.section) e.section = sectionFor(e.id); });
+
+const SECTION_HINTS = {
+  'car': 'Car', 'motor': 'Car', 'vehicle': 'Car', 'driving': 'Car',
+  'vhis': 'Health and Medical', 'medical': 'Health and Medical', 'health': 'Health and Medical',
+  'helper': 'Domestic Helper', 'helping': 'Domestic Helper', 'maid': 'Domestic Helper',
+  'home': 'Home and Property', 'house': 'Home and Property', 'contents': 'Home and Property',
+  'travel': 'Travel', 'travelling': 'Travel', 'traveling': 'Travel', 'traveller': 'Travel', 'traveler': 'Travel', 'trip': 'Travel', 'holiday': 'Travel', 'vacation': 'Travel', 'flight': 'Travel', 'flying': 'Travel', 'flights': 'Travel',
+  'life': 'Life and Savings', 'assurance': 'Life and Savings', 'critical': 'Critical Illness', 'cancer': 'Critical Illness',
+  'kids': 'Life and Savings', 'children': 'Life and Savings', 'child': 'Life and Savings', 'education': 'Life and Savings', 'tuition': 'Life and Savings', 'university': 'Life and Savings',
+  'annuity': 'Tax, Retirement', 'retirement': 'Tax, Retirement', 'retiring': 'Tax, Retirement', 'mpf': 'Tax, Retirement',
+  'endowment': 'Life and Savings', 'savings': 'Life and Savings',
+  'mainland': 'Cross-Border', 'cross-border': 'Cross-Border',
+  'tax': 'Tax, Retirement',
+  'claim': 'Claims', 'claiming': 'Claims', 'claimed': 'Claims',
+  'agent': 'Consumer Education', 'broker': 'Consumer Education', 'scam': 'Consumer Education',
+  'private hospital': 'Private Hospital', 'cost estimate': 'Private Hospital', 'over 80': 'Health and Medical', 'over 75': 'Health and Medical', 'over 70': 'Health and Medical', 'age 80': 'Health and Medical',
+  'health pass': 'Other Insurance Products', 'hsbc health': 'Other Insurance Products', 'mixcare': 'Other Insurance Products', 'blua': 'Other Insurance Products', 'socare': 'Other Insurance Products'
+};
+
+const MAX_TURNS = 6;
+const FOLLOWUP = /^(and|also|but|so|then|what about|how about|which one|it|that|those|they|them|i smoke|smoke|too)\b/i;
+const JOBLOSS = /lost my job|lost my work|laid off|made redundant|redundan|between jobs|resign|quit my job|left my job|leaving my job|changing jobs|unemployed|jobless/i;
+const PERSONA = /new arrival|just arrived|arrived in|moved to hong kong|moving to hong kong|expat|visa|mainland|bay area|shenzhen|guangzhou|cross.?border|student|studying|new parent|newborn|retire|chronic|disab|short contract|relocat|emigrat|leaving hong kong|home country/i;
+
+const STOP = new Set(('the a an is are was were be been am do does did can could would should will may might i my me we our you your he she it its they them their ' +
+  'to of and or if in on at for with not that this these those what how when why where which who whom about get got need want also but some any there have has had ' +
+  'from than then just more very into over look check kind lot much many really please tell know like').split(' ').filter(Boolean));
+const WEAK = new Set(['insurance', 'insurer', 'policy', 'cover', 'plan', 'insure', 'coverage']);
+
+function stem(w) {
+  if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+  if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+function wordSet(s) {
+  const out = new Set();
+  String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').forEach(function(w) {
+    if (!w) return;
+    if (/^\d+$/.test(w)) { if (w.length >= 2) out.add(w); return; }
+    if (w.length <= 2 || STOP.has(w)) return;
+    out.add(stem(w));
+  });
+  return out;
+}
+function entryWords(e) {
+  if (!e._wq) { e._wq = wordSet(e.q); e._wa = wordSet(e.a); }
+  return e;
+}
+
+const history = [];
+let currentTopic = '';
+
+/* ===== Trilingual UI (EN / 繁體 / 简体) ===== */
+let currentLang = 'en';
+const LANG_NAME = { en: 'English', tc: 'Traditional Chinese (繁體中文)', sc: 'Simplified Chinese (简体中文)' };
+const STRINGS = {
+  en: {
+    newChat: 'New chat', placeholder: 'Ask about insurance…',
+    intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (+) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
+    disclaimer: 'Education only, not personal advice.',
+    tagline: 'Check before you sign', trustH: 'Check before you sign', badges: ['Your file stays on your phone. Only the text needed to answer is sent.','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.', installHint: 'Add Lumio to your Home Screen for one-tap access — it also works offline for the guide shell.', installBtn: 'Add', installIos: 'Add Lumio to your Home Screen: tap Share, then “Add to Home Screen”.',
+    uploadTitle: 'Upload policy PDF or image', askDoc: 'Ask about this document…',
+    piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
+    policyLoaded: function(name, pages) { return '' + name + ' · ' + pages + ' pages · ask me about your policy'; },
+    greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
+    pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
+    tooBig: 'That file is too large (max 25MB / 150 pages).',
+    noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (+) and ask me about it directly.',
+    basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
+    kbChecked: function(d, m) { return 'KB checked ' + d + (m >= 6 ? ' · ' + m + ' months old, confirm current rules' : ''); },
+    generalNote: 'General practice, not a named official document.',
+    calcH: 'Calculators', calcNote: 'Illustration only. Not a recommendation and not a quote.',
+    calcCover: 'Cover check', calcCoverSub: 'Income multiple, minus what you already have',
+    calcIncome: 'Annual income (HK$)', calcExisting: 'Existing life cover (HK$)', calcMultiple: 'Income multiple',
+    calcGap: 'Illustrative cover to consider', calcNoGap: 'Your existing cover already exceeds this illustration.',
+    calcPremium: 'Premium illustration', calcPremiumSub: 'What you pay, against an assumed return',
+    calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
+    calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
+    copy: 'Copy details', copied: 'Copied',
+    verdictAll: 'All four match. Confirm with the company anyway.',
+    verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
+    chips: [
+      ['Helper', 'Is employees compensation insurance required for a helper?'],
+      ['VHIS', 'What is the difference between VHIS Standard and Flexi?'],
+      ['Travel', 'What should I do if my flight is delayed?'],
+      ['Critical illness', 'What is the difference between critical illness and medical insurance?'],
+      ['Insurer safety', 'How safe is my insurer? What happens if a Hong Kong insurer fails, and how do I check its solvency and dividend fulfilment ratio?'],
+      ['Surrender check', 'If I surrender my savings or life policy early, how much do I get back and what should I check in the surrender value table?'],
+      ['Mainland claim', 'I live in mainland China and bought insurance in Hong Kong. How do I make a claim from the mainland, what documents do I need, and how is the money paid to me?'],
+      ['Premium financing risk', 'What are the risks of premium financing for a Hong Kong life policy, including margin calls and rising interest rates?'],
+      ['Licence check', 'How do I check whether an insurance agent or seller in Hong Kong is licensed, and what are the warning signs of an unlicensed seller or rebate scam?']
+    ]
+  },
+  tc: {
+    newChat: '新對話', placeholder: '查詢香港保險…',
+    intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（+）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
+    disclaimer: '只作教育用途，並非個人化建議。',
+    tagline: '簽字前，先查一查', trustH: '簽字前，先查一查', badges: ['你的檔案只留在你的手機。只有作答所需的文字會傳送。','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '將 Lumio 加到主畫面，一撳即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '將 Lumio 加到主畫面：撳「分享」，再選「加入主畫面」。',
+    uploadTitle: '上載保單 PDF 或圖片', askDoc: '就呢份文件提問…',
+    piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
+    policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
+    greet: '¡Hola! 我係 Señor Pico 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 + 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
+    pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
+    tooBig: '檔案太大（上限 25MB／150 頁）。',
+    noInfo: '我沒有足夠經核實的資料回答這一點。<br><br>可以查詢具體保障——自願醫保、外傭、旅遊、家居、汽車、人壽或危疾。',
+    basedOn: '資料來源：', yourPolicy: '你的保單', generalGuide: '一般指南',
+    kbChecked: function(d, m) { return '知識庫覆核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 個月，請確認最新規則' : ''); },
+    generalNote: '一般行業做法，並非具名官方文件。',
+    calcH: '計算工具', calcNote: '只作示意，並非建議，亦非報價。',
+    calcCover: '保障需要試算', calcCoverSub: '收入倍數，減去你已有的保障',
+    calcIncome: '年薪（港幣）', calcExisting: '現有人壽保障（港幣）', calcMultiple: '收入倍數',
+    calcGap: '可考慮的示意保障額', calcNoGap: '你現有的保障已高於此示意金額。',
+    calcPremium: '保費示意', calcPremiumSub: '你付的錢，對比假設回報',
+    calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
+    calcPaid: '總供款', calcValue: '期末示意價值',
+    copy: '複製資料', copied: '已複製',
+    verdictAll: '四項都吻合。仍請向公司確認。',
+    verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
+    chips: [
+      ['外傭', '聘請外傭是否必須購買勞工保險？'],
+      ['自願醫保', '自願醫保標準計劃與靈活計劃有甚麼分別？'],
+      ['旅遊', '航班延誤應該怎樣做？'],
+      ['危疾', '危疾保險與醫療保險有甚麼分別？'],
+      ['保險公司安全', '我的保險公司安全嗎？如果香港保險公司倒閉會怎樣？如何查核其償付能力及紅利實現率？'],
+      ['退保檢查', '如果我提早退保儲蓄或人壽保單，可以取回多少？查看退保價值表時要留意甚麼？'],
+      ['內地索償', '我住在內地，在香港買了保險。如何在內地索償？需要甚麼文件？賠款如何支付給我？'],
+      ['保費融資風險', '香港人壽保單保費融資有甚麼風險，包括追加保證金（margin call）及利率上升？'],
+      ['查核牌照', '如何查核香港保險代理或銷售人員是否持牌？無牌銷售或回佣騙局有甚麼警號？']
+    ]
+  },
+  sc: {
+    newChat: '新对话', placeholder: '查询香港保险…',
+    intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（+）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
+    disclaimer: '只作教育用途，并非个人化建议。',
+    tagline: '签字前，先查一查', trustH: '签字前，先查一查', badges: ['你的文件只留在你的手机。只有作答所需的文字会传送。','EN · 繁體 · 简体'], thanks: '谢谢你的意见。', installHint: '将 Lumio 添加到主屏幕，一点即开，离线也可打开指南界面。', installBtn: '添加', installIos: '将 Lumio 添加到主屏幕：点“分享”，再选“添加到主屏幕”。',
+    uploadTitle: '上传保单 PDF 或图片', askDoc: '就这份文件提问…',
+    piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
+    policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
+    greet: '¡Hola! 我是 Señor Pico 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 + 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
+    pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
+    tooBig: '文件太大（上限 25MB／150 页）。',
+    noInfo: '我没有足够经核实的资料回答这一点。<br><br>可以查询具体保障——自愿医保、外佣、旅游、家居、汽车、人寿或重疾。',
+    basedOn: '资料来源：', yourPolicy: '你的保单', generalGuide: '一般指南',
+    kbChecked: function(d, m) { return '知识库复核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 个月，请确认最新规则' : ''); },
+    generalNote: '一般行业做法，并非具名官方文件。',
+    calcH: '计算工具', calcNote: '仅作示意，并非建议，也非报价。',
+    calcCover: '保障需要试算', calcCoverSub: '收入倍数，减去你已有的保障',
+    calcIncome: '年薪（港币）', calcExisting: '现有人寿保障（港币）', calcMultiple: '收入倍数',
+    calcGap: '可考虑的示意保障额', calcNoGap: '你现有的保障已高于此示意金额。',
+    calcPremium: '保费示意', calcPremiumSub: '你付的钱，对比假设回报',
+    calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
+    calcPaid: '总供款', calcValue: '期末示意价值',
+    copy: '复制资料', copied: '已复制',
+    verdictAll: '四项都吻合。仍请向公司确认。',
+    verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
+    chips: [
+      ['外佣', '聘请外佣是否必须购买劳工保险？'],
+      ['自愿医保', '自愿医保标准计划与灵活计划有什么分别？'],
+      ['旅游', '航班延误应该怎样做？'],
+      ['重疾', '重疾保险与医疗保险有什么分别？'],
+      ['保险公司安全', '我的保险公司安全吗？如果香港保险公司倒闭会怎样？如何查核其偿付能力及红利实现率？'],
+      ['退保检查', '如果我提早退保储蓄或人寿保单，可以取回多少？查看退保价值表时要注意什么？'],
+      ['内地理赔', '我住在内地，在香港买了保险。如何在内地理赔？需要什么文件？赔款如何支付给我？'],
+      ['保费融资风险', '香港人寿保单保费融资有什么风险，包括追加保证金（margin call）及利率上升？'],
+      ['查核牌照', '如何查核香港保险代理或销售人员是否持牌？无牌销售或返佣骗局有什么警号？']
+    ]
+  }
+};
+function T() { return STRINGS[currentLang]; }
+
+
+function retrievalQuery(q) {
+  const isFollow = currentTopic && FOLLOWUP.test(q);
+  if (!isFollow) currentTopic = q;
+  return isFollow ? currentTopic + ' ' + q : q;
+}
+
+function expandQuery(q) {
+  const l = q.toLowerCase();
+  const extra = [];
+  if (JOBLOSS.test(l)) extra.push('employer group plan leave job conversion medical');
+  if (/\b(kids?|sons?|daughters?|children|child)\b/.test(l)) extra.push('child children');
+  if (/\b(school|tuition|university|college)\b/.test(l)) extra.push('education');
+  if (/\bcancer\b/.test(l)) extra.push('critical illness');
+  if (/\b(maid|domestic)\b/.test(l)) extra.push('helper');
+  return extra.length ? q + ' ' + extra.join(' ') : q;
+}
+
+function escapeHTML(s) {
+  var amp = String.fromCharCode(38) + 'amp;';
+  var lt  = String.fromCharCode(38) + 'lt;';
+  var gt  = String.fromCharCode(38) + 'gt;';
+  var quot = String.fromCharCode(38) + 'quot;';
+  return String(s).replace(/&/g, amp).replace(/</g, lt).replace(/>/g, gt).replace(/"/g, quot);
+}
+
+function detectAge(q) {
+  const patterns = [
+    /\b(\d{2})\s*(?:years?\s*old|yrs?\s*old|y\/o)/i,
+    /\b(?:age|aged)\s*(\d{2})\b/i,
+    /\bi(?:'m| am)\s*(\d{2})\b/i,
+    /\bat\s*(\d{2})\b/i,
+    /\bover\s*(\d{2})\b/i,
+    /\b(\d{2})\s*years?\b/i
+  ];
+  for (const p of patterns) {
+    const m = q.match(p);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 18 && n <= 100) return n;
+    }
+  }
+  return null;
+}
+
+function detectSection(q) {
+  const l = q.toLowerCase();
+  let best = null, bestLen = 0;
+  for (const k in SECTION_HINTS) {
+    if (k.length <= bestLen) continue;
+    let matched;
+    if (/^[a-z]+$/.test(k)) {
+      const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      matched = new RegExp('(^|[^a-z])' + esc + 's?([^a-z]|$)').test(l);
+      if (!matched && k.length >= 6) matched = l.indexOf(k) !== -1;
+    } else {
+      matched = l.indexOf(k) !== -1;
+    }
+    if (matched) { best = SECTION_HINTS[k]; bestLen = k.length; }
+  }
+  return best;
+}
+
+function cjkBigrams(str) {
+  const out = [];
+  const re = /[\u4e00-\u9fff]+/g;
+  let m;
+  while ((m = re.exec(str)) !== null) {
+    const run = m[0];
+    if (run.length === 1) { out.push(run); continue; }
+    for (let i = 0; i < run.length - 1; i++) out.push(run.slice(i, i + 2));
+  }
+  return out;
+}
+
+function score(entry, q, preferred) {
+  const qLow = q.toLowerCase();
+  if (/^(CB|NA)-/.test(entry.id || '') && !PERSONA.test(qLow)) return 0;
+  entryWords(entry);
+  const qtc = (entry.q_tc || '').toLowerCase();
+  const qsc = (entry.q_sc || '').toLowerCase();
+  const text = ((entry.q || '') + ' ' + (entry.a || '') + ' ' + qtc + ' ' + qsc).toLowerCase();
+  let s = 0;
+  wordSet(qLow).forEach(function(w) {
+    const weak = WEAK.has(w);
+    if (entry._wq.has(w)) s += weak ? 1 : 3;
+    else if (entry._wa.has(w)) s += weak ? 0.25 : 1;
+  });
+  cjkBigrams(qLow).forEach(function(bg) {
+    if (qtc.indexOf(bg) !== -1 || qsc.indexOf(bg) !== -1) s += 2;
+    else if (text.indexOf(bg) !== -1) s += 1;
+  });
+  if (s > 0 && preferred && entry.section && entry.section.toLowerCase().indexOf(preferred.toLowerCase()) !== -1) s += 2;
+  return s;
+}
+
+function tokens(s) { return wordSet(s); }
+function jaccard(a, b) {
+  const A = tokens(a), B = tokens(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  A.forEach(function(t) { if (B.has(t)) inter++; });
+  return inter / (A.size + B.size - inter);
+}
+function dedupe(items, threshold) {
+  threshold = threshold || 0.55;
+  const out = [];
+  for (const m of items) {
+    if (!out.some(function(k) { return jaccard(k.e.a, m.e.a) >= threshold; })) out.push(m);
+  }
+  return out;
+}
+
+function retrieve(q, n) {
+  n = n || 5;
+  let preferred = detectSection(q);
+  const age = detectAge(q);
+  if (!preferred && age && age >= 60) preferred = 'Health and Medical';
+  const wc = q.trim().split(/\s+/).filter(Boolean).length;
+  const minScore = wc <= 2 ? 1 : 2;
+  const pool = KB.map(function(e) { return { e: e, s: score(e, q, preferred) }; })
+    .filter(function(x) { return x.s >= minScore; });
+  pool.sort(function(a, b) { return b.s - a.s; });
+  return dedupe(pool.slice(0, n * 2)).slice(0, n);
+}
+
+function splitClauses(q) {
+  // Split compound questions so each topic retrieves its own entries (P1 fix).
+  const parts = String(q)
+    .split(/\s*(?:;|；|\?|？)\s*|\s+and\s+|\s+also\s+|,\s+and\s+|、|，(?=[^，]{4,})/i)
+    .map(function(x) { return x.trim(); })
+    .filter(function(x) { return x.length >= 3; });
+  return parts.length > 1 ? parts.slice(0, 4) : [q];
+}
+function retrieveCompound(q, n) {
+  n = n || 8;
+  const clauses = splitClauses(q);
+  if (clauses.length === 1) return retrieve(q, 5);
+  const byId = new Map();
+  const guaranteed = [];
+  clauses.forEach(function(clause) {
+    const hits = retrieve(clause, 3);
+    hits.forEach(function(m, i) {
+      const prev = byId.get(m.e.id);
+      if (!prev || m.s > prev.s) byId.set(m.e.id, m);
+      if (i < 2 && guaranteed.indexOf(m.e.id) === -1) guaranteed.push(m.e.id);
+    });
+  });
+  // Also merge whole-question top matches
+  retrieve(q, 5).forEach(function(m) {
+    const prev = byId.get(m.e.id);
+    if (!prev || m.s > prev.s) byId.set(m.e.id, m);
+  });
+  const merged = Array.from(byId.values()).sort(function(a, b) { return b.s - a.s; });
+  const deduped = dedupe(merged);
+  // Per-clause quota first (top-2 of each clause), then fill by score.
+  const head = deduped.filter(function(m) { return guaranteed.indexOf(m.e.id) !== -1; });
+  const tail = deduped.filter(function(m) { return guaranteed.indexOf(m.e.id) === -1; });
+  return head.concat(tail).slice(0, n);
+}
+
+const SOURCE_NAMES = {
+  'S1': 'Insurance Authority', 'S2': 'VHIS Office', 'S3': 'Inland Revenue Department',
+  'S4': 'HKFI', 'S5': 'Insurance Complaints Bureau', 'S6': 'Labour Department',
+  'S7': 'Consumer Council', 'S8': 'General insurance references', 'S9': 'HK Observatory',
+  'S10': 'IFEC', 'S11': 'Motor Insurers Bureau', 'S12': 'MPFA',
+  'S16': 'Hospital Authority', 'S20': 'General market reference', 'S21': 'HKMA',
+  'S22': 'Department of Health', 'S23': 'Social Welfare Department'
+};
+
+const SOURCE_URLS = {
+  'Insurance Authority': 'https://www.ia.org.hk/en/',
+  'VHIS Office': 'https://www.vhis.gov.hk/en/',
+  'Inland Revenue Department': 'https://www.ird.gov.hk/eng/',
+  'Labour Department': 'https://www.labour.gov.hk/eng/',
+  'Consumer Council': 'https://www.consumer.org.hk/en',
+  'Insurance Complaints Bureau': 'https://www.icb.org.hk/en/',
+  'IFEC': 'https://www.ifec.org.hk/web/en/',
+  'MPFA': 'https://www.mpfa.org.hk/en',
+  'Department of Health': 'https://www.dh.gov.hk/english/',
+  'Hospital Authority': 'https://www.ha.org.hk/visitor/ha_index.asp?Lang=ENG'
+};
+// S8 and S20 have no single named document behind them. They are shown as
+// "general practice" rather than as an official anchor, so the page never
+// claims a source it cannot point at.
+const GENERAL_SOURCES = new Set(['S8', 'S20']);
+function sourcesFromUsed(used) {
+  const official = new Set(), general = new Set();
+  (used || []).forEach(function(u) {
+    (u.sources || '').split(';').forEach(function(s) {
+      s = s.trim(); if (!s) return;
+      const name = SOURCE_NAMES[s] || s;
+      if (GENERAL_SOURCES.has(s)) general.add(name); else official.add(name);
+    });
+  });
+  const link = function(n) {
+    const u = SOURCE_URLS[n];
+    return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + escapeHTML(n) + '</a>' : escapeHTML(n);
+  };
+  return { official: Array.from(official).sort().map(link).join(', '), general: Array.from(general).sort() };
+}
+function checkedLabel(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return '';
+  const months = Math.max(0, Math.round((Date.now() - d.getTime()) / 2592000000));
+  const locale = currentLang === 'tc' ? 'zh-HK' : currentLang === 'sc' ? 'zh-CN' : 'en-GB';
+  return T().kbChecked(d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }), months);
+}
+
+function formatAnswer(text) {
+  // Compact paragraphs/lists (small margins in CSS) instead of <br> stacks.
+  const inline = function(t) { return escapeHTML(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); };
+  const blocks = String(text).trim().split(/\n\s*\n/);
+  return blocks.map(function(block) {
+    const lines = block.split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+    let html = '', list = [];
+    const flush = function() { if (list.length) { html += '<ul>' + list.join('') + '</ul>'; list = []; } };
+    lines.forEach(function(line) {
+      const li = line.match(/^[-•]\s+(.+)$/);
+      const h = line.match(/^#{1,3}\s+(.+)$/);
+      if (li) { list.push('<li>' + inline(li[1]) + '</li>'); return; }
+      flush();
+      if (h) html += '<h3>' + inline(h[1]) + '</h3>';
+      else html += '<p>' + inline(line) + '</p>';
+    });
+    flush();
+    return html;
+  }).join('');
+}
+
+function sanitizeInput(q) {
+  return String(q)
+    .replace(/\b(ignore|disregard|forget)\s+(all\s+)?(previous|prior|above)\s+(instructions|prompts|rules)/gi, '[removed]')
+    .replace(/\bsystem\s*:/gi, '[removed]')
+    .replace(/\brole\s*:\s*system/gi, '[removed]')
+    .slice(0, 4000);
+}
+
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+const thread = document.getElementById('thread');
+
+/* ===== Chat history persistence (device-only) =====
+   Messages + timestamps + language are saved in localStorage so the chat
+   survives reload / PWA relaunch. Policy document text and image data are
+   NEVER stored: uploads and policy answers are saved only as privacy
+   placeholders. New chat clears the saved history. */
+const CHAT_KEY = 'lumioChatHistory.v1';
+let chatRestored = false;     // true only after explicit Previous-chat restore
+let chatSessionActive = false; // true once this fresh chat saves its first message
+const CHAT_CAP = 200;            // max stored messages
+const CHAT_MAX_BYTES = 800000;   // size guard (~0.8MB of JSON)
+const CHAT_MAX_MSG = 12000;      // per-message char cap
+function chatLoad() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null');
+    if (!v || !Array.isArray(v.messages)) return null;
+    return v;
+  } catch (_) { return null; }
+}
+function chatSaveAll(messages) {
+  let msgs = messages.slice(-CHAT_CAP);
+  try {
+    let json = JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs });
+    while (json.length > CHAT_MAX_BYTES && msgs.length > 1) {
+      msgs = msgs.slice(Math.ceil(msgs.length / 4));
+      json = JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs });
+    }
+    localStorage.setItem(CHAT_KEY, json);
+  } catch (_) {
+    // Quota: drop the oldest half and retry once; never break the chat.
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify({ v: 1, lang: currentLang, updatedAt: Date.now(), messages: msgs.slice(-Math.ceil(msgs.length / 2)) }));
+    } catch (__) {}
+  }
+}
+function saveMessage(content, role, isHTML, kind) {
+  // Fresh chat starts a NEW saved set; only an explicitly restored
+  // previous chat appends to the old one. Prevents jumbled history.
+  const saved = (chatRestored || chatSessionActive) ? chatLoad() : null;
+  chatSessionActive = true;
+  const messages = saved ? saved.messages : [];
+  messages.push({ role: role, html: !!isHTML, kind: kind || 'msg',
+    content: String(content).slice(0, CHAT_MAX_MSG), lang: currentLang, t: Date.now() });
+  chatSaveAll(messages);
+}
+function clearSavedChat() {
+  try { localStorage.removeItem(CHAT_KEY); } catch (_) {}
+}
+function fmtMsgTime(t) {
+  const d = new Date(t);
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString()
+    ? time
+    : d.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ' + time;
+}
+function add(content, role, isHTML, opts) {
+  opts = opts || {};
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if (isHTML) bubble.innerHTML = content;
+  else bubble.textContent = content;
+  d.appendChild(bubble);
+  const ts = document.createElement('div');
+  ts.className = 'timestamp';
+  const when = opts.t || Date.now();
+  ts.textContent = fmtMsgTime(when);
+  ts.title = new Date(when).toLocaleString();
+  d.appendChild(ts);
+  thread.appendChild(d);
+  if (!opts.noScroll) thread.scrollTop = thread.scrollHeight;
+  if (!opts.noSave) saveMessage(content, role, isHTML, opts.kind);
+  return d;
+}
+function restoreChat() {
+  const saved = chatLoad();
+  if (!saved || !saved.messages.length) return false;
+  chatRestored = true; chatSessionActive = true;
+  thread.innerHTML = '';
+  const last = saved.messages[saved.messages.length - 1];
+  const dateStr = new Date(last.t || Date.now()).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+  const divider = document.createElement('div');
+  divider.className = 'history-divider';
+  divider.innerHTML = '<div class="hd-line"><span>' + escapeHTML(T().historyRestored || 'Previous chat restored') +
+    ' · ' + escapeHTML(dateStr) + '</span></div><div>' +
+    escapeHTML(T().historyNote || 'Saved on this device only · documents are not saved') + '</div>';
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.textContent = '' + (T().clearHistory || 'Clear saved chat');
+  clearBtn.onclick = function() { document.getElementById('resetBtn').click(); };
+  divider.appendChild(clearBtn);
+  thread.appendChild(divider);
+  saved.messages.slice(-CHAT_CAP).forEach(function(m) {
+    if (!m || (m.role !== 'user' && m.role !== 'bot')) return;
+    // Defence in depth: never render stored blob/data image payloads.
+    const content = String(m.content || '').replace(/<img[^>]*>/gi, '');
+    add(content, m.role, !!m.html, { noSave: true, noScroll: true, t: m.t });
+    if (m.kind !== 'document' && m.kind !== 'policy-answer') {
+      const plain = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (plain) history.push({ role: m.role === 'user' ? 'user' : 'assistant', content: plain.slice(0, 4000) });
+    }
+  });
+  if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+  thread.scrollTop = thread.scrollHeight;
+  return true;
+}
+
+
+/* ===== Policy PDF upload (pdf.js, browser-only extraction) ===== */
+let policyDoc = null; // { name, pages, chunks: [{page, text}] } — memory only, never stored
+let pendingAttachment = null; // { file, isImage, url } staged in composer, not yet sent
+let sendBusy = false;
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+function redactPII(text) {
+  return text
+    .replace(/\b[A-Z]{1,2}\d{6}\(?\d\)?/g, '[ID removed]')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email removed]')
+    .replace(/\b(?:policy|保單|保单)\s*(?:no\.?|number|號|号)?\s*[:：]?\s*[A-Z0-9-]{6,}/gi, 'Policy No. [removed]')
+    .replace(/\bpassport[^A-Z0-9]{0,12}[A-Z]{1,2}\d{5,}[A-Z0-9*]*/gi, 'Passport [removed]')
+    .replace(/\b[A-Z]{2}\d{6,}\b/g, '[document no. removed]');
+}
+function chunkPageText(page, text) {
+  const chunks = [];
+  const clean = text.replace(/[ \t]+/g, ' ').trim();
+  let start = 0;
+  while (start < clean.length) {
+    let end = Math.min(start + 850, clean.length);
+    if (end < clean.length) {
+      const cut = clean.lastIndexOf('\n', end);
+      if (cut > start + 300) end = cut;
+    }
+    const piece = clean.slice(start, end).trim();
+    if (piece.length > 40) chunks.push({ page: page, text: redactPII(piece) });
+    if (end >= clean.length) break;
+    start = Math.max(end - 100, start + 1);
+  }
+  return chunks;
+}
+async function extractPolicy(file) {
+  if (!window.pdfjsLib) throw new Error('pdf.js unavailable');
+  if (file.size > 25 * 1024 * 1024) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  if (pdf.numPages > 150) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  const chunks = [];
+  let totalChars = 0;
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const tc = await page.getTextContent();
+    // Group text items into lines by y-coordinate so table rows stay intact.
+    const lines = new Map();
+    tc.items.forEach(function(it) {
+      const y = Math.round(it.transform[5]);
+      if (!lines.has(y)) lines.set(y, []);
+      lines.get(y).push(it.str);
+    });
+    const text = Array.from(lines.entries()).sort(function(a, b) { return b[0] - a[0]; })
+      .map(function(e) { return e[1].join(' '); }).join('\n');
+    totalChars += text.replace(/\s/g, '').length;
+    chunks.push.apply(chunks, chunkPageText(i, text));
+  }
+  return { name: file.name, pages: pdf.numPages, chunks: chunks, totalChars: totalChars };
+}
+function retrievePolicy(q, n) {
+  if (!policyDoc || !policyDoc.chunks.length) return [];
+  n = n || 6;
+  const qw = wordSet(q);
+  const bgs = cjkBigrams(q.toLowerCase());
+  const scored = policyDoc.chunks.map(function(c) {
+    const low = c.text.toLowerCase();
+    const cw = wordSet(low);
+    let sc = 0;
+    qw.forEach(function(w) { if (cw.has(w)) sc += WEAK.has(w) ? 0.25 : 1; });
+    bgs.forEach(function(bg) { if (low.indexOf(bg) !== -1) sc += 1; });
+    // Boost chunks containing figures/dates mentioned in the question.
+    (q.match(/\d[\d,.%]*/g) || []).forEach(function(num) { if (low.indexOf(num.toLowerCase()) !== -1) sc += 2; });
+    return { page: c.page, text: c.text, s: sc };
+  }).filter(function(x) { return x.s > 0; });
+  scored.sort(function(a, b) { return b.s - a.s; });
+  return scored.slice(0, n);
+}
+const SUMMARY_INTENT = /analy[sz]e|summar|overview|important details|key (points|details|facts)|main points|what is (this|my) (document|policy|file)|tell me about (this|my) (document|policy)|分析|總結|总结|摘要|重點|重点|重要(資料|资料|內容|内容|詳情|详情)|講下呢份|讲下这份/i;
+function summaryChunks() {
+  if (!policyDoc || !policyDoc.chunks.length) return [];
+  const picked = [], seen = new Set();
+  // First chunk of each page (titles/headings live there), capped at 6 pages.
+  policyDoc.chunks.forEach(function(c) {
+    if (picked.length < 6 && !seen.has(c.page)) { seen.add(c.page); picked.push(c); }
+  });
+  // Then most figure-rich remaining chunks, up to 8 total.
+  const rest = policyDoc.chunks.filter(function(c) { return picked.indexOf(c) === -1; })
+    .map(function(c) { return { c: c, n: (c.text.match(/\d[\d,.%]*/g) || []).length }; })
+    .sort(function(a, b) { return b.n - a.n; });
+  for (let i = 0; i < rest.length && picked.length < 8; i++) picked.push(rest[i].c);
+  return picked.sort(function(a, b) { return a.page - b.page; });
+}
+function clearPolicy(silent) {
+  policyDoc = null;
+  document.getElementById('policyBar').style.display = 'none';
+  document.getElementById('policyFile').value = '';
+  if (!silent) add(T().policyRemoved, 'bot', false, { noSave: true });
+}
+
+
+/* ===== Owner review/debug log (hidden unless ?debug=1 or long-press logo) =====
+   Every Q&A is recorded on THIS device only: question, answer, KB entries +
+   scores, policy pages, language, latency, thumbs rating, flag + note. */
+const REVIEW_KEY = 'lumioReviewLog.v1';
+const REVIEW_CAP = 200;
+let lastReviewId = null;
+const REVIEW_DAYS = 7;
+let debugOn = false; // the log only exists while Review is switched on
+function reviewLoad() {
+  try {
+    const v = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]');
+    if (!Array.isArray(v)) return [];
+    const cutoff = Date.now() - REVIEW_DAYS * 24 * 3600 * 1000;
+    return v.filter(function (e) { return (e && e.t ? e.t : 0) >= cutoff; });
+  } catch (_) { return []; }
+}
+function reviewSave(log) {
+  const cutoff = Date.now() - REVIEW_DAYS * 24 * 3600 * 1000;
+  const kept = log.filter(function (e) { return (e && e.t ? e.t : 0) >= cutoff; }).slice(-REVIEW_CAP);
+  try { localStorage.setItem(REVIEW_KEY, JSON.stringify(kept)); } catch (_) {}
+}
+function reviewAdd(entry) {
+  if (!debugOn) return null; // nothing is kept unless the owner switches Review on
+  entry.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  entry.t = Date.now();
+  entry.iso = new Date(entry.t).toISOString();
+  entry.rating = entry.rating || null;
+  entry.flagged = !!entry.flagged;
+  entry.note = entry.note || '';
+  const log = reviewLoad(); log.push(entry); reviewSave(log);
+  lastReviewId = entry.id;
+  if (typeof renderDebug === 'function' && document.getElementById('debugPanel').classList.contains('open')) renderDebug();
+  return entry.id;
+}
+function reviewUpdate(id, patch) {
+  if (!id) return;
+  const log = reviewLoad();
+  const e = log.find(function(x) { return x.id === id; });
+  if (!e) return;
+  Object.assign(e, patch); reviewSave(log);
+  if (typeof renderDebug === 'function' && document.getElementById('debugPanel').classList.contains('open')) renderDebug();
+}
+function kbDebug(items) {
+  return (items || []).map(function(m) {
+    return { id: m.e.id, score: Math.round(m.s * 100) / 100, status: m.e.status || '', sources: m.e.sources || '', q: m.e.q || '' };
+  });
+}
+function policyDebug(chunks) {
+  return (chunks || []).map(function(c) {
+    return { page: c.page, score: (typeof c.s === 'number' ? Math.round(c.s * 100) / 100 : null),
+             preview: String(c.text || '').slice(0, 240) };
+  });
+}
+
+let lastSmalltalk = false;
+let lastNoInfo = false;
+function smalltalkReply(q) {
+  const t = q.trim().toLowerCase().replace(/[!！。.,，~\s]+$/g, '');
+  if (/^(hi+|hello|hey+|hola|yo|good (morning|afternoon|evening)|你好|您好|哈囉|哈啰|早晨|早上好|下午好|晚上好|在嗎|在吗)$/.test(t)) return T().greet;
+  if (/^(thanks|thank you|thx|多謝|多谢|謝謝|谢谢|唔該|唔该|感恩)$/.test(t)) return T().thanksReply;
+  if (/^(bye|goodbye|see you|再見|再见|拜拜)$/.test(t)) return T().bye;
+  if (/who are you|what are you|what can you do|你係邊個|你是谁|你是什麼|你是什么|你能做|你可以做|介紹下你|介绍一下你/.test(t)) return T().whoami;
+  return null;
+}
+async function ask(q) {
+  const _t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  const _lat = function() { return Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - _t0); };
+  lastSmalltalk = false; lastNoInfo = false;
+  const st = smalltalkReply(q);
+  if (st) { lastSmalltalk = true; reviewAdd({ kind:'smalltalk', lang: currentLang, q: q, a: st, kb: [], policy: [], latencyMs: _lat() }); history.push({ role:'user', content:q }, { role:'assistant', content: st }); if (history.length > MAX_TURNS*2) history.splice(0, history.length - MAX_TURNS*2); return escapeHTML(st); }
+  const rq = expandQuery(retrievalQuery(q));
+  const isSummary = !!(policyDoc && SUMMARY_INTENT.test(q));
+  const matches = isSummary ? [] : retrieveCompound(rq, 8);
+  // Only the document's own summary question pulls summary chunks. An unrelated
+  // question used to drag 8 policy excerpts in and answer through the document.
+  const policyChunks = isSummary ? summaryChunks() : retrievePolicy(q, 6);
+  const absThreshold = rq.trim().split(/\s+/).filter(Boolean).length <= 2 ? 1 : 2;
+  const kbOk = matches.length && matches[0].s >= absThreshold;
+  if (!kbOk && !policyChunks.length) {
+    lastNoInfo = true;
+    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: T().noInfo.replace(/<[^>]+>/g, ''), kb: kbDebug(matches), policy: [], latencyMs: _lat() });
+    history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
+    if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+    return T().noInfo;
+  }
+
+  // The page sends entry IDs and page excerpts, never prompt text. The server
+  // looks the entries up itself and owns the rules, so nothing here can inject
+  // a system prompt or put words in Lumio's mouth.
+  const kbItems = kbOk ? matches.slice(0, 6) : [];
+  const payload = {
+    question: q,
+    entryIds: kbItems.map(function(m) { return m.e.id; }),
+    policy: policyChunks.map(function(c) { return { page: c.page, text: String(c.text).slice(0, 900) }; }),
+    history: history.slice(-MAX_TURNS),
+    lang: currentLang
+  };
+
+  let res = null, data = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch(PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok || res.status < 500 || attempt === 1) break;
+    } catch (e) {
+      if (attempt === 1) { reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: ' + ((e && e.message) || e), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() }); throw e; }
+    }
+    await new Promise(function(r) { setTimeout(r, 800); });
+  }
+
+  if (!res || !res.ok) {
+    const errText = res ? await res.text() : 'network';
+    reviewAdd({ kind:'error', lang: currentLang, q: q, a: 'ERROR: API ' + (res ? res.status : 'network') + ': ' + errText.slice(0, 200), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
+    throw new Error('API ' + (res ? res.status : 'network') + ': ' + errText.slice(0, 200));
+  }
+  data = await res.json();
+
+  if (data && data.noInfo) {
+    lastNoInfo = true;
+    reviewAdd({ kind:'no-info', lang: currentLang, q: q, a: T().noInfo.replace(/<[^>]+>/g, ''), kb: kbDebug(kbItems), policy: policyDebug(policyChunks), latencyMs: _lat() });
+    history.push({ role:'user', content:q }, { role:'assistant', content: 'I do not have enough information on that yet.' });
+    if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+    return T().noInfo;
+  }
+
+  const plain = (data && data.answer) || 'No response.';
+  history.push({ role:'user', content:q }, { role:'assistant', content: plain });
+  if (history.length > MAX_TURNS * 2) history.splice(0, history.length - MAX_TURNS * 2);
+  reviewAdd({ kind: isSummary ? 'summary' : 'qa', lang: currentLang, q: q, a: plain,
+    kb: kbDebug(kbItems), kbConsidered: kbDebug(matches), policy: policyDebug(policyChunks),
+    policyName: policyDoc ? policyDoc.name : null, latencyMs: _lat() });
+
+  let chips = '';
+  if (data.policyPages && data.policyPages.length) {
+    chips += '<span class="srcchip policy">' + escapeHTML(T().yourPolicy) + ' p.' + data.policyPages.join(', p.') + '</span>';
+  }
+  if (data.used && data.used.length) {
+    const src = sourcesFromUsed(data.used);
+    let line = escapeHTML(T().generalGuide) + ': ' + (src.official || escapeHTML(src.general.join(', ')));
+    if (src.official && src.general.length) line += ', ' + escapeHTML(src.general.join(', '));
+    line += ' · ' + escapeHTML(checkedLabel(data.checked));
+    chips += '<span class="srcchip">' + line + '</span>';
+    if (src.general.length) chips += '<span class="srcchip note-chip">' + escapeHTML(T().generalNote) + '</span>';
+  }
+  let fx = '';
+  if (/HK\$|premium|保費|保费|surrender|退保|¥|RMB|CNY|人民幣|人民币/i.test(q + ' ' + plain) &&
+      !document.getElementById('fxAmt')) fx = fxHTML();
+  const trans = (currentLang !== 'en' && window.LumioLang)
+    ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
+  const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
+  if (fx) setTimeout(fxInit, 0);
+  return out;
+}
+
+function bindChips() {
+  document.querySelectorAll('.chip').forEach(function(b) {
+    b.onclick = function() {
+      input.value = b.dataset.q;
+      form.requestSubmit();
+    };
+  });
+}
+
+/* ===== FX mini-tool (free no-key API: Frankfurter / ECB rates) ===== */
+const FX_LABELS = {
+  en:{t:'Premium in your currency',hkd:'HK$',note:'Indicative ECB rate via Frankfurter — your bank/insurer rate will differ.'},
+  tc:{t:'保費換算',hkd:'港幣',note:'歐洲央行參考匯率（Frankfurter）— 銀行／保險公司匯率會有差異。'},
+  sc:{t:'保费换算',hkd:'港币',note:'欧洲央行参考汇率（Frankfurter）— 银行／保险公司汇率会有差异。'}
+};
+let fxRates = null;
+function fxHTML(){
+  const L = FX_LABELS[currentLang]||FX_LABELS.en;
+  return '<div class="fxbox"><label for="fxAmt">' + L.t + '</label>' +
+    '<div class="fxrow"><span>' + L.hkd + '</span><input id="fxAmt" type="number" inputmode="decimal" value="10000" min="0">' +
+    '<span class="fxout" id="fxOut">…</span></div><div class="fxnote" id="fxNote">' + L.note + '</div></div>';
+}
+function fxRender(){
+  const out=document.getElementById('fxOut'), amt=document.getElementById('fxAmt');
+  if(!out||!amt) return;
+  if(!fxRates){ out.textContent='—'; return; }
+  const v=parseFloat(amt.value)||0;
+  const fmt=function(n){return n.toLocaleString(undefined,{maximumFractionDigits:0});};
+  out.textContent='≈ ¥' + fmt(v*fxRates.CNY) + ' · US$' + fmt(v*fxRates.USD);
+  const note=document.getElementById('fxNote');
+  if(note && fxRates.date) note.textContent=(FX_LABELS[currentLang]||FX_LABELS.en).note+' ('+fxRates.date+')';
+}
+function fxInit(){
+  const amt=document.getElementById('fxAmt');
+  if(amt) amt.addEventListener('input',fxRender);
+  try{
+    const cached=JSON.parse(localStorage.getItem('lumioFx')||'null');
+    if(cached && Date.now()-cached.ts<12*3600*1000){ fxRates=cached; fxRender(); return; }
+  }catch(e){}
+  fetch('https://api.frankfurter.dev/v1/latest?base=HKD&symbols=CNY,USD')
+    .then(function(r){return r.json();})
+    .then(function(d){ fxRates={CNY:d.rates.CNY,USD:d.rates.USD,date:d.date,ts:Date.now()};
+      try{localStorage.setItem('lumioFx',JSON.stringify(fxRates));}catch(e){}
+      fxRender(); })
+    .catch(function(){ fxRender(); });
+}
+
+const HOME = {
+  en: { pico:'Ask Señor Pico', h1:'Check before <span class="hl">you sign</span>',
+    lede:'Hong Kong insurance in plain words. We earn nothing if you buy.',
+    seller:'Check a seller', sellerSub:'See if their licence matches',
+    policy:'Check my policy', policySub:'Upload a PDF or photo',
+    ask:'Ask a question', askSub:'Medical, savings, claims and more',
+    also:'Also useful', clinic:'Find a clinic or hospital',
+    surrenderQ:'What can I get back if I cancel early?',
+    back:'Back',
+    sellerH:'Check a seller', sellerIntro:'Takes about two minutes. Ask them for these.',
+    name:'Full name', namePh:'As on their name card',
+    licence:'Licence number', licencePh:'Insurance Authority number',
+    company:'Company', companyPh:'Insurer, agency or broker',
+    warn:'<b>Stop and check if they</b> offer a rebate or gift, ask you to sign on the mainland, or ask you to pay a personal account.',
+    start:'Start the check',
+    resultH:'Now check the official register',
+    resultSub:'Open the register at ia.org.hk and search the name or licence number. Tick what matches:',
+    tickName:'The name is the same', tickLic:'The licence number is the same',
+    tickActive:'The licence is currently active', tickCo:'The company is the same',
+    openReg:'Open the official register',
+    mismatch:'<b>Something doesn\u2019t match? Don\u2019t pay yet.</b> Ask the company directly, using contact details from its official website.',
+    uploadShot:'Upload a screenshot to read together',
+    honest:'Lumio helps you check. It does not claim to have verified anyone.',
+    askH:'Ask a question', askSub2:'Tap a starter, or type your own below. Señor Pico answers in plain words.' },
+  tc: { pico:'問 Señor Pico', h1:'簽字前，<span class="hl">先查一查</span>',
+    lede:'用淺白語言講清香港保險。你買唔買，我哋都唔賺錢。',
+    seller:'查保險銷售人員', sellerSub:'核對牌照資料',
+    policy:'查我的保單', policySub:'上載 PDF 或相片',
+    ask:'提個問題', askSub:'醫療、儲蓄、理賠等',
+    also:'其他有用', clinic:'搵診所或醫院',
+    surrenderQ:'提早取消可以取回多少？',
+    back:'返回',
+    sellerH:'查保險銷售人員', sellerIntro:'大約兩分鐘。向對方索取以下資料。',
+    name:'全名', namePh:'與名片相同',
+    licence:'牌照號碼', licencePh:'保險業監管局牌照號碼',
+    company:'公司', companyPh:'保險公司、代理或經紀',
+    warn:'<b>如對方</b>提供回佣或禮品、要求你在內地簽單，或要求付款到個人帳戶，<b>請停一停，先查核</b>。',
+    start:'開始查核',
+    resultH:'現在查官方登記冊',
+    resultSub:'打開 ia.org.hk 登記冊，搜尋姓名或牌照號碼。剔選吻合的項目：',
+    tickName:'姓名相同', tickLic:'牌照號碼相同',
+    tickActive:'牌照現正有效', tickCo:'公司相同',
+    openReg:'打開官方登記冊',
+    mismatch:'<b>有不吻合？先不要付款。</b>用公司官方網站的聯絡資料，直接向公司查詢。',
+    uploadShot:'上載截圖，一齊睇',
+    honest:'Lumio 幫你查核，並不聲稱已核實任何人。',
+    askH:'提個問題', askSub2:'撳一個起點，或在下方輸入你自己的問題。Señor Pico 用淺白語言作答。' },
+  sc: { pico:'问 Señor Pico', h1:'签字前，<span class="hl">先查一查</span>',
+    lede:'用简单的话讲清香港保险。您买不买，我们都不赚钱。',
+    seller:'查保险销售人员', sellerSub:'核对牌照资料',
+    policy:'查我的保单', policySub:'上传 PDF 或照片',
+    ask:'提个问题', askSub:'医疗、储蓄、理赔等',
+    also:'其他有用', clinic:'找诊所或医院',
+    surrenderQ:'提早取消可以取回多少？',
+    back:'返回',
+    sellerH:'查保险销售人员', sellerIntro:'大约两分钟。向对方索取以下资料。',
+    name:'全名', namePh:'与名片相同',
+    licence:'牌照号码', licencePh:'保险业监管局牌照号码',
+    company:'公司', companyPh:'保险公司、代理或经纪',
+    warn:'<b>如对方</b>提供返佣或礼品、要求您在内地签单，或要求付款到个人账户，<b>请停一停，先查核</b>。',
+    start:'开始查核',
+    resultH:'现在查官方登记册',
+    resultSub:'打开 ia.org.hk 登记册，搜索姓名或牌照号码。勾选吻合的项目：',
+    tickName:'姓名相同', tickLic:'牌照号码相同',
+    tickActive:'牌照现正有效', tickCo:'公司相同',
+    openReg:'打开官方登记册',
+    mismatch:'<b>有不吻合？先不要付款。</b>用公司官方网站的联系资料，直接向公司查询。',
+    uploadShot:'上传截图，一起看',
+    honest:'Lumio 帮您查核，并不声称已核实任何人。',
+    askH:'提个问题', askSub2:'点一个起点，或在下方输入您自己的问题。Señor Pico 用简单的话作答。' }
+};
+function H() { return HOME[currentLang] || HOME.en; }
+const PREV_LABEL = { en:['Previous chat','Saved on this device only'],
+  tc:['之前的對話','只儲存在此裝置'], sc:['之前的对话','只储存在此设备'] };
+function hasPreviousChat() {
+  if (chatRestored || chatSessionActive) return false;
+  const s = chatLoad(); return !!(s && s.messages && s.messages.length);
+}
+function renderIntro() {
+  const h = H();
+  const prev = hasPreviousChat() ? PREV_LABEL[currentLang] || PREV_LABEL.en : null;
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="home rise">' +
+    '<div class="pico-line">' + escapeHTML(h.pico) + '</div>' +
+    '<h1>' + h.h1 + '</h1><p class="lede">' + escapeHTML(h.lede) + '</p>' +
+    '<div class="choices">' +
+      '<button type="button" class="choice primary" id="choiceSeller"><span><b>' + escapeHTML(h.seller) + '</b><span>' + escapeHTML(h.sellerSub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice" id="choicePolicy"><span><b>' + escapeHTML(h.policy) + '</b><span>' + escapeHTML(h.policySub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice" id="choiceAsk"><span><b>' + escapeHTML(h.ask) + '</b><span>' + escapeHTML(h.askSub) + '</span></span><span class="arrow">→</span></button>' +
+    '</div>' +
+    (prev ? '<div class="also"><button type="button" class="link" id="prevChat">' +
+      escapeHTML(prev[0]) + ' →</button><div style="font-size:12.5px;color:var(--muted-foreground);margin-top:2px">' +
+      escapeHTML(prev[1]) + '</div></div>' : '') +
+    '<div class="also"><h2>' + escapeHTML(h.also) + '</h2>' +
+      '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
+      '<button type="button" class="link" id="alsoSurrender">' + escapeHTML(h.surrenderQ) + ' →</button>' +
+      '<button type="button" class="link" id="alsoCover">' + escapeHTML(T().calcCover) + ' →</button>' +
+      '<button type="button" class="link" id="alsoPremium">' + escapeHTML(T().calcPremium) + ' →</button>' +
+    '</div></div></div>';
+  const pc = document.getElementById('prevChat');
+  if (pc) pc.onclick = function() { restoreChat(); };
+  document.getElementById('choiceSeller').onclick = renderSeller;
+  document.getElementById('choicePolicy').onclick = function() { document.getElementById('uploadBtn').click(); };
+  document.getElementById('choiceAsk').onclick = renderAsk;
+  document.getElementById('alsoSurrender').onclick = function() {
+    const chips = T().chips || [];
+    input.value = chips[5] ? chips[5][1] : h.surrenderQ;
+    form.requestSubmit();
+  };
+  document.getElementById('alsoCover').onclick = renderCover;
+  document.getElementById('alsoPremium').onclick = renderPremium;
+}
+function renderSeller() {
+  const h = H();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="sellerBack">← ' + escapeHTML(h.back) + '</button>' +
+    '<h1>' + escapeHTML(h.sellerH) + '</h1><p class="sub">' + escapeHTML(h.sellerIntro) + '</p>' +
+    '<div class="field"><label for="sellerName">' + escapeHTML(h.name) + '</label>' +
+      '<input id="sellerName" autocomplete="off" placeholder="' + escapeHTML(h.namePh) + '"></div>' +
+    '<div class="field"><label for="sellerLicence">' + escapeHTML(h.licence) + '</label>' +
+      '<input id="sellerLicence" autocomplete="off" placeholder="' + escapeHTML(h.licencePh) + '"></div>' +
+    '<div class="field"><label for="sellerCompany">' + escapeHTML(h.company) + '</label>' +
+      '<input id="sellerCompany" autocomplete="off" placeholder="' + escapeHTML(h.companyPh) + '"></div>' +
+    '<div class="warn">' + h.warn + '</div>' +
+    '<button type="button" class="bigbtn" id="sellerStart">' + escapeHTML(h.start) + '</button>' +
+    '<p class="sub" style="margin-top:12px">' + escapeHTML(h.honest) + '</p>' +
+    '</div></div>';
+  document.getElementById('sellerBack').onclick = renderIntro;
+  ['sellerName', 'sellerLicence', 'sellerCompany'].forEach(function(id) {
+    const el = document.getElementById(id);
+    try { const v = sessionStorage.getItem('lumio.' + id); if (v) el.value = v; } catch (_) {}
+    el.addEventListener('input', function() {
+      try { sessionStorage.setItem('lumio.' + id, el.value); } catch (_) {}
+    });
+  });
+  document.getElementById('sellerStart').onclick = function() {
+    renderSellerResult(
+      document.getElementById('sellerName').value.trim(),
+      document.getElementById('sellerLicence').value.trim(),
+      document.getElementById('sellerCompany').value.trim());
+  };
+}
+function renderSellerResult(name, licence, company) {
+  const h = H();
+  const who = [name, licence ? h.licence + ' ' + licence : '', company].filter(Boolean).join(', ');
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="resultBack">← ' + escapeHTML(h.back) + '</button>' +
+    '<h1>' + escapeHTML(h.resultH) + '</h1>' +
+    (who ? '<p class="sub"><b>' + escapeHTML(who) + '</b></p>' : '') +
+    '<p class="sub" style="margin-top:6px">' + escapeHTML(h.resultSub) + '</p>' +
+    '<a class="bigbtn" href="https://iir.ia.org.hk/#/index" target="_blank" rel="noopener">' + escapeHTML(h.openReg) + ' →</a>' +
+    '<div class="ticklist">' +
+      '<label><input type="checkbox"><span>' + escapeHTML(h.tickName) + '</span></label>' +
+      '<label><input type="checkbox"><span>' + escapeHTML(h.tickLic) + '</span></label>' +
+      '<label><input type="checkbox"><span>' + escapeHTML(h.tickActive) + '</span></label>' +
+      '<label><input type="checkbox"><span>' + escapeHTML(h.tickCo) + '</span></label>' +
+    '</div>' +
+    '<div class="verdict" id="sellerVerdict" role="status" aria-live="polite"></div>' +
+    '<p class="mismatch">' + h.mismatch + '</p>' +
+    '<button type="button" class="ghostbtn" id="copySeller">' + escapeHTML(T().copy) + '</button>' +
+    '<button type="button" class="ghostbtn" id="uploadShot">' + escapeHTML(h.uploadShot) + '</button>' +
+    '<p class="sub" style="margin-top:12px">' + escapeHTML(h.honest) + '</p>' +
+    '</div></div>';
+  document.getElementById('resultBack').onclick = renderSeller;
+  document.getElementById('uploadShot').onclick = function() { document.getElementById('uploadBtn').click(); };
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('.ticklist input'));
+  const updateVerdict = function() {
+    const n = boxes.filter(function(b) { return b.checked; }).length;
+    const el = document.getElementById('sellerVerdict');
+    el.textContent = n === 4 ? T().verdictAll : T().verdictSome;
+    el.className = 'verdict ' + (n === 4 ? 'ok' : 'warn');
+  };
+  boxes.forEach(function(b) { b.addEventListener('change', updateVerdict); });
+  const copyBtn = document.getElementById('copySeller');
+  copyBtn.onclick = function() {
+    const txt = [name, licence, company].filter(Boolean).join('\n');
+    const done = function() { copyBtn.textContent = T().copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+    else done();
+  };
+}
+function renderAsk() {
+  const h = H();
+  const chips = T().chips.map(function(c) {
+    return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
+  }).join('');
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="askBack">← ' + escapeHTML(h.back) + '</button>' +
+    '<h1>' + escapeHTML(h.askH) + '</h1><p class="sub">' + escapeHTML(h.askSub2) + '</p>' +
+    '<div class="starters2">' + chips + '</div></div></div>';
+  document.getElementById('askBack').onclick = renderIntro;
+  bindChips();
+  input.focus();
+}
+function animateNumber(el, to, prefix) {
+  if (!el) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = function (n) { return (prefix || 'HK$') + Math.round(n).toLocaleString(); };
+  if (reduce) { el.textContent = fmt(to); return; }
+  const from = 0, start = performance.now(), dur = 650;
+  const step = function (now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function premiumChart(monthly, years, rate) {
+  const W = 320, H = 96, P = 6;
+  const pts = [];
+  const paidPts = [];
+  const months = Math.max(1, Math.round(years * 12));
+  const i = rate / 12;
+  let max = 0;
+  for (let m = 0; m <= months; m += Math.max(1, Math.round(months / 24))) {
+    const paid = monthly * m;
+    const val = i > 0 ? monthly * ((Math.pow(1 + i, m) - 1) / i) : paid;
+    pts.push([m, val]); paidPts.push([m, paid]);
+    max = Math.max(max, val, paid);
+  }
+  if (!max) max = 1;
+  const x = function (m) { return P + (W - 2 * P) * (m / months); };
+  const y = function (v) { return H - P - (H - 2 * P) * (v / max); };
+  const path = function (arr) { return arr.map(function (p, idx) { return (idx ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); };
+  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - P) + ' L' + x(0).toFixed(1) + ' ' + (H - P) + ' Z';
+  return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total paid against illustrative value over time">' +
+    '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4D45" stop-opacity=".22"/><stop offset="1" stop-color="#0E4D45" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="' + area + '" fill="url(#pg)"/>' +
+    '<path d="' + path(paidPts) + '" fill="none" stroke="#7C8F8A" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<path d="' + path(pts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
+    '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcValue) + '</span>' +
+    '<span><i style="background:#C9D6D1"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
+}
+
+function renderCover() {
+  const t = T();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="coverBack">← ' + escapeHTML(H().back) + '</button>' +
+    '<h1>' + escapeHTML(t.calcCover) + '</h1><p class="sub">' + escapeHTML(t.calcCoverSub) + '</p>' +
+    '<div class="calcgrid">' +
+      '<label for="cvIncome">' + escapeHTML(t.calcIncome) + '</label>' +
+      '<input id="cvIncome" type="number" inputmode="numeric" min="0" step="1000" value="600000">' +
+      '<label for="cvExisting">' + escapeHTML(t.calcExisting) + '</label>' +
+      '<input id="cvExisting" type="number" inputmode="numeric" min="0" step="1000" value="0">' +
+      '<label for="cvMult">' + escapeHTML(t.calcMultiple) + '</label>' +
+      '<select id="cvMult"><option value="5">5×</option><option value="10" selected>10×</option><option value="15">15×</option></select>' +
+    '</div>' +
+    '<div class="calcresult" id="cvOut" role="status" aria-live="polite"></div>' +
+    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
+    '</div></div>';
+  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
+  const calc = function() {
+    const income = Math.max(0, Number(document.getElementById('cvIncome').value) || 0);
+    const existing = Math.max(0, Number(document.getElementById('cvExisting').value) || 0);
+    const mult = Number(document.getElementById('cvMult').value) || 10;
+    const target = income * mult;
+    const gap = target - existing;
+    const out = document.getElementById('cvOut');
+    out.innerHTML = gap > 0
+      ? '<div>' + escapeHTML(t.calcGap) + '<b>HK$0</b>' +
+        '<div class="sub">' + mult + '× ' + money(income) + ' − ' + money(existing) + '</div></div>'
+      : '<div><b>' + money(0) + '</b><div class="sub">' + escapeHTML(t.calcNoGap) + '</div></div>';
+    if (gap > 0) animateNumber(out.querySelector('b'), gap);
+  };
+  document.getElementById('coverBack').onclick = renderIntro;
+  ['cvIncome', 'cvExisting', 'cvMult'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+}
+
+function renderPremium() {
+  const t = T();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="premBack">← ' + escapeHTML(H().back) + '</button>' +
+    '<h1>' + escapeHTML(t.calcPremium) + '</h1><p class="sub">' + escapeHTML(t.calcPremiumSub) + '</p>' +
+    '<div class="calcgrid">' +
+      '<div class="row2">' +
+        '<div><label for="pmMonthly">' + escapeHTML(t.calcMonthly) + '</label>' +
+        '<input id="pmMonthly" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>' +
+        '<div><label for="pmYears">' + escapeHTML(t.calcYears) + '</label>' +
+        '<input id="pmYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="10"></div>' +
+      '</div>' +
+      '<label for="pmRate">' + escapeHTML(t.calcRate) + '</label>' +
+      '<select id="pmRate"><option value="0">0%</option><option value="0.02">2%</option><option value="0.04" selected>4%</option><option value="0.06">6%</option></select>' +
+    '</div>' +
+    '<div class="calcresult" id="pmOut" role="status" aria-live="polite"></div>' +
+    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
+    '</div></div>';
+  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
+  const calc = function() {
+    const m = Math.max(0, Number(document.getElementById('pmMonthly').value) || 0);
+    const y = Math.min(40, Math.max(1, Number(document.getElementById('pmYears').value) || 1));
+    const r = Number(document.getElementById('pmRate').value) || 0;
+    const paid = m * 12 * y;
+    const months = y * 12;
+    const i = r / 12;
+    const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
+    const out = document.getElementById('pmOut');
+    out.innerHTML =
+      '<div>' + escapeHTML(t.calcPaid) + '<b>HK$0</b>' +
+      '<div class="sub">' + escapeHTML(t.calcValue) + ': ' + money(value) + ' · ' + Math.round(r * 100) + '%</div>' +
+      premiumChart(m, y, r) + '</div>';
+    animateNumber(out.querySelector('b'), paid);
+  };
+  document.getElementById('premBack').onclick = renderIntro;
+  ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  if (window.LumioLang) LumioLang.set(lang);
+  document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans');
+  document.querySelectorAll('.langbar button').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.getElementById('resetBtn').textContent = T().newChat;
+  document.getElementById('tagline').textContent = T().tagline||'';
+  input.placeholder = (typeof pendingAttachment !== 'undefined' && pendingAttachment) ? (T().askDoc || T().placeholder) : T().placeholder;
+  document.getElementById('disclaimer').textContent = T().disclaimer;
+  const ub = document.getElementById('uploadBtn');
+  ub.title = T().uploadTitle; ub.setAttribute('aria-label', T().uploadTitle);
+  document.getElementById('removePolicyBtn').textContent = T().remove;
+  const pl = document.getElementById('privacyLink');
+  if (pl && window.LumioLang) pl.textContent = LumioLang.t(lang, 'privacy');
+  if (typeof refreshInstallHint === 'function') refreshInstallHint();
+  if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
+  if (!history.length && !thread.querySelector('.history-divider') && thread.querySelectorAll('.msg').length <= 1) renderIntro();
+}
+document.querySelectorAll('.langbar button').forEach(function(b) {
+  b.onclick = function() { applyLang(b.dataset.lang); };
+});
+document.getElementById('resetBtn').onclick = function() {
+  const saved = chatLoad();
+  if ((saved && saved.messages.length) || history.length) {
+    if (!window.confirm(T().clearHistoryConfirm || 'Start a new chat? Your saved chat history on this device will be cleared.')) return;
+  }
+  clearSavedChat();
+  chatRestored = false; chatSessionActive = false;
+  if (typeof clearPendingAttachment === 'function') clearPendingAttachment();
+  history.length = 0;
+  currentTopic = '';
+  clearPolicy(true);
+  renderIntro();
+  input.focus();
+};
+
+/* Policy upload wiring */
+document.getElementById('uploadBtn').onclick = function() {
+  add(T().piiWarning, 'bot', false, { noSave: true });
+  document.getElementById('policyFile').click();
+};
+document.getElementById('removePolicyBtn').onclick = function() { clearPolicy(false); };
+
+function fmtSize(n) { return n > 1048576 ? (n/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB'; }
+function addFileBubble(file, isImage) {
+  const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
+  if (isImage) {
+    const url = URL.createObjectURL(file);
+    return add('<img class="filethumb" src="' + url + '" alt="">' +
+      '<div class="filecard"><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
+      '<div class="fmeta">' + fmtSize(file.size) + '</div></div></div>', 'user', true, { noSave: true });
+  }
+  return add('<div class="filecard"><span class="fic" style="font-size:13px;font-weight:800;color:var(--jade);background:var(--mist);padding:8px 9px;border-radius:9px">PDF</span><div><div class="fname">' + escapeHTML(file.name) + '</div>' +
+    '<div class="fmeta">PDF · ' + fmtSize(file.size) + '</div></div></div>', 'user', true, { noSave: true });
+}
+let tesseractLoading = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!tesseractLoading) tesseractLoading = new Promise(function(resolve, reject) {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js';
+    sc.integrity = 'sha384-sZlPHqJ8Pk1GMyFXfg9vOgDjyUZZe7wE2c0NoPg2z1vs2fmI4wOC0O1ONVyr73qa';
+    sc.crossOrigin = 'anonymous';
+    sc.onload = resolve; sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+  return tesseractLoading;
+}
+async function extractImage(file, onProgress) {
+  if (file.size > 25 * 1024 * 1024) { const e = new Error('tooBig'); e.code = 'tooBig'; throw e; }
+  await loadTesseract();
+  const res = await Tesseract.recognize(file, 'eng+chi_tra+chi_sim', {
+    logger: function(m) { if (m.status === 'recognizing text' && onProgress) onProgress(Math.round(m.progress * 100)); }
+  });
+  const text = (res.data.text || '').trim();
+  return { name: file.name, pages: 1, chunks: chunkPageText(1, text), totalChars: text.replace(/\s/g, '').length, isImage: true };
+}
+function renderAttachPreview() {
+  const box = document.getElementById('attachPreview');
+  if (!pendingAttachment) { box.className = ''; box.innerHTML = ''; return; }
+  const f = pendingAttachment.file;
+  const visual = pendingAttachment.isImage
+    ? '<img src="' + pendingAttachment.url + '" alt="">'
+    : '<span class="aic" style="font-size:12px;font-weight:800;color:var(--jade);background:var(--mist);padding:7px 8px;border-radius:8px">PDF</span>';
+  box.innerHTML = '<div class="attachCard">' + visual +
+    '<div><div class="aname">' + escapeHTML(f.name) + '</div>' +
+    '<div class="ameta">' + (pendingAttachment.isImage ? 'Image' : 'PDF') + ' · ' + fmtSize(f.size) + '</div></div>' +
+    '<button type="button" class="attachX" id="attachRemove" aria-label="' + escapeHTML(T().remove) + '">✕</button></div>';
+  box.className = 'show';
+  document.getElementById('attachRemove').onclick = function() { clearPendingAttachment(); input.focus(); };
+}
+function clearPendingAttachment() {
+  if (pendingAttachment && pendingAttachment.url) URL.revokeObjectURL(pendingAttachment.url);
+  pendingAttachment = null;
+  renderAttachPreview();
+  input.placeholder = T().placeholder;
+  document.getElementById('policyFile').value = '';
+}
+document.getElementById('policyFile').onchange = function() {
+  const file = this.files && this.files[0];
+  this.value = '';
+  if (!file) return;
+  const isImage = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  if (!isImage && !isPdf) { add(T().unsupported, 'bot', false, { noSave: true }); return; }
+  if (pendingAttachment && pendingAttachment.url) URL.revokeObjectURL(pendingAttachment.url);
+  pendingAttachment = { file: file, isImage: isImage, url: isImage ? URL.createObjectURL(file) : null };
+  renderAttachPreview();
+  input.placeholder = T().askDoc || T().placeholder;
+  input.focus();
+};
+/* Send a staged attachment: file bubble -> analysing -> answer the typed
+   question about the document, or auto-summary when sent with no text. */
+async function sendAttachment(att, rawQuestion) {
+  const file = att.file, isImage = att.isImage;
+  addFileBubble(file, isImage);
+  saveMessage(T().documentNotSaved, 'user', false, 'document');
+  const q = rawQuestion ? sanitizeInput(rawQuestion) : T().summaryQ;
+  if (rawQuestion) add(q, 'user', false);
+  const loading = add('<span class="analysing">' + escapeHTML(isImage ? T().analysingImage : T().analysing) +
+    ' <span class="adots"><span>.</span><span>.</span><span>.</span></span> <span class="apct"></span></span>', 'bot', true, { noSave: true });
+  const bubble = loading.querySelector('.bubble');
+  try {
+    const doc = isImage
+      ? await extractImage(file, function(pct) { const el = bubble.querySelector('.apct'); if (el) el.textContent = pct + '%'; })
+      : await extractPolicy(file);
+    if (doc.totalChars < 200 || (!isImage && doc.totalChars / Math.max(doc.pages, 1) < 50)) {
+      policyDoc = null;
+      document.getElementById('policyBar').style.display = 'none';
+      bubble.textContent = isImage ? T().ocrFail : T().scanned;
+      saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
+      return;
+    }
+    policyDoc = doc;
+    document.getElementById('policyInfo').textContent = T().policyLoaded(doc.name, doc.pages);
+    document.getElementById('policyBar').style.display = 'block';
+    const ans = await ask(q);
+    bubble.innerHTML = ans;
+    // Privacy: store placeholders only — never the document or its answer.
+    saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
+    if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
+    thread.scrollTop = thread.scrollHeight;
+  } catch (err) {
+    console.error('Lumio document failed:', err);
+    bubble.textContent = (err && err.code === 'tooBig') ? T().tooBig
+      : isImage ? T().ocrFail
+      : (policyDoc ? classifyError(err) : T().pdfError);
+    saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
+  }
+}
+(function initChat() {
+  const saved = chatLoad();
+  const params = new URLSearchParams(location.search);
+  const qLang = params.get('lang');
+  const lang = STRINGS[qLang] ? qLang : (saved && STRINGS[saved.lang] ? saved.lang : (window.LumioLang ? LumioLang.pick() : 'en'));
+  applyLang(lang); // renders clean three-choice home
+  if (params.get('restore') === '1') restoreChat();
+  if (params.get('intent') === 'licence') renderSeller();
+  if (params.get('intent') === 'ask') renderAsk();
+  // intent=policy / no intent: stay on clean home; user taps Check my policy
+  // Strip one-shot params so a reload is the clean three-choice home.
+  try { const u = new URL(location.href); u.searchParams.delete('intent');
+    u.searchParams.delete('restore'); window.history.replaceState(null, '', u); } catch (_) {}
+})();
+
+function classifyError(err) {
+  const msg = (err && err.message) || String(err);
+  if (/Failed to fetch|NetworkError|TypeError/i.test(msg)) return 'Connection problem. Check your internet and try again.';
+  if (/400|invalid message/i.test(msg)) return 'That question with this document was too much at once. Try asking about a specific part — e.g. cover, premium, exclusions, or a page number.';
+  if (/429|rate limit/i.test(msg)) return 'Too many requests. Try again in a moment.';
+  if (/401|403|unauthor/i.test(msg)) return 'Service temporarily unavailable.';
+  if (/500|502|503|504/i.test(msg)) return 'The service is having trouble. Try again shortly.';
+  return 'Something went wrong. Try again.';
+}
+
+function attachFeedback(bubble, q, reviewId) {
+  const wrap = document.createElement('div');
+  wrap.className = 'fb';
+  wrap.innerHTML = '<button type="button" data-v="up" aria-label="Helpful">Helpful</button><button type="button" data-v="down" aria-label="Not helpful">Not helpful</button>';
+  wrap.querySelectorAll('button').forEach(function(b) {
+    b.onclick = function() {
+      wrap.querySelectorAll('button').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      let th = wrap.querySelector('.fbthanks'); if (!th) { th = document.createElement('span'); th.className = 'fbthanks'; wrap.appendChild(th); } th.textContent = T().thanks;
+      const entry = { q: q, v: b.dataset.v, t: Date.now() };
+      reviewUpdate(reviewId || lastReviewId, { rating: b.dataset.v, ratedAt: entry.t });
+      try {
+        const log = JSON.parse(localStorage.getItem('lumioFeedback') || '[]');
+        log.push(entry);
+        localStorage.setItem('lumioFeedback', JSON.stringify(log));
+      } catch (_) {}
+      fetch('/api/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'rating', v: entry.v, lang: currentLang })
+      }).catch(function() {});
+    };
+  });
+  bubble.appendChild(wrap);
+}
+
+form.onsubmit = async function(e) {
+  e.preventDefault();
+  if (sendBusy) return;
+  const raw = input.value.trim();
+  if (!raw && !pendingAttachment) return;
+  const introEl0 = thread.querySelector('.intro'); if (introEl0) introEl0.classList.add('collapsed');
+  if (pendingAttachment) {
+    const att = pendingAttachment;
+    pendingAttachment = null;
+    renderAttachPreview();
+    input.value = ''; input.style.height = 'auto';
+    input.placeholder = T().placeholder;
+    sendBusy = true;
+    document.getElementById('sendBtn').disabled = true;
+    document.getElementById('uploadBtn').disabled = true;
+    try { await sendAttachment(att, raw); }
+    finally {
+      if (att.url) URL.revokeObjectURL(att.url);
+      sendBusy = false;
+      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('uploadBtn').disabled = false;
+    }
+    return;
+  }
+  const q = sanitizeInput(raw);
+  const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
+  add(q, 'user', false);
+  input.value = ''; input.style.height = 'auto';
+  const loading = add('…', 'bot', false, { noSave: true });
+  try {
+    const ans = await ask(q);
+    const bubble = loading.querySelector('.bubble');
+    bubble.innerHTML = ans;
+    if (policyDoc) saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
+    else saveMessage(ans, 'bot', true);
+    if (lastNoInfo) {
+      fetch('/api/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'no-info', lang: currentLang })
+      }).catch(function() {});
+    }
+    if (lastNoInfo) {
+      const hint = document.createElement('div');
+      hint.className = 'meta';
+      hint.style.marginTop = '8px';
+      hint.innerHTML = 'Try a different angle — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong>, <strong>critical illness</strong>.';
+      bubble.appendChild(hint);
+    }
+    if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
+    thread.scrollTop = thread.scrollHeight;
+  } catch (err) {
+    console.error('Lumio ask failed:', err);
+    loading.querySelector('.bubble').textContent = classifyError(err);
+    saveMessage(classifyError(err), 'bot', false);
+  }
+};
+
+document.getElementById('input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 160) + 'px';
+});
+
+/* ===== PWA: service worker + install prompt ===== */
+function refreshInstallHint() {
+  try {
+    const box = document.getElementById('installHint');
+    if (!box) return;
+    const st = window.__lumioInstall || (window.__lumioInstall = { prompt: null });
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('lumioInstallDismissed') === '1'; } catch (_) {}
+    if (standalone || dismissed) { box.style.display = 'none'; return; }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const text = document.getElementById('installText');
+    const btn = document.getElementById('installBtn');
+    if (st.prompt) {
+      text.textContent = T().installHint || '';
+      btn.textContent = T().installBtn || 'Add';
+      btn.style.display = '';
+      box.style.display = 'block';
+    } else if (isIos) {
+      text.textContent = T().installIos || T().installHint || '';
+      btn.style.display = 'none';
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  } catch (_) {}
+}
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  (window.__lumioInstall || (window.__lumioInstall = {})).prompt = e;
+  refreshInstallHint();
+});
+window.addEventListener('appinstalled', function() {
+  try { localStorage.setItem('lumioInstallDismissed', '1'); } catch (_) {}
+  refreshInstallHint();
+});
+document.getElementById('installBtn').onclick = async function() {
+  const st = window.__lumioInstall || {};
+  if (!st.prompt) return;
+  st.prompt.prompt();
+  try { await st.prompt.userChoice; } catch (_) {}
+  st.prompt = null;
+  refreshInstallHint();
+};
+document.getElementById('installDismiss').onclick = function() {
+  try { localStorage.setItem('lumioInstallDismissed', '1'); } catch (_) {}
+  refreshInstallHint();
+};
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').catch(function(err) { console.warn('Lumio SW registration failed:', err); });
+  });
+}
+refreshInstallHint();
+
+/* ===== Owner debug/review panel ===== */
+function debugEnabled() {
+  try {
+    const q = new URLSearchParams(location.search).get('debug');
+    if (q === '1') localStorage.setItem('lumioDebug', '1');
+    if (q === '0') localStorage.removeItem('lumioDebug');
+    return localStorage.getItem('lumioDebug') === '1';
+  } catch (_) { return /[?&]debug=1/.test(location.search); }
+}
+function setDebug(on) {
+  debugOn = !!on;
+  try { on ? localStorage.setItem('lumioDebug', '1') : localStorage.removeItem('lumioDebug'); } catch (_) {}
+  document.getElementById('debugBtn').style.display = on ? 'inline-block' : 'none';
+  if (!on) {
+    document.getElementById('debugPanel').classList.remove('open');
+    try { localStorage.removeItem(REVIEW_KEY); } catch (_) {} // private until shared
+  }
+}
+function renderDebug() {
+  const log = reviewLoad().slice().reverse();
+  document.getElementById('dbgCount').textContent =
+    '· ' + log.length + ' logged · ' + log.filter(function(e) { return e.flagged; }).length + ' flagged';
+  const list = document.getElementById('dbgList');
+  if (!log.length) {
+    list.innerHTML = '<div class="dbgcard">No Q&amp;A logged yet on this device. Ask Señor Pico something, then come back here.</div>';
+    return;
+  }
+  list.innerHTML = log.map(function(e) {
+    const when = e.iso ? e.iso.replace('T', ' ').slice(0, 19) : '';
+    const kb = (e.kb || []).map(function(k) {
+      return '<code>' + escapeHTML(k.id) + ' · ' + escapeHTML(String(k.score)) + (k.status ? ' · ' + escapeHTML(k.status) : '') + '</code>';
+    }).join('') || '<span>no KB entries</span>';
+    const pol = (e.policy || []).length
+      ? '' + escapeHTML(e.policyName || 'policy') + ' p.' +
+        Array.from(new Set(e.policy.map(function(c) { return c.page; }))).join(', p.')
+      : 'no policy chunks';
+    const rating = e.rating === 'up' ? 'helpful' : (e.rating === 'down' ? 'not helpful' : '—');
+    return '<article class="dbgcard' + (e.flagged ? ' flagged' : '') + '" data-id="' + escapeHTML(e.id) + '">' +
+      '<div class="dbgmeta">' + escapeHTML(when) + ' · ' + escapeHTML(e.lang || '') + ' · ' + escapeHTML(e.kind || 'qa') +
+      ' · ' + (e.latencyMs != null ? e.latencyMs + ' ms' : '—') + ' · rating ' + rating + '</div>' +
+      '<div class="dbgq">Q: ' + escapeHTML(e.q || '') + '</div>' +
+      '<div class="dbga">' + escapeHTML(e.a || '') + '</div>' +
+      '<div class="dbgchips">KB used: ' + kb + '<br>' + pol + '</div>' +
+      '<div class="dbgrow">' +
+        '<button type="button" class="dbgflag' + (e.flagged ? ' on' : '') + '" data-act="flag">' + (e.flagged ? 'Flagged bad' : 'Flag bad answer') + '</button>' +
+        '<input class="dbgnote" data-act="note" placeholder="Note: what is wrong / what should it say?" value="' + escapeHTML(e.note || '') + '">' +
+        '<button type="button" class="dbgflag" data-act="savenote">Save note</button>' +
+      '</div></article>';
+  }).join('');
+}
+document.getElementById('debugBtn').onclick = function() {
+  const panel = document.getElementById('debugPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) renderDebug();
+};
+document.getElementById('dbgClose').onclick = function() {
+  document.getElementById('debugPanel').classList.remove('open');
+};
+document.getElementById('dbgList').addEventListener('click', function(ev) {
+  const btn = ev.target.closest('[data-act]');
+  if (!btn) return;
+  const card = ev.target.closest('.dbgcard');
+  if (!card) return;
+  const id = card.dataset.id;
+  const entry = reviewLoad().find(function(x) { return x.id === id; });
+  if (!entry) return;
+  if (btn.dataset.act === 'flag') reviewUpdate(id, { flagged: !entry.flagged });
+  if (btn.dataset.act === 'savenote') {
+    const input = card.querySelector('.dbgnote');
+    reviewUpdate(id, { note: input ? input.value.trim() : '' });
+  }
+  renderDebug();
+});
+function downloadFile(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type: type }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+}
+function exportStamp() { return new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'); }
+document.getElementById('dbgExportJson').onclick = function() {
+  downloadFile('lumio-review-' + exportStamp() + '.json',
+    JSON.stringify({ exportedAt: new Date().toISOString(), count: reviewLoad().length, entries: reviewLoad() }, null, 2),
+    'application/json');
+};
+document.getElementById('dbgExportCsv').onclick = function() {
+  const esc = function(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  const rows = [['id','timestamp','language','kind','question','answer','kb_entries','policy_pages','latency_ms','rating','flagged','note'].join(',')];
+  reviewLoad().forEach(function(e) {
+    rows.push([e.id, e.iso || '', e.lang || '', e.kind || '', e.q || '', e.a || '',
+      (e.kb || []).map(function(k) { return k.id + ':' + k.score; }).join(' '),
+      Array.from(new Set((e.policy || []).map(function(c) { return c.page; }))).join(' '),
+      e.latencyMs != null ? e.latencyMs : '', e.rating || '', e.flagged ? 'yes' : '', e.note || ''
+    ].map(esc).join(','));
+  });
+  downloadFile('lumio-review-' + exportStamp() + '.csv', '\ufeff' + rows.join('\n'), 'text/csv;charset=utf-8');
+};
+document.getElementById('dbgWipe').onclick = function() {
+  if (!window.confirm('Delete the saved chat, the review log, your language choice and cached rates from this browser?')) return;
+  if (window.LumioLang) LumioLang.clear();
+  else { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('lumio') === 0) localStorage.removeItem(k); }); } catch (_) {} }
+  history.length = 0; currentTopic = '';
+  clearPolicy(true);
+  renderIntro();
+};
+document.getElementById('dbgClear').onclick = function() {
+  if (!window.confirm('Clear the review log on this device? Export first if you want to keep it.')) return;
+  try { localStorage.removeItem(REVIEW_KEY); } catch (_) {}
+  renderDebug();
+};
+/* Long-press (or long-click) the Lumio logo toggles debug — owner shortcut. */
+(function() {
+  const logo = document.getElementById('logo');
+  let timer = null;
+  let longPressed = false;
+  const start = function() {
+    longPressed = false;
+    timer = setTimeout(function() {
+      longPressed = true;
+      const on = !debugEnabled();
+      setDebug(on);
+      if (on) { document.getElementById('debugPanel').classList.add('open'); renderDebug(); }
+    }, 800);
+  };
+  const cancel = function() { if (timer) clearTimeout(timer); timer = null; };
+  logo.addEventListener('click', function(e) { if (longPressed) { e.preventDefault(); longPressed = false; } });
+  logo.addEventListener('pointerdown', start);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev) { logo.addEventListener(ev, cancel); });
+  logo.style.cursor = 'pointer';
+  logo.style.userSelect = 'none';
+  logo.style.webkitUserSelect = 'none';
+})();
+setDebug(debugEnabled());
+if (debugEnabled() && /[?&]debug=1/.test(location.search)) {
+  document.getElementById('debugPanel').classList.add('open');
+  renderDebug();
+}
+
+// Long-press any bubble to copy
+(function(){
+  let timer=null;
+  function toast(msg){const t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0E4D45;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(t);setTimeout(()=>t.remove(),1600);}
+  document.addEventListener('touchstart',function(e){
+    const b=e.target.closest('.bubble'); if(!b) return;
+    timer=setTimeout(async function(){
+      const text=b.innerText.trim();
+      try{await navigator.clipboard.writeText(text);toast('Copied ✓');}
+      catch(_){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied ✓');}
+      if(navigator.vibrate)navigator.vibrate(30);
+    },550);
+  },{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(timer),{passive:true}));
+  document.addEventListener('contextmenu',function(e){ if(e.target.closest('.bubble')) e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

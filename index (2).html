@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumio — Ask Señor Pico | Check before you sign</title>
+<meta name="description" content="Ask Señor Pico. Verify an insurance agent's licence, check your own policy document, and find Hong Kong hospitals and clinic chains. Education only, no commission, no sales.">
+<meta name="theme-color" content="#0E4D45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Lumio — Ask Señor Pico">
+<meta property="og:description" content="Check before you sign. Verify the person. Check the document. Education only, no commission, no sales.">
+<meta property="og:type" content="website">
+<style>
+/* Design read: trust-first editorial advice column. TasteSkill dials 6/3/3 (regulated override).
+   Impeccable: no cream palette, no side-tab, no nested cards, no flat hierarchy, no eyebrow-per-section.
+   Emil: motion <300ms, custom ease-out, transform/opacity only, press scale .98. */
+:root{--plum:#0E4D45;--red:#0E4D45;--chop:#C23B2E;--marker:#FFE58A;--mist:#EAF3F0;--paper:#FFFFFF;--ink:#17211F;--muted:#4A5A56;--line:#D3E0DB;--ease:cubic-bezier(.23,1,.32,1);--ink-deep:#0A0F0E;--glow-a:#17A398;--glow-b:#7A5AF8;--sun:#FFE58A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{text-size-adjust:100%}
+body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK","PingFang SC",sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--marker)}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header{border-bottom:3px double var(--plum);padding:calc(14px + env(safe-area-inset-top)) 0 12px}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.logo{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:700;font-size:30px;letter-spacing:-.03em;color:var(--plum);text-decoration:none;line-height:1}
+.logo small{display:block;font-family:inherit;font-size:12px;letter-spacing:.02em;color:var(--muted);margin-top:4px;font-weight:400}
+.langbar{display:flex;gap:2px}
+.langbar button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px 9px;min-height:40px;cursor:pointer;border-bottom:2px solid transparent;transition:color .18s var(--ease),transform .18s var(--ease)}
+.langbar button.active{color:var(--plum);border-bottom-color:var(--red)}
+.langbar button:active{transform:scale(.97)}
+.hero{position:relative;margin:0 -22px;padding:40px 22px 28px;background:var(--ink-deep);color:#F4F1EC;overflow:hidden;border-radius:0 0 28px 28px}
+.hero:before{content:"";position:absolute;width:560px;height:560px;left:50%;top:-220px;transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 50%,rgba(23,163,152,.55),rgba(122,90,248,.34) 46%,transparent 70%);
+  filter:blur(30px);pointer-events:none;animation:glowDrift 15s ease-in-out infinite alternate}
+@keyframes glowDrift{from{transform:translateX(-50%) translateY(-4px) scale(1)}to{transform:translateX(-50%) translateY(14px) scale(1.07)}}
+.hero>*{position:relative}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#9FD8CF;font-weight:700;margin-bottom:14px}
+.dateline{font-size:12.5px;color:#9FB0AC;margin-bottom:18px}
+.dateline b{color:var(--sun);font-weight:700}
+h1{font-size:clamp(38px,10.5vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:11em;color:#fff}
+h1 .pico{color:var(--sun);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.lede{margin:20px 0 0;font-size:17px;line-height:1.65;max-width:30em;color:#CFD8D5}
+.lede strong{color:#fff;box-shadow:none;border-bottom:2px solid var(--sun);font-weight:700}
+.cta{margin:30px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.btn{color:#F4F1EC;display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-decoration:none;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:750;font-size:19px;letter-spacing:-.01em;transition:padding-left .2s var(--ease),background .2s var(--ease)}
+.btn .sub{display:block;font-weight:400;font-size:13.5px;color:#9FB0AC;margin-top:2px;letter-spacing:0}
+.btn .arrow{color:var(--sun);font-size:20px;transition:transform .2s var(--ease)}
+.btn-primary{color:#fff}
+@media(hover:hover) and (pointer:fine){.btn:hover{padding-left:10px;background:rgba(255,255,255,.04)}.btn:hover .arrow{transform:translateX(4px)}}
+.btn:active{transform:scale(.99)}
+.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:rise .7s var(--ease) both}
+.hero h1{animation-delay:.06s}.hero .lede{animation-delay:.12s}.hero .cta{animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero:before{animation:none}.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:none}}
+section{padding:40px 0 0}
+h2{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
+h2:after{content:"";display:block;width:34px;height:3px;background:var(--red);margin-top:8px}
+.section-note{color:var(--muted);font-size:15px;margin:12px 0 4px;max-width:34em}
+.row{color:var(--ink);display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row:nth-child(odd){margin-left:8%}
+.num{font-family:Inter,sans-serif;font-style:italic;font-size:22px;color:var(--red);line-height:1.2}
+.row h3{font-size:20px;letter-spacing:-.02em;margin-bottom:5px}
+.row p{color:#45313D;font-size:15px;max-width:36em}
+.row .go{display:inline-block;margin-top:9px;font-weight:700;font-size:14px;color:var(--plum);border-bottom:2px solid var(--red);padding-bottom:1px}
+.example{margin:18px 0 0 6%;border-left:1px solid var(--line);padding:2px 0 2px 18px;position:relative}
+.example:before{content:"Pico, in the margin";position:absolute;top:-22px;left:18px;font-family:Inter,sans-serif;font-style:italic;font-size:13px;color:var(--red)}
+.example .q{font-family:Inter,sans-serif;font-style:italic;font-size:17px;color:#3A2833;margin-bottom:10px}
+.example .a{font-size:15.5px}
+.example .flag{color:var(--chop);font-weight:800}
+.trust{background:var(--mist);color:var(--ink);margin-top:48px;padding:38px 0 42px}
+.trust h2{color:var(--plum)}.trust .section-note{color:var(--muted)}
+.rules{list-style:none;margin-top:16px}
+.rules li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.rules .tick{color:var(--plum);font-weight:800}
+footer{padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-size:18px;margin-bottom:5px}
+@media(max-width:520px){.lede{margin-left:0}.row:nth-child(odd){margin-left:0}.example{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* --- type and spacing pass, 30 Dec 2026 --- */
+:root{--font-ui:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK",sans-serif;--font-accent:Georgia,"Times New Roman",serif}
+body{font-family:var(--font-ui);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:760px;padding:0 24px}
+header{padding:calc(16px + env(safe-area-inset-top)) 0 14px}
+.logo{font-size:31px}
+.hero{margin:0 -24px;padding:44px 24px 34px}
+h1{font-size:clamp(40px,10vw,64px);letter-spacing:-.045em;line-height:1.02}
+h1 .pico{font-family:var(--font-accent)}
+.lede{font-size:17.5px;line-height:1.7;margin-top:22px}
+.cta{margin-top:34px}
+.btn{padding:19px 2px;font-size:19.5px}
+.btn .sub{font-size:13.5px;margin-top:4px}
+section{padding-top:52px}
+h2{font-size:12.5px;letter-spacing:.14em;margin-bottom:12px}
+h2:after{width:30px;height:2px;margin-top:10px}
+.section-note{font-size:15.5px;line-height:1.6}
+.row{padding:24px 0}
+.row h3{font-size:20.5px;margin-bottom:7px}
+.row p{font-size:15.5px;line-height:1.6}
+.example{padding-left:20px}
+.trust{padding:44px 0 48px;margin-top:56px}
+.rules li{padding:15px 0;font-size:15.5px;line-height:1.55}
+footer{padding:32px 0 calc(38px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.65}
+@media(max-width:520px){.hero{margin:0 -24px}.lede{font-size:16.5px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./">Lumio<small data-i="brandSub">Ask Señor Pico</small></a>
+    <span class="langbar" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="tc">繁體</button>
+      <button type="button" data-lang="sc">简体</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow" data-i="eyebrow">Education only · no commission</p>
+    <h1 data-i="h1">Check before<br><span class="pico">you sign</span></h1>
+    <p class="lede" data-i="lede">Hong Kong insurance in plain words. <strong>We earn nothing if you buy.</strong> Ask Señor Pico before you trust a seller or sign a policy.</p>
+    <nav class="cta" aria-label="Start">
+      <a class="btn btn-primary" id="ctaAgent" href="chat.html?intent=licence">
+        <span><span data-i="ctaAgent">Check a seller</span><span class="sub" data-i="ctaAgentSub">See if their licence matches</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-secondary" id="ctaPolicy" href="chat.html?intent=policy">
+        <span><span data-i="ctaPolicy">Check my policy</span><span class="sub" data-i="ctaPolicySub">Upload a PDF or photo</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-secondary" id="ctaChat" href="chat.html?intent=ask">
+        <span><span data-i="ctaChat">Ask a question</span><span class="sub" data-i="ctaChatSub">Medical, savings, claims and more</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-secondary" id="ctaClinics" href="clinics.html">
+        <span><span data-i="ctaClinics">Find a clinic or hospital</span><span class="sub" data-i="ctaClinicsSub">Hospitals and clinic chains across Hong Kong</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+
+</main>
+
+<div class="trust">
+  <div class="wrap">
+    <h2 data-i="trustH">Pico’s rules</h2>
+    <p class="section-note" data-i="trustNote">The reason you can trust the answer: Pico earns nothing from your decision.</p>
+    <ul class="rules">
+      <li><span class="tick">✓</span><span data-i="rule1"><b>Education only.</b> Pico explains and checks — never personal advice, never “buy this”.</span></li>
+      <li><span class="tick">✓</span><span data-i="rule2"><b>No commission, no sales.</b> No product recommendations, no lead capture, no paid ranking.</span></li>
+      <li><span class="tick">✓</span><span data-i="rule3"><b>Your policy stays on your phone.</b> Documents are read in your browser and never stored.</span></li>
+      <li><span class="tick">✓</span><span data-i="rule4"><b>Official anchors.</b> Licence checks point to the regulator’s register — you see the source yourself.</span></li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">Lumio</div>
+    <p data-i="footer">Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.</p>
+    <p style="margin-top:8px"><a href="privacy.html" id="privacyLink" style="color:#0E4D45;font-weight:700">Privacy &amp; data</a></p>
+  </div>
+</footer>
+
+<script src="lang.js"></script>
+<script>
+const STRINGS = {
+  en: {
+    title: 'Lumio — Ask Señor Pico | Check before you sign',
+    eyebrow: 'Education only · no commission',
+    brandSub: 'Ask Señor Pico',
+    h1: 'Check before<br><span class="pico">you sign</span>',
+    lede: 'Hong Kong insurance in plain words. <strong>We earn nothing if you buy.</strong> Ask Señor Pico before you trust a seller or sign a policy.',
+    ctaChat: 'Ask a question', ctaChatSub: 'Medical, savings, claims and more',
+    ctaAgent: 'Check a seller', ctaAgentSub: 'See if their licence matches',
+    ctaPolicy: 'Check my policy', ctaPolicySub: 'Upload a PDF or photo',
+    ctaClinics: 'Find a clinic or hospital', ctaClinicsSub: 'Hospitals and clinic chains across Hong Kong',
+    whatH: 'What Pico does',
+    whatNote: 'Three simple checks, in plain words — before you pay or sign anything.',
+    r1h: 'Verify the person',
+    r1p: 'Seller says “licensed, sign today, extra rebate”? Pico walks you through the Insurance Authority’s official register and flags the warning signs — rebates, mainland signing, pressure — before money moves.',
+    r1go: 'Check a seller →',
+    r2h: 'Check your own document',
+    r2p: 'Upload your policy PDF or a photo. Pico reads it on your phone and explains the figures that matter — guaranteed vs non-guaranteed, surrender value, exclusions — with page citations.',
+    r2go: 'Upload & ask →',
+    r3h: 'Find a clinic or hospital',
+    r3p: 'Which hospital or clinic chain, and where. Lumio has not checked which medical cards they accept, so call before you go.',
+    r3go: 'Open the clinic map →',
+    exH: 'How a check sounds',
+    exQ: '“Seller says he’s licensed, licence IA12345, extra rebate if I sign today.”',
+    exA: 'Let’s check him together — two minutes, on the official register. <span class="flag">Red flag already:</span> rebates are illegal in Hong Kong insurance, and signing must happen in Hong Kong. Screenshot the register result and I’ll read it with you.',
+    trustH: 'Pico’s rules',
+    trustNote: 'The reason you can trust the answer: Pico earns nothing from your decision.',
+    rule1: '<b>Education only.</b> Pico explains and checks — never personal advice, never “buy this”.',
+    rule2: '<b>No commission, no sales.</b> No product recommendations, no lead capture, no paid ranking.',
+    rule3: '<b>Your policy stays on your phone.</b> Documents are read in your browser and never stored.',
+    rule4: '<b>Official anchors.</b> Licence checks point to the regulator’s register — you see the source yourself.',
+    footer: 'Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.'
+  },
+  tc: {
+    title: 'Lumio — 問 Señor Pico | 簽字前，先查一查',
+    eyebrow: '只作教育 · 不收佣金',
+    brandSub: '問 Señor Pico',
+    h1: '簽字前，<span class="pico">先查一查</span>',
+    lede: '用淺白語言講清香港保險。<strong>你買唔買，我哋都唔賺錢。</strong>信一個銷售或簽一份保單之前，先問 Señor Pico。',
+    ctaChat: '提個問題', ctaChatSub: '醫療、儲蓄、理賠等',
+    ctaAgent: '查保險銷售人員牌照', ctaAgentSub: '核對牌照資料',
+    ctaPolicy: '查我份保單', ctaPolicySub: '上載 PDF 或相片',
+    ctaClinics: '搵診所或醫院', ctaClinicsSub: '香港醫院同連鎖診所',
+    whatH: 'Pico 做啲乜',
+    whatNote: '三個簡單查核，用淺白語言——俾錢或簽字之前，先查清楚。',
+    r1h: '查核嗰個人',
+    r1p: '銷售話「持牌㗎，今日簽有回佣」？Pico 帶你去保險業監管局官方登記冊查核，並指出警號——回佣、內地簽單、催迫——喺俾錢之前。',
+    r1go: '查保險銷售人員 →',
+    r2h: '查核你自己份文件',
+    r2p: '上載保單 PDF 或相片。Pico 喺你手機上閱讀，講解重要數字——保證與非保證、退保價值、除外責任——並附頁碼出處。',
+    r2go: '上載提問 →',
+    r3h: '搵診所或醫院',
+    r3p: '去邊間醫院或連鎖診所、喺邊區。Lumio 未核實佢哋接受邊啲醫療卡，前往前請先致電。',
+    r3go: '打開搵診所或醫院 →',
+    exH: '查核係點嘅',
+    exQ: '「銷售話佢持牌，牌照 IA12345，今日簽有額外回佣。」',
+    exA: '一齊查佢——兩分鐘，去官方登記冊。<span class="flag">已經有紅旗：</span>香港保險回佣係違法，簽單必須喺香港境內。截圖登記冊結果俾我，我同你一齊睇。',
+    trustH: 'Pico 嘅原則',
+    trustNote: '點解答案值得信：你嘅決定，Pico 一蚊都賺唔到。',
+    rule1: '<b>只作教育用途。</b>Pico 只講解同查核——絕非個人化建議，絕不叫你「買呢份」。',
+    rule2: '<b>無佣金，無銷售。</b>無產品推薦、無收集名單、無付費排名。',
+    rule3: '<b>保單只留喺你手機。</b>文件喺瀏覽器閱讀，絕不儲存。',
+    rule4: '<b>官方依據。</b>牌照查核指向監管機構登記冊——來源你自己睇得到。',
+    footer: '只作教育用途，並非個人化建議。請向你的保險公司或持牌中介確認。'
+  },
+  sc: {
+    title: 'Lumio — 问 Señor Pico | 签字前，先查一查',
+    eyebrow: '仅作教育 · 不收佣金',
+    brandSub: '问 Señor Pico',
+    h1: '签字前，<span class="pico">先查一查</span>',
+    lede: '用简单的话讲清香港保险。<strong>您买不买，我们都不赚钱。</strong>相信一个销售或签一份保单之前，先问 Señor Pico。',
+    ctaChat: '提个问题', ctaChatSub: '医疗、储蓄、理赔等',
+    ctaAgent: '查保險銷售人員牌照', ctaAgentSub: '核对牌照资料',
+    ctaPolicy: '查我的保单', ctaPolicySub: '上传 PDF 或照片',
+    ctaClinics: '找诊所或医院', ctaClinicsSub: '香港医院和连锁诊所',
+    whatH: 'Pico 做什么',
+    whatNote: '三个简单查核，用简单的话——付钱或签字之前，先查清楚。',
+    r1h: '查核那个人',
+    r1p: '销售说“持牌的，今天签有返佣”？Pico 带你去保险业监管局官方登记册查核，并指出警号——返佣、内地签单、催促——在付钱之前。',
+    r1go: '查保險銷售人員 →',
+    r2h: '查核你自己的文件',
+    r2p: '上传保单 PDF 或照片。Pico 在你的手机上阅读，讲解重要数字——保证与非保证、退保价值、除外责任——并附页码出处。',
+    r2go: '上传提问 →',
+    r3h: '找诊所或医院',
+    r3p: '去哪家医院或连锁诊所、在哪个区。Lumio 未核实它们接受哪些医疗卡，前往前请先致电。',
+    r3go: '打开找诊所或医院 →',
+    exH: '查核是怎样的',
+    exQ: '“销售说他持牌，牌照 IA12345，今天签有额外返佣。”',
+    exA: '一起查他——两分钟，去官方登记册。<span class="flag">已经有红旗：</span>香港保险返佣是违法的，签单必须在香港境内。把登记册结果截图给我，我和你一起看。',
+    trustH: 'Pico 的原则',
+    trustNote: '为什么答案值得信：你的决定，Pico 一分钱都赚不到。',
+    rule1: '<b>只作教育用途。</b>Pico 只讲解和查核——绝非个人化建议，绝不叫你“买这份”。',
+    rule2: '<b>无佣金，无销售。</b>无产品推荐、无收集名单、无付费排名。',
+    rule3: '<b>保单只留在你的手机。</b>文件在浏览器阅读，绝不储存。',
+    rule4: '<b>官方依据。</b>牌照查核指向监管机构登记册——来源你自己看得到。',
+    footer: '只作教育用途，并非个人化建议。请向你的保险公司或持牌中介确认。'
+  }
+};
+
+function pickLang() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (STRINGS[q]) return q;
+  if (window.LumioLang) return LumioLang.pick();
+  return 'en';
+}
+
+function applyLang(lang) {
+  const S = STRINGS[lang];
+  document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans');
+  document.title = S.title;
+  document.querySelectorAll('[data-i]').forEach(function(el) {
+    const v = S[el.dataset.i];
+    if (v != null) el.innerHTML = v;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+    b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+  });
+  const pl = document.getElementById('privacyLink');
+  if (pl && window.LumioLang) pl.textContent = LumioLang.t(lang, 'privacy');
+  // Carry the chosen language into chat / clinics / licence check.
+  document.getElementById('ctaChat').href = 'chat.html?intent=ask&lang=' + lang;
+  document.getElementById('ctaPolicy').href = 'chat.html?intent=policy&lang=' + lang;
+  document.getElementById('ctaAgent').href = 'chat.html?intent=licence&lang=' + lang;
+  document.getElementById('ctaClinics').href = 'clinics.html?lang=' + lang;
+  if (window.LumioLang) LumioLang.set(lang);
+  try { localStorage.setItem('lumioLandingLang', lang); } catch (_) {}
+}
+
+document.querySelectorAll('.langbar button').forEach(function(b) {
+  b.onclick = function() { applyLang(b.dataset.lang); };
+});
+applyLang(pickLang());
+</script>
+</body>
+</html>
