@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumio — Ask Señor Pico | Check before you sign</title>
-<meta name="description" content="Ask Señor Pico. Verify an insurance agent's licence, check your own policy document, and navigate Hong Kong clinics and medical cards. Education only — no commission, no sales.">
+<meta name="description" content="Ask Señor Pico. Verify an insurance agent's licence, check your own policy document, and find Hong Kong hospitals and clinic chains. Education only, no commission, no sales.">
 <meta name="theme-color" content="#0E4D45">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Lumio — Ask Señor Pico">
 <meta property="og:description" content="Check before you sign. Verify the person. Check the document. Education only, no commission, no sales.">
 <meta property="og:type" content="website">
@@ -125,9 +126,11 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
   <div class="wrap">
     <div class="flogo">Lumio</div>
     <p data-i="footer">Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.</p>
+    <p style="margin-top:8px"><a href="privacy.html" id="privacyLink" style="color:#0E4D45;font-weight:700">Privacy &amp; data</a></p>
   </div>
 </footer>
 
+<script src="lang.js"></script>
 <script>
 const STRINGS = {
   en: {
@@ -147,8 +150,8 @@ const STRINGS = {
     r2h: 'Check your own document',
     r2p: 'Upload your policy PDF or a photo. Pico reads it on your phone and explains the figures that matter — guaranteed vs non-guaranteed, surrender value, exclusions — with page citations.',
     r2go: 'Upload & ask →',
-    r3h: 'Navigate clinics & cards',
-    r3p: 'Which hospital, which clinic, does your medical card work there, direct billing or pay first? Start with the map of Hong Kong hospitals and clinic chains.',
+    r3h: 'Find a clinic or hospital',
+    r3p: 'Which hospital or clinic chain, and where. Lumio has not checked which medical cards they accept, so call before you go.',
     r3go: 'Open the clinic map →',
     exH: 'How a check sounds',
     exQ: '“Seller says he’s licensed, licence IA12345, extra rebate if I sign today.”',
@@ -178,8 +181,8 @@ const STRINGS = {
     r2h: '查核你自己份文件',
     r2p: '上載保單 PDF 或相片。Pico 喺你手機上閱讀，講解重要數字——保證與非保證、退保價值、除外責任——並附頁碼出處。',
     r2go: '上載提問 →',
-    r3h: '診所與醫療卡導航',
-    r3p: '去邊間醫院、邊間診所、你張醫療卡用唔用到、免找數定先付後報？由香港醫院與連鎖搵診所或醫院開始。',
+    r3h: '搵診所或醫院',
+    r3p: '去邊間醫院或連鎖診所、喺邊區。Lumio 未核實佢哋接受邊啲醫療卡，前往前請先致電。',
     r3go: '打開搵診所或醫院 →',
     exH: '查核係點嘅',
     exQ: '「銷售話佢持牌，牌照 IA12345，今日簽有額外回佣。」',
@@ -209,8 +212,8 @@ const STRINGS = {
     r2h: '查核你自己的文件',
     r2p: '上传保单 PDF 或照片。Pico 在你的手机上阅读，讲解重要数字——保证与非保证、退保价值、除外责任——并附页码出处。',
     r2go: '上传提问 →',
-    r3h: '诊所与医疗卡导航',
-    r3p: '去哪家医院、哪家诊所、你的医疗卡能不能用、免找数还是先付后报？从香港医院与连锁找诊所或医院开始。',
+    r3h: '找诊所或医院',
+    r3p: '去哪家医院或连锁诊所、在哪个区。Lumio 未核实它们接受哪些医疗卡，前往前请先致电。',
     r3go: '打开找诊所或医院 →',
     exH: '查核是怎样的',
     exQ: '“销售说他持牌，牌照 IA12345，今天签有额外返佣。”',
@@ -228,9 +231,7 @@ const STRINGS = {
 function pickLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (STRINGS[q]) return q;
-  try { const saved = localStorage.getItem('lumioLandingLang'); if (STRINGS[saved]) return saved; } catch (_) {}
-  const nav = (navigator.language || '').toLowerCase();
-  if (nav.startsWith('zh')) return (nav.includes('hans') || nav.includes('cn') || nav.includes('sg')) ? 'sc' : 'tc';
+  if (window.LumioLang) return LumioLang.pick();
   return 'en';
 }
 
@@ -246,11 +247,14 @@ function applyLang(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
     b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
   });
+  const pl = document.getElementById('privacyLink');
+  if (pl && window.LumioLang) pl.textContent = LumioLang.t(lang, 'privacy');
   // Carry the chosen language into chat / clinics / licence check.
   document.getElementById('ctaChat').href = 'chat.html?intent=ask&lang=' + lang;
   document.getElementById('ctaPolicy').href = 'chat.html?intent=policy&lang=' + lang;
   document.getElementById('ctaAgent').href = 'chat.html?intent=licence&lang=' + lang;
   document.getElementById('ctaClinics').href = 'clinics.html?lang=' + lang;
+  if (window.LumioLang) LumioLang.set(lang);
   try { localStorage.setItem('lumioLandingLang', lang); } catch (_) {}
 }
 
