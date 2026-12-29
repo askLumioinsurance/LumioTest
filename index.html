@@ -33,7 +33,7 @@ header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap
 .dateline{font-size:12.5px;color:var(--muted);margin-bottom:18px}
 .dateline b{color:var(--red);font-weight:700}
 h1{font-size:clamp(34px,9.5vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:800;max-width:11em}
-h1 .pico{color:var(--ink);box-shadow:inset 0 -12px 0 var(--marker)}
+h1 .pico{color:var(--ink);background-image:linear-gradient(to top,var(--marker) 0,var(--marker) 30%,transparent 30%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .05em}
 .lede{margin:20px 0 0 12%;font-size:17px;line-height:1.65;max-width:30em;color:#3A2833}
 .lede strong{box-shadow:inset 0 -9px 0 var(--marker)}
 .cta{margin:32px 0 0;border-top:2px solid var(--ink)}
@@ -58,7 +58,7 @@ h2:after{content:"";display:block;width:34px;height:3px;background:var(--red);ma
 .example .q{font-family:Inter,sans-serif;font-style:italic;font-size:17px;color:#3A2833;margin-bottom:10px}
 .example .a{font-size:15.5px}
 .example .flag{color:var(--chop);font-weight:800}
-.trust{background:var(--mist);color:var(--ink);color:#fff;margin-top:48px;padding:38px 0 42px}
+.trust{background:var(--mist);color:var(--ink);margin-top:48px;padding:38px 0 42px}
 .trust h2{color:var(--plum)}.trust .section-note{color:var(--muted)}
 .rules{list-style:none;margin-top:16px}
 .rules li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
@@ -84,20 +84,23 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
 
 <main class="wrap">
   <div class="hero">
-    <p class="dateline"><span data-i="eyebrow">Hong Kong insurance · EN / 繁體 / 简体</span></p>
-    <h1 data-i="h1">Check before <span class="pico">you sign</span></h1>
+    <h1 data-i="h1">Check before<br><span class="pico">you sign</span></h1>
     <p class="lede" data-i="lede">Hong Kong insurance in plain words. <strong>We earn nothing if you buy.</strong> Ask Señor Pico before you trust a seller or sign a policy.</p>
     <nav class="cta" aria-label="Start">
-      <a class="btn btn-primary" id="ctaChat" href="chat.html?intent=ask">
-        <span><span data-i="ctaChat">Ask a question</span><span class="sub" data-i="ctaChatSub">Medical, savings, claims and more</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="btn btn-secondary" id="ctaAgent" href="chat.html?intent=licence">
+      <a class="btn btn-primary" id="ctaAgent" href="chat.html?intent=licence">
         <span><span data-i="ctaAgent">Check a seller</span><span class="sub" data-i="ctaAgentSub">See if their licence matches</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
+      <a class="btn btn-secondary" id="ctaPolicy" href="chat.html?intent=policy">
+        <span><span data-i="ctaPolicy">Check my policy</span><span class="sub" data-i="ctaPolicySub">Upload a PDF or photo</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-secondary" id="ctaChat" href="chat.html?intent=ask">
+        <span><span data-i="ctaChat">Ask a question</span><span class="sub" data-i="ctaChatSub">Medical, savings, claims and more</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
       <a class="btn btn-secondary" id="ctaClinics" href="clinics.html">
-        <span><span data-i="ctaClinics">Find a clinic or hospital</span><span class="sub" data-i="ctaClinicsSub">Secondary — card acceptance not checked yet</span></span>
+        <span><span data-i="ctaClinics">Find a clinic or hospital</span><span class="sub" data-i="ctaClinicsSub">Hospitals and clinic chains across Hong Kong</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </nav>
@@ -105,7 +108,7 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
 
   <section aria-labelledby="whatH">
     <h2 id="whatH" data-i="whatH">What Pico does</h2>
-    <p class="section-note" data-i="whatNote">Databases are information. Checking your own situation is trust.</p>
+    <p class="section-note" data-i="whatNote">Three simple checks, in plain words — before you pay or sign anything.</p>
 
     <a class="row" id="rowAgent" href="chat.html?intent=licence">
       <span class="num">01</span>
@@ -169,14 +172,14 @@ const STRINGS = {
   en: {
     title: 'Lumio — Ask Señor Pico | Check before you sign',
     brandSub: 'Ask Señor Pico',
-    eyebrow: 'Hong Kong insurance · EN / 繁體 / 简体',
-    h1: 'Check before <span class="pico">you sign</span>',
+    h1: 'Check before<br><span class="pico">you sign</span>',
     lede: 'Hong Kong insurance in plain words. <strong>We earn nothing if you buy.</strong> Ask Señor Pico before you trust a seller or sign a policy.',
     ctaChat: 'Ask a question', ctaChatSub: 'Medical, savings, claims and more',
     ctaAgent: 'Check a seller', ctaAgentSub: 'See if their licence matches',
-    ctaClinics: 'Find a clinic or hospital', ctaClinicsSub: 'Secondary — card acceptance not checked yet',
+    ctaPolicy: 'Check my policy', ctaPolicySub: 'Upload a PDF or photo',
+    ctaClinics: 'Find a clinic or hospital', ctaClinicsSub: 'Hospitals and clinic chains across Hong Kong',
     whatH: 'What Pico does',
-    whatNote: 'Databases are information. Checking your own situation is trust.',
+    whatNote: 'Three simple checks, in plain words — before you pay or sign anything.',
     r1h: 'Verify the person',
     r1p: 'Seller says “licensed, sign today, extra rebate”? Pico walks you through the Insurance Authority’s official register and flags the warning signs — rebates, mainland signing, pressure — before money moves.',
     r1go: 'Check a seller →',
@@ -200,14 +203,14 @@ const STRINGS = {
   tc: {
     title: 'Lumio — 問 Señor Pico | 簽字前，先查一查',
     brandSub: '問 Señor Pico',
-    eyebrow: '香港保險 · EN / 繁體 / 简体',
     h1: '簽字前，<span class="pico">先查一查</span>',
     lede: '用淺白語言講清香港保險。<strong>你買唔買，我哋都唔賺錢。</strong>信一個銷售或簽一份保單之前，先問 Señor Pico。',
     ctaChat: '提個問題', ctaChatSub: '醫療、儲蓄、理賠等',
     ctaAgent: '查保險銷售人員牌照', ctaAgentSub: '核對牌照資料',
-    ctaClinics: '搵診所或醫院', ctaClinicsSub: '次要 — 醫療卡接受情況尚未核實',
+    ctaPolicy: '查我份保單', ctaPolicySub: '上載 PDF 或相片',
+    ctaClinics: '搵診所或醫院', ctaClinicsSub: '香港醫院同連鎖診所',
     whatH: 'Pico 做啲乜',
-    whatNote: '資料庫只係資訊；查核你自己嘅情況，先係信任。',
+    whatNote: '三個簡單查核，用淺白語言——俾錢或簽字之前，先查清楚。',
     r1h: '查核嗰個人',
     r1p: '銷售話「持牌㗎，今日簽有回佣」？Pico 帶你去保險業監管局官方登記冊查核，並指出警號——回佣、內地簽單、催迫——喺俾錢之前。',
     r1go: '查保險銷售人員 →',
@@ -231,14 +234,14 @@ const STRINGS = {
   sc: {
     title: 'Lumio — 问 Señor Pico | 签字前，先查一查',
     brandSub: '问 Señor Pico',
-    eyebrow: '香港保险 · EN / 繁體 / 简体',
     h1: '签字前，<span class="pico">先查一查</span>',
     lede: '用简单的话讲清香港保险。<strong>您买不买，我们都不赚钱。</strong>相信一个销售或签一份保单之前，先问 Señor Pico。',
     ctaChat: '提个问题', ctaChatSub: '医疗、储蓄、理赔等',
     ctaAgent: '查保險銷售人員牌照', ctaAgentSub: '核对牌照资料',
-    ctaClinics: '找诊所或医院', ctaClinicsSub: '次要 — 医疗卡接受情况尚未核实',
+    ctaPolicy: '查我的保单', ctaPolicySub: '上传 PDF 或照片',
+    ctaClinics: '找诊所或医院', ctaClinicsSub: '香港医院和连锁诊所',
     whatH: 'Pico 做什么',
-    whatNote: '数据库只是信息；查核你自己的情况，才是信任。',
+    whatNote: '三个简单查核，用简单的话——付钱或签字之前，先查清楚。',
     r1h: '查核那个人',
     r1p: '销售说“持牌的，今天签有返佣”？Pico 带你去保险业监管局官方登记册查核，并指出警号——返佣、内地签单、催促——在付钱之前。',
     r1go: '查保險銷售人員 →',
@@ -284,6 +287,7 @@ function applyLang(lang) {
   });
   // Carry the chosen language into chat / clinics / licence check.
   document.getElementById('ctaChat').href = 'chat.html?intent=ask&lang=' + lang;
+  document.getElementById('ctaPolicy').href = 'chat.html?intent=policy&lang=' + lang;
   document.getElementById('rowDoc').href = 'chat.html?intent=policy&lang=' + lang;
   document.getElementById('ctaAgent').href = 'chat.html?intent=licence&lang=' + lang;
   document.getElementById('rowAgent').href = 'chat.html?intent=licence&lang=' + lang;
