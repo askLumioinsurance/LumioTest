@@ -25,44 +25,58 @@
   .logo{font-weight:700;font-size:17px;letter-spacing:-.02em;flex:none;line-height:1.2}
   .hactions{display:flex;gap:6px;align-items:center;flex:none}
   .tag{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  #thread{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 12px;display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto;width:100%}
+  #thread{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;max-width:720px;margin:0 auto;width:100%}
   @keyframes blurFade{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
   .rise{animation:blurFade .55s ease both}.rise2{animation:blurFade .55s .12s ease both}
   .msg{max-width:88%}
   .msg.bot{align-self:flex-start}
   .msg.user{align-self:flex-end}
-  .bubble{padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.55;overflow-wrap:break-word}
+  .bubble{padding:8px 11px;border-radius:14px;font-size:15px;line-height:1.45;overflow-wrap:break-word}
+  .bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
+  .bubble h3{font-size:15px;margin:8px 0 3px}.bubble h3:first-child{margin-top:0}
   .msg.bot .bubble{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-bottom-left-radius:6px}
   .msg.user .bubble{background:var(--primary);color:#fff;border-bottom-right-radius:6px}
-  .bubble ul{margin:8px 0 4px;padding-left:18px}
-  .bubble li{margin:6px 0}
-  .trustcard{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+  .bubble ul{margin:3px 0 6px;padding-left:17px}
+  .bubble li{margin:2px 0}
+  .trustcard{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:12px}
   .trustcard h1{font-size:22px;letter-spacing:-.02em;line-height:1.25}
-  .trustcard p{color:var(--muted-foreground);font-size:15px;line-height:1.55;margin-top:7px}
-  .trust{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .trustcard p{color:var(--muted-foreground);font-size:14.5px;line-height:1.45;margin-top:5px}
+  .trust{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .badge{background:var(--muted);color:var(--primary);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600}
-  .starters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-  .chip{background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;padding:10px 11px;min-height:58px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow);min-width:0}
+  .starters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .chip{background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:11px;padding:8px 9px;min-height:48px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow);min-width:0}
   .chip:hover{border-color:var(--primary)}
   .chip b{display:block;font-size:13.5px;color:var(--primary);line-height:1.3}
   .chip span{font-size:11.5px;color:var(--muted-foreground);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
   .collapsed .starters,.collapsed .trust{display:none}
-  .composer{position:sticky;bottom:0;z-index:4;background:rgba(250,247,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);flex:none}
-  .composer .inner{display:flex;gap:8px;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));max-width:720px;margin:0 auto;width:100%;align-items:center}
-  #input{flex:1;min-width:0;height:48px;min-height:48px;max-height:120px;padding:13px 15px;border:1px solid var(--border);border-radius:24px;font:inherit;font-size:16px;background:#fff;resize:none;line-height:1.35;overflow-y:auto}
+  .composer{position:sticky;bottom:0;z-index:4;background:rgba(250,247,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none;padding:5px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left))}
+  .composerBox{max-width:720px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:4px}
+  .composerBox:focus-within{border-color:var(--primary)}
+  .composer .inner{display:flex;gap:2px;align-items:flex-end}
+  #input{flex:1;min-width:0;height:40px;min-height:40px;max-height:110px;padding:9px 6px;border:0;font:inherit;font-size:16px;background:transparent;resize:none;line-height:1.35;overflow-y:auto}
+  #input:focus{outline:none}
   :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-  button.send{background:var(--accent);color:#fff;border:0;width:44px;height:44px;min-height:44px;border-radius:50%;cursor:pointer;font-size:18px;flex:none}
-  @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(224,32,80,.28)}50%{box-shadow:0 0 0 9px rgba(224,32,80,0)}}
-  button.upload{background:#fff;border:1px solid var(--border);width:44px;height:44px;min-height:44px;border-radius:50%;cursor:pointer;font-size:17px;flex:none;animation:breathe 3.2s ease-in-out infinite}
-  button.upload:hover{border-color:var(--primary)}
-  .note{font-size:11px;color:var(--muted-foreground);text-align:center;padding:0 14px calc(7px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;line-height:1.45;flex:none}
+  button.send{background:var(--accent);color:#fff;border:0;width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:17px;flex:none}
+  button.send:disabled{opacity:.45}
+  button.upload{background:none;border:0;color:var(--primary);width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:26px;font-weight:300;line-height:1;flex:none}
+  button.upload:hover{background:var(--muted)}
+  button.upload:disabled{opacity:.45}
+  #attachPreview{display:none;padding:6px 6px 2px}
+  #attachPreview.show{display:block}
+  .attachCard{position:relative;display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--muted);border:1px solid var(--border);border-radius:14px;padding:6px 30px 6px 6px}
+  .attachCard img{width:58px;height:58px;object-fit:cover;border-radius:10px;display:block;flex:none}
+  .attachCard .aic{font-size:26px;line-height:1;padding:0 4px 0 6px;flex:none}
+  .attachCard .aname{font-size:13px;font-weight:600;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .attachCard .ameta{font-size:11.5px;color:var(--muted-foreground);margin-top:1px}
+  .attachX{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#3A2A34;color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .note{font-size:10.5px;color:var(--muted-foreground);text-align:center;padding:3px 10px calc(4px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
   .history-divider{align-self:center;text-align:center;color:var(--muted-foreground);font-size:12px;line-height:1.6;padding:4px 10px;max-width:92%}
   .history-divider .hd-line{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary)}
   .history-divider .hd-line::before,.history-divider .hd-line::after{content:'';flex:1;border-top:1px solid var(--border)}
   .history-divider button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font:inherit;font-size:12px;margin-top:4px}
-  .timestamp{font-size:11px;color:#8a7a84;font-weight:500;margin-top:4px;padding:0 6px}.msg.user .timestamp{text-align:right}.meta{font-size:11px;color:var(--muted-foreground);margin-top:8px}
-  .fb{display:flex;gap:6px;margin-top:10px;align-items:center}
-  .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:44px;min-height:44px;padding:4px 12px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
+  .timestamp{font-size:11px;color:#8a7a84;font-weight:500;margin-top:2px;padding:0 6px}.msg.user .timestamp{text-align:right}.meta{font-size:11px;color:var(--muted-foreground);margin-top:5px;line-height:1.4}
+  .fb{display:flex;gap:6px;margin-top:6px;align-items:center}
+  .fb button{background:none;border:1px solid var(--border);border-radius:999px;min-width:40px;min-height:36px;padding:3px 10px;font-size:14px;cursor:pointer;color:var(--muted-foreground);line-height:1}
   .fb button:hover{border-color:var(--primary)}
   .fb button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
   .fb .fbthanks{font-size:12px;color:var(--muted-foreground)}
@@ -71,12 +85,12 @@
   .langbar button.active{background:#fff;color:var(--primary);font-weight:700}
   .newchat{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:5px 11px;min-height:36px;cursor:pointer;font-size:12.5px;white-space:nowrap;line-height:1.2}
   /* Policy bar: in-flow, never overlays thread (P1 fix) */
-  #policyBar{display:none;flex:none;position:relative;z-index:3;max-width:720px;margin:0 auto;width:100%;padding:10px 16px 0}
-  #policyBar .inner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:10px 14px;font-size:13px}
-  #policyBar button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:8px 14px;min-height:44px;font-size:12px;cursor:pointer;flex:none}
-  .srcchip{display:inline-block;background:none;border:none;padding:0;font-size:12px;color:#8a7a84;display:inline-block;border:1px solid var(--border);background:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--muted-foreground);margin:2px 4px 0 0}
-  .srcchip.policy{border-color:#FDBA74;background:#FFF7ED;color:#9A3412}
-  .filethumb{display:block;max-width:240px;max-height:220px;width:auto;height:auto;border-radius:12px;margin-bottom:8px}
+  #policyBar{display:none;flex:none;position:relative;z-index:3;max-width:720px;margin:0 auto;width:100%;padding:6px 10px 0}
+  #policyBar .inner{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:6px 10px;font-size:12.5px}
+  #policyBar button{background:none;border:1px solid var(--border);color:var(--primary);border-radius:999px;padding:5px 11px;min-height:34px;font-size:12px;cursor:pointer;flex:none}
+  .srcchip{display:inline;background:none;border:none;padding:0;font-size:11.5px;color:#8a7a84;margin-right:8px}
+  .srcchip.policy{color:#9A3412}
+  .filethumb{display:block;max-width:240px;max-height:220px;width:auto;height:auto;border-radius:10px;margin-bottom:5px}
   .filecard{display:flex;gap:12px;align-items:center}
   .filecard .fic{font-size:30px;line-height:1}
   .filecard .fname{font-weight:600;word-break:break-all}
@@ -130,11 +144,14 @@
 <div id="installHint"><div class="inner"><span class="grow" id="installText"></span><button type="button" id="installBtn">Install</button><button type="button" id="installDismiss" aria-label="Dismiss">✕</button></div></div>
 <div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
 <div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
-<form class="composer" id="form"><div class="inner">
-  <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF or image" title="Upload policy PDF or image">📎</button>
-  <input type="file" id="policyFile" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
-  <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
-  <button type="submit" class="send" aria-label="Send">↑</button>
+<form class="composer" id="form"><div class="composerBox">
+  <div id="attachPreview" aria-live="polite"></div>
+  <div class="inner">
+    <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF or image" title="Upload policy PDF or image">+</button>
+    <input type="file" id="policyFile" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+    <textarea id="input" placeholder="Ask about insurance…" rows="1" aria-label="Your question"></textarea>
+    <button type="submit" class="send" id="sendBtn" aria-label="Send">↑</button>
+  </div>
 </div></form>
 <section id="debugPanel" aria-label="Review and debug panel"><div class="dbgwrap">
   <h2>🔎 Review / Debug <span id="dbgCount" style="font-size:13px;color:var(--muted-foreground)"></span></h2>
@@ -147,7 +164,7 @@
   </div>
   <div id="dbgList"></div>
 </div></section>
-<div class="note" id="disclaimer">Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.</div>
+<div class="note" id="disclaimer">Education only — not personal advice. Confirm with your insurer.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="kb.js"></script>
@@ -254,17 +271,17 @@ const LANG_NAME = { en: 'English', tc: 'Traditional Chinese (繁體中文)', sc:
 const STRINGS = {
   en: {
     newChat: 'New chat', placeholder: 'Ask about insurance…',
-    intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (📎) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
-    disclaimer: 'Education only — not personal advice. Always confirm with your insurer or a licensed intermediary.',
+    intro: 'Ask about insurance in Hong Kong. I explain what to look for, using public information. You can also upload your policy PDF (+) and ask questions about it — the file stays on your device; only relevant page text is sent to answer. This is education only, not advice.',
+    disclaimer: 'Education only — not personal advice. Confirm with your insurer.',
     tagline: 'Ask Señor Pico · Hong Kong insurance, explained plainly', trustH: 'Ask Señor Pico. Hong Kong insurance, in plain language.', badges: ['🔒 Policy file stays on your phone','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.', installHint: '📲 Add Lumio to your Home Screen for one-tap access — it also works offline for the guide shell.', installBtn: 'Add', installIos: '📲 Add Lumio to your Home Screen: tap Share, then “Add to Home Screen”.',
-    uploadTitle: 'Upload policy PDF',
+    uploadTitle: 'Upload policy PDF or image', askDoc: 'Ask about this document…',
     piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · ' + pages + ' pages · ask me about your policy'; },
-    greet: '¡Hola! I\u2019m Señor Pico 🌶️ Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap 📎 to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe. 🌶️', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: '📄 Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: '🔒 Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    greet: '¡Hola! I\u2019m Señor Pico 🌶️ Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe. 🌶️', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: '📄 Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: '🔒 Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
     scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
-    noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (📎) and ask me about it directly.<br><br>Education only. Always confirm with your insurer.',
+    noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (+) and ask me about it directly.<br><br>Education only. Always confirm with your insurer.',
     basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
     chips: [
       ['Helper', 'Is employees compensation insurance required for a helper?'],
@@ -280,13 +297,13 @@ const STRINGS = {
   },
   tc: {
     newChat: '新對話', placeholder: '查詢香港保險…',
-    intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（📎）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
-    disclaimer: '只作教育用途，並非個人化建議。請務必向你的保險公司或持牌中介人確認。',
+    intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（+）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
+    disclaimer: '只作教育用途，並非個人化建議。請向保險公司確認。',
     tagline: '問 Señor Pico · 香港保險，講到你明', trustH: '問 Señor Pico。用淺白語言，問清楚香港保險。', badges: ['🔒 保單 PDF 只留在你的手機','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '📲 將 Lumio 加到主畫面，一撳即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '📲 將 Lumio 加到主畫面：撳「分享」，再選「加入主畫面」。',
-    uploadTitle: '上載保單 PDF',
+    uploadTitle: '上載保單 PDF 或圖片', askDoc: '就呢份文件提問…',
     piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
-    greet: '¡Hola! 我係 Señor Pico 🌶️ 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 📎 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '📄 已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '🔒 為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    greet: '¡Hola! 我係 Señor Pico 🌶️ 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 + 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '📄 已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '🔒 為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
     scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
@@ -306,13 +323,13 @@ const STRINGS = {
   },
   sc: {
     newChat: '新对话', placeholder: '查询香港保险…',
-    intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（📎）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
-    disclaimer: '只作教育用途，并非个人化建议。请务必向你的保险公司或持牌中介人确认。',
+    intro: '查询香港保险事宜。我会根据公开资料，讲解投保前要注意什么。你也可以上传保单 PDF（+）并就内容提问——文件只会留在你的设备，只有相关页面的文字会传送以作答。本服务只作教育用途，并非保险建议。',
+    disclaimer: '只作教育用途，并非个人化建议。请向保险公司确认。',
     tagline: '问 Señor Pico · 香港保险，讲到你明白', trustH: '问 Señor Pico。用通俗语言，问清香港保险。', badges: ['🔒 保单 PDF 只留在你的手机','EN · 繁體 · 简体'], thanks: '谢谢你的意见。', installHint: '📲 将 Lumio 添加到主屏幕，一点即开，离线也可打开指南界面。', installBtn: '添加', installIos: '📲 将 Lumio 添加到主屏幕：点“分享”，再选“添加到主屏幕”。',
-    uploadTitle: '上传保单 PDF',
+    uploadTitle: '上传保单 PDF 或图片', askDoc: '就这份文件提问…',
     piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
     policyLoaded: function(name, pages) { return '📄 ' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
-    greet: '¡Hola! 我是 Señor Pico 🌶️ 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 📎 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '📄 已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '🔒 为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    greet: '¡Hola! 我是 Señor Pico 🌶️ 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 + 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '📄 已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '🔒 为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
     scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
     pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
     tooBig: '文件太大（上限 25MB／150 页）。',
@@ -536,10 +553,24 @@ function buildSystem(items, policyChunks) {
 }
 
 function formatAnswer(text) {
-  const escaped = escapeHTML(text);
-  let html = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^- (.+)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>.*<\/li>\s*)+/g, function(m) { return '<ul>' + m + '</ul>'; });
-  return html.replace(/\n/g, '<br>');
+  // Compact paragraphs/lists (small margins in CSS) instead of <br> stacks.
+  const inline = function(t) { return escapeHTML(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); };
+  const blocks = String(text).trim().split(/\n\s*\n/);
+  return blocks.map(function(block) {
+    const lines = block.split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+    let html = '', list = [];
+    const flush = function() { if (list.length) { html += '<ul>' + list.join('') + '</ul>'; list = []; } };
+    lines.forEach(function(line) {
+      const li = line.match(/^[-•]\s+(.+)$/);
+      const h = line.match(/^#{1,3}\s+(.+)$/);
+      if (li) { list.push('<li>' + inline(li[1]) + '</li>'); return; }
+      flush();
+      if (h) html += '<h3>' + inline(h[1]) + '</h3>';
+      else html += '<p>' + inline(line) + '</p>';
+    });
+    flush();
+    return html;
+  }).join('');
 }
 
 function sanitizeInput(q) {
@@ -659,6 +690,8 @@ function restoreChat() {
 
 /* ===== Policy PDF upload (pdf.js, browser-only extraction) ===== */
 let policyDoc = null; // { name, pages, chunks: [{page, text}] } — memory only, never stored
+let pendingAttachment = null; // { file, isImage, url } staged in composer, not yet sent
+let sendBusy = false;
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 }
@@ -902,7 +935,7 @@ function applyLang(lang) {
   });
   document.getElementById('resetBtn').textContent = T().newChat;
   document.getElementById('tagline').textContent = T().tagline||'';
-  input.placeholder = T().placeholder;
+  input.placeholder = (typeof pendingAttachment !== 'undefined' && pendingAttachment) ? (T().askDoc || T().placeholder) : T().placeholder;
   document.getElementById('disclaimer').textContent = T().disclaimer;
   const ub = document.getElementById('uploadBtn');
   ub.title = T().uploadTitle; ub.setAttribute('aria-label', T().uploadTitle);
@@ -920,6 +953,7 @@ document.getElementById('resetBtn').onclick = function() {
     if (!window.confirm(T().clearHistoryConfirm || 'Start a new chat? Your saved chat history on this device will be cleared.')) return;
   }
   clearSavedChat();
+  if (typeof clearPendingAttachment === 'function') clearPendingAttachment();
   history.length = 0;
   currentTopic = '';
   clearPolicy(true);
@@ -966,14 +1000,48 @@ async function extractImage(file, onProgress) {
   const text = (res.data.text || '').trim();
   return { name: file.name, pages: 1, chunks: chunkPageText(1, text), totalChars: text.replace(/\s/g, '').length, isImage: true };
 }
-document.getElementById('policyFile').onchange = async function() {
+function renderAttachPreview() {
+  const box = document.getElementById('attachPreview');
+  if (!pendingAttachment) { box.className = ''; box.innerHTML = ''; return; }
+  const f = pendingAttachment.file;
+  const visual = pendingAttachment.isImage
+    ? '<img src="' + pendingAttachment.url + '" alt="">'
+    : '<span class="aic">📄</span>';
+  box.innerHTML = '<div class="attachCard">' + visual +
+    '<div><div class="aname">' + escapeHTML(f.name) + '</div>' +
+    '<div class="ameta">' + (pendingAttachment.isImage ? 'Image' : 'PDF') + ' · ' + fmtSize(f.size) + '</div></div>' +
+    '<button type="button" class="attachX" id="attachRemove" aria-label="' + escapeHTML(T().remove) + '">✕</button></div>';
+  box.className = 'show';
+  document.getElementById('attachRemove').onclick = function() { clearPendingAttachment(); input.focus(); };
+}
+function clearPendingAttachment() {
+  if (pendingAttachment && pendingAttachment.url) URL.revokeObjectURL(pendingAttachment.url);
+  pendingAttachment = null;
+  renderAttachPreview();
+  input.placeholder = T().placeholder;
+  document.getElementById('policyFile').value = '';
+}
+document.getElementById('policyFile').onchange = function() {
   const file = this.files && this.files[0];
   this.value = '';
   if (!file) return;
   const isImage = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
   if (!isImage && !isPdf) { add(T().unsupported, 'bot', false, { noSave: true }); return; }
+  if (pendingAttachment && pendingAttachment.url) URL.revokeObjectURL(pendingAttachment.url);
+  pendingAttachment = { file: file, isImage: isImage, url: isImage ? URL.createObjectURL(file) : null };
+  renderAttachPreview();
+  input.placeholder = T().askDoc || T().placeholder;
+  input.focus();
+};
+/* Send a staged attachment: file bubble -> analysing -> answer the typed
+   question about the document, or auto-summary when sent with no text. */
+async function sendAttachment(att, rawQuestion) {
+  const file = att.file, isImage = att.isImage;
   addFileBubble(file, isImage);
+  saveMessage(T().documentNotSaved, 'user', false, 'document');
+  const q = rawQuestion ? sanitizeInput(rawQuestion) : T().summaryQ;
+  if (rawQuestion) add(q, 'user', false);
   const loading = add('<span class="analysing">' + escapeHTML(isImage ? T().analysingImage : T().analysing) +
     ' <span class="adots"><span>.</span><span>.</span><span>.</span></span> <span class="apct"></span></span>', 'bot', true, { noSave: true });
   const bubble = loading.querySelector('.bubble');
@@ -983,26 +1051,28 @@ document.getElementById('policyFile').onchange = async function() {
       : await extractPolicy(file);
     if (doc.totalChars < 200 || (!isImage && doc.totalChars / Math.max(doc.pages, 1) < 50)) {
       policyDoc = null;
+      document.getElementById('policyBar').style.display = 'none';
       bubble.textContent = isImage ? T().ocrFail : T().scanned;
+      saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
       return;
     }
     policyDoc = doc;
     document.getElementById('policyInfo').textContent = T().policyLoaded(doc.name, doc.pages);
     document.getElementById('policyBar').style.display = 'block';
-    const ans = await ask(T().summaryQ);
+    const ans = await ask(q);
     bubble.innerHTML = ans;
-    // Privacy: store placeholders only — never the document or its summary.
-    saveMessage(T().documentNotSaved, 'user', false, 'document');
+    // Privacy: store placeholders only — never the document or its answer.
     saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
-    if (!lastSmalltalk) attachFeedback(bubble, T().summaryQ, lastReviewId);
+    if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
     thread.scrollTop = thread.scrollHeight;
   } catch (err) {
     console.error('Lumio document failed:', err);
     bubble.textContent = (err && err.code === 'tooBig') ? T().tooBig
       : isImage ? T().ocrFail
       : (policyDoc ? classifyError(err) : T().pdfError);
+    saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
   }
-};
+}
 (function initChat() {
   const saved = chatLoad();
   const lang = saved && STRINGS[saved.lang] ? saved.lang : 'en';
@@ -1048,8 +1118,28 @@ function attachFeedback(bubble, q, reviewId) {
 
 form.onsubmit = async function(e) {
   e.preventDefault();
+  if (sendBusy) return;
   const raw = input.value.trim();
-  if (!raw) return;
+  if (!raw && !pendingAttachment) return;
+  const introEl0 = thread.querySelector('.intro'); if (introEl0) introEl0.classList.add('collapsed');
+  if (pendingAttachment) {
+    const att = pendingAttachment;
+    pendingAttachment = null;
+    renderAttachPreview();
+    input.value = ''; input.style.height = 'auto';
+    input.placeholder = T().placeholder;
+    sendBusy = true;
+    document.getElementById('sendBtn').disabled = true;
+    document.getElementById('uploadBtn').disabled = true;
+    try { await sendAttachment(att, raw); }
+    finally {
+      if (att.url) URL.revokeObjectURL(att.url);
+      sendBusy = false;
+      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('uploadBtn').disabled = false;
+    }
+    return;
+  }
   const q = sanitizeInput(raw);
   const introEl = thread.querySelector('.intro'); if (introEl) introEl.classList.add('collapsed');
   add(q, 'user', false);
@@ -1074,6 +1164,7 @@ form.onsubmit = async function(e) {
       bubble.appendChild(hint);
     }
     if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
+    thread.scrollTop = thread.scrollHeight;
   } catch (err) {
     console.error('Lumio ask failed:', err);
     loading.querySelector('.bubble').textContent = classifyError(err);
