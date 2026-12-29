@@ -4,7 +4,6 @@
   "type": "module",
   "description": "Lumio - education-only Hong Kong insurance guide. Static site plus two serverless functions.",
   "scripts": {
-    "sync-kb": "node scripts/sync-kb.mjs",
     "check": "node scripts/check.mjs"
   }
 }

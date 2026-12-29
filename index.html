@@ -16,7 +16,7 @@
 /* Design read: trust-first editorial advice column. TasteSkill dials 6/3/3 (regulated override).
    Impeccable: no cream palette, no side-tab, no nested cards, no flat hierarchy, no eyebrow-per-section.
    Emil: motion <300ms, custom ease-out, transform/opacity only, press scale .98. */
-:root{--plum:#0E4D45;--red:#0E4D45;--chop:#C23B2E;--marker:#FFE58A;--mist:#EAF3F0;--paper:#FFFFFF;--ink:#17211F;--muted:#4A5A56;--line:#D3E0DB;--ease:cubic-bezier(.23,1,.32,1);--ink-deep:#0A0F0E;--glow-a:#17A398;--glow-b:#7A5AF8;--sun:#FFE58A}
+:root{--plum:#0E4D45;--red:#0E4D45;--chop:#C23B2E;--marker:#FFE58A;--mist:#EAF3F0;--paper:#FFFFFF;--ink:#17211F;--muted:#4A5A56;--line:#D3E0DB;--ease:cubic-bezier(.23,1,.32,1);--sun:#FFE58A}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{text-size-adjust:100%}
 body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK","PingFang SC",sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
@@ -30,30 +30,22 @@ header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap
 .langbar button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px 9px;min-height:40px;cursor:pointer;border-bottom:2px solid transparent;transition:color .18s var(--ease),transform .18s var(--ease)}
 .langbar button.active{color:var(--plum);border-bottom-color:var(--red)}
 .langbar button:active{transform:scale(.97)}
-.hero{position:relative;margin:0 -22px;padding:40px 22px 28px;background:var(--ink-deep);color:#F4F1EC;overflow:hidden;border-radius:0 0 28px 28px}
-.hero:before{content:"";position:absolute;width:560px;height:560px;left:50%;top:-220px;transform:translateX(-50%);
-  background:radial-gradient(circle at 50% 50%,rgba(23,163,152,.55),rgba(122,90,248,.34) 46%,transparent 70%);
-  filter:blur(30px);pointer-events:none;animation:glowDrift 15s ease-in-out infinite alternate}
-@keyframes glowDrift{from{transform:translateX(-50%) translateY(-4px) scale(1)}to{transform:translateX(-50%) translateY(14px) scale(1.07)}}
-.hero>*{position:relative}
-.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#9FD8CF;font-weight:700;margin-bottom:14px}
-.dateline{font-size:12.5px;color:#9FB0AC;margin-bottom:18px}
-.dateline b{color:var(--sun);font-weight:700}
-h1{font-size:clamp(38px,10.5vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:11em;color:#fff}
-h1 .pico{color:var(--sun);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
-.lede{margin:20px 0 0;font-size:17px;line-height:1.65;max-width:30em;color:#CFD8D5}
-.lede strong{color:#fff;box-shadow:none;border-bottom:2px solid var(--sun);font-weight:700}
-.cta{margin:30px 0 0;border-top:1px solid rgba(255,255,255,.16)}
-.btn{color:#F4F1EC;display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-decoration:none;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:750;font-size:19px;letter-spacing:-.01em;transition:padding-left .2s var(--ease),background .2s var(--ease)}
-.btn .sub{display:block;font-weight:400;font-size:13.5px;color:#9FB0AC;margin-top:2px;letter-spacing:0}
-.btn .arrow{color:var(--sun);font-size:20px;transition:transform .2s var(--ease)}
-.btn-primary{color:#fff}
-@media(hover:hover) and (pointer:fine){.btn:hover{padding-left:10px;background:rgba(255,255,255,.04)}.btn:hover .arrow{transform:translateX(4px)}}
+.hero{padding:34px 0 8px;color:var(--ink)}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(38px,10.5vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:11em;color:var(--ink)}
+h1 .pico{background:linear-gradient(transparent 62%,var(--marker) 62%);padding:0 .08em}
+.lede{margin:18px 0 0;font-size:17px;line-height:1.65;max-width:30em;color:var(--muted)}
+.lede strong{color:var(--ink);background:linear-gradient(transparent 62%,var(--marker) 62%);font-weight:700}
+.cta{margin:28px 0 0;border-top:2px solid var(--ink)}
+.btn{color:var(--ink);display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-decoration:none;padding:17px 2px;border-bottom:1px solid var(--line);font-weight:750;font-size:19px;letter-spacing:-.01em;transition:padding-left .2s var(--ease),background .2s var(--ease)}
+.btn .sub{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px;letter-spacing:0}
+.btn .arrow{color:var(--plum);font-size:20px;transition:transform .2s var(--ease)}
+.btn-primary{color:var(--plum)}
+@media(hover:hover) and (pointer:fine){.btn:hover{padding-left:10px;background:var(--mist)}.btn:hover .arrow{transform:translateX(4px)}}
 .btn:active{transform:scale(.99)}
-.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:rise .7s var(--ease) both}
-.hero h1{animation-delay:.06s}.hero .lede{animation-delay:.12s}.hero .cta{animation-delay:.18s}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hero:before{animation:none}.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:none}}
+.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:none}}
 section{padding:40px 0 0}
 h2{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
 h2:after{content:"";display:block;width:34px;height:3px;background:var(--red);margin-top:8px}
@@ -215,14 +207,14 @@ const STRINGS = {
     h1: '签字前，<span class="pico">先查一查</span>',
     lede: '用简单的话讲清香港保险。<strong>您买不买，我们都不赚钱。</strong>相信一个销售或签一份保单之前，先问 Señor Pico。',
     ctaChat: '提个问题', ctaChatSub: '医疗、储蓄、理赔等',
-    ctaAgent: '查保險銷售人員牌照', ctaAgentSub: '核对牌照资料',
+    ctaAgent: '查保险销售人员牌照', ctaAgentSub: '核对牌照资料',
     ctaPolicy: '查我的保单', ctaPolicySub: '上传 PDF 或照片',
     ctaClinics: '找诊所或医院', ctaClinicsSub: '香港医院和连锁诊所',
     whatH: 'Pico 做什么',
     whatNote: '三个简单查核，用简单的话——付钱或签字之前，先查清楚。',
     r1h: '查核那个人',
     r1p: '销售说“持牌的，今天签有返佣”？Pico 带你去保险业监管局官方登记册查核，并指出警号——返佣、内地签单、催促——在付钱之前。',
-    r1go: '查保險銷售人員 →',
+    r1go: '查保险销售人员 →',
     r2h: '查核你自己的文件',
     r2p: '上传保单 PDF 或照片。Pico 在你的手机上阅读，讲解重要数字——保证与非保证、退保价值、除外责任——并附页码出处。',
     r2go: '上传提问 →',

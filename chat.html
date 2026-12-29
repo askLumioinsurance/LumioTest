@@ -448,10 +448,10 @@ const STRINGS = {
     basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
     kbChecked: function(d, m) { return 'KB checked ' + d + (m >= 6 ? ' · ' + m + ' months old, confirm current rules' : ''); },
     generalNote: 'General practice, not a named official document.',
-    calcH: 'Calculators', calcNote: 'Illustration only. Not a recommendation and not a quote.',
+    calcH: 'Calculators', calcNote: 'Education only: plain arithmetic with the formula shown. Not advice, not a recommendation, not a quote. How much cover you need depends on debts, dependants and existing cover.',
     calcCover: 'Cover check', calcCoverSub: 'Income multiple, minus what you already have',
     calcIncome: 'Annual income (HK$)', calcExisting: 'Existing life cover (HK$)', calcMultiple: 'Income multiple',
-    calcGap: 'Illustrative cover to consider', calcNoGap: 'Your existing cover already exceeds this illustration.',
+    calcGap: 'Arithmetic result (not a recommendation)', calcNoGap: 'Your existing cover already exceeds this illustration.',
     calcPremium: 'Premium illustration', calcPremiumSub: 'What you pay, against an assumed return',
     calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
     calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
@@ -489,7 +489,7 @@ const STRINGS = {
     calcH: '計算工具', calcNote: '只作示意，並非建議，亦非報價。',
     calcCover: '保障需要試算', calcCoverSub: '收入倍數，減去你已有的保障',
     calcIncome: '年薪（港幣）', calcExisting: '現有人壽保障（港幣）', calcMultiple: '收入倍數',
-    calcGap: '可考慮的示意保障額', calcNoGap: '你現有的保障已高於此示意金額。',
+    calcGap: '算術結果（並非建議）', calcNoGap: '你現有的保障已高於此示意金額。',
     calcPremium: '保費示意', calcPremiumSub: '你付的錢，對比假設回報',
     calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
     calcPaid: '總供款', calcValue: '期末示意價值',
@@ -527,7 +527,7 @@ const STRINGS = {
     calcH: '计算工具', calcNote: '仅作示意，并非建议，也非报价。',
     calcCover: '保障需要试算', calcCoverSub: '收入倍数，减去你已有的保障',
     calcIncome: '年薪（港币）', calcExisting: '现有人寿保障（港币）', calcMultiple: '收入倍数',
-    calcGap: '可考虑的示意保障额', calcNoGap: '你现有的保障已高于此示意金额。',
+    calcGap: '算术结果（并非建议）', calcNoGap: '你现有的保障已高于此示意金额。',
     calcPremium: '保费示意', calcPremiumSub: '你付的钱，对比假设回报',
     calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
     calcPaid: '总供款', calcValue: '期末示意价值',
@@ -1462,10 +1462,9 @@ function renderCover() {
     const gap = target - existing;
     const out = document.getElementById('cvOut');
     out.innerHTML = gap > 0
-      ? '<div>' + escapeHTML(t.calcGap) + '<b>HK$0</b>' +
-        '<div class="sub">' + mult + '× ' + money(income) + ' − ' + money(existing) + '</div></div>'
+      ? '<div>' + escapeHTML(t.calcGap) + '<b>' + money(gap) + '</b>' +
+         '<div class="sub">' + money(income) + ' × ' + mult + ' = ' + money(target) + ' − ' + money(existing) + ' existing = ' + money(gap) + '</div></div>'
       : '<div><b>' + money(0) + '</b><div class="sub">' + escapeHTML(t.calcNoGap) + '</div></div>';
-    if (gap > 0) animateNumber(out.querySelector('b'), gap);
   };
   document.getElementById('coverBack').onclick = renderIntro;
   ['cvIncome', 'cvExisting', 'cvMult'].forEach(function(id) {
@@ -1504,10 +1503,9 @@ function renderPremium() {
     const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
     const out = document.getElementById('pmOut');
     out.innerHTML =
-      '<div>' + escapeHTML(t.calcPaid) + '<b>HK$0</b>' +
-      '<div class="sub">' + escapeHTML(t.calcValue) + ': ' + money(value) + ' · ' + Math.round(r * 100) + '%</div>' +
+      '<div>' + escapeHTML(t.calcPaid) + '<b>' + money(paid) + '</b>' +
+       '<div class="sub">' + money(m) + ' × 12 × ' + y + ' years = ' + money(paid) + ' paid. If it grew ' + Math.round(r*100) + '% a year, compounded monthly: ' + money(value) + '. Growth is assumed, not promised.</div>' +
       premiumChart(m, y, r) + '</div>';
-    animateNumber(out.querySelector('b'), paid);
   };
   document.getElementById('premBack').onclick = renderIntro;
   ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
