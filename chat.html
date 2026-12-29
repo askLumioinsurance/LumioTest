@@ -266,6 +266,33 @@
   #privacyLine{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   #privacyLine a{color:var(--jade);font-weight:700;text-decoration:none;border-bottom:1px solid var(--jade)}
   @media(max-width:520px){.calcgrid .row2{grid-template-columns:1fr}}
+  /* --- anti-slop pass, 30 Dec 2026: dark home with a glow, kinetic numbers --- */
+  .home{position:relative;background:#0A0F0E;color:#F4F1EC;border-radius:22px;padding:26px 18px 22px;overflow:hidden}
+  .home:before{content:"";position:absolute;width:460px;height:460px;left:50%;top:-190px;transform:translateX(-50%);
+    background:radial-gradient(circle at 50% 50%,rgba(23,163,152,.55),rgba(122,90,248,.34) 46%,transparent 70%);
+    filter:blur(28px);pointer-events:none;animation:glowDrift 15s ease-in-out infinite alternate}
+  @keyframes glowDrift{from{transform:translateX(-50%) translateY(-4px) scale(1)}to{transform:translateX(-50%) translateY(12px) scale(1.07)}}
+  .home>*{position:relative}
+  .home .pico-line{color:#9FD8CF;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .home h1{color:#fff;font-size:34px;line-height:1.04;letter-spacing:-.04em}
+  .home h1 .hl{color:#FFE58A;box-shadow:none;font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .home .lede{color:#CFD8D5}
+  .home .choice{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);color:#fff}
+  .home .choice b{color:#fff}
+  .home .choice span span{color:#9FB0AC}
+  .home .choice.primary{background:rgba(255,229,138,.12);border-color:rgba(255,229,138,.45)}
+  .home .choice .arrow{color:#FFE58A}
+  .home .also h2{color:#9FD8CF}
+  .home .also a,.home .also .link{color:#F4F1EC;border-color:rgba(255,255,255,.22)}
+  .home .choice,.home .also a,.home .also .link{transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+  .home .choice:hover,.home .also a:hover,.home .also .link:hover{transform:translateY(-1px);border-color:rgba(255,229,138,.6)}
+  .calcresult b{font-variant-numeric:tabular-nums}
+  .premchart{margin-top:14px}
+  .premchart svg{width:100%;height:96px;display:block}
+  .premchart .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted-foreground);margin-top:6px}
+  .premchart .legend i{display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle}
+  :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.home:before{animation:none}.home .choice,.home .also a,.home .also .link{transition:none}}
 </style>
 </head>
 <body>
@@ -348,13 +375,6 @@ function sectionFor(id) {
   return null;
 }
 
-const EXTRA_KB = [
-  { id: 'OV-01', status: 'G', sources: 'S1;S8',
-    q: 'What kind of insurance should I buy? Which insurance do I need, and what cover should I get?',
-    a: 'There is no single right set of insurance, because it depends on who relies on your income, your savings, your health and what cover you already have. The main areas people usually look at are: (1) hospital and medical cover, since public care is subsidised but private bills can be large; (2) critical illness cover, which pays a lump sum on diagnosis and is different from medical cover; (3) life cover if others depend on your income; (4) income protection if you could not work; and (5) home, travel or helper cover if those apply to you. Employer plans usually end when the job ends, so check what you would still have. Compare what each type covers, what it costs every year, and whether money gets locked in. This is education, not a recommendation.',
-    q_tc: '我應該買哪些保險？' }
-];
-EXTRA_KB.forEach(function(e) { if (!KB.some(function(k) { return k.id === e.id; })) KB.push(e); });
 KB.forEach(function(e) { if (!e.section) e.section = sectionFor(e.id); });
 
 const SECTION_HINTS = {
@@ -1375,6 +1395,48 @@ function renderAsk() {
   bindChips();
   input.focus();
 }
+function animateNumber(el, to, prefix) {
+  if (!el) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = function (n) { return (prefix || 'HK$') + Math.round(n).toLocaleString(); };
+  if (reduce) { el.textContent = fmt(to); return; }
+  const from = 0, start = performance.now(), dur = 650;
+  const step = function (now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function premiumChart(monthly, years, rate) {
+  const W = 320, H = 96, P = 6;
+  const pts = [];
+  const paidPts = [];
+  const months = Math.max(1, Math.round(years * 12));
+  const i = rate / 12;
+  let max = 0;
+  for (let m = 0; m <= months; m += Math.max(1, Math.round(months / 24))) {
+    const paid = monthly * m;
+    const val = i > 0 ? monthly * ((Math.pow(1 + i, m) - 1) / i) : paid;
+    pts.push([m, val]); paidPts.push([m, paid]);
+    max = Math.max(max, val, paid);
+  }
+  if (!max) max = 1;
+  const x = function (m) { return P + (W - 2 * P) * (m / months); };
+  const y = function (v) { return H - P - (H - 2 * P) * (v / max); };
+  const path = function (arr) { return arr.map(function (p, idx) { return (idx ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); };
+  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - P) + ' L' + x(0).toFixed(1) + ' ' + (H - P) + ' Z';
+  return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total paid against illustrative value over time">' +
+    '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4D45" stop-opacity=".22"/><stop offset="1" stop-color="#0E4D45" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="' + area + '" fill="url(#pg)"/>' +
+    '<path d="' + path(paidPts) + '" fill="none" stroke="#C9D6D1" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    '<path d="' + path(pts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
+    '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcValue) + '</span>' +
+    '<span><i style="background:#C9D6D1"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
+}
+
 function renderCover() {
   const t = T();
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
@@ -1398,10 +1460,12 @@ function renderCover() {
     const mult = Number(document.getElementById('cvMult').value) || 10;
     const target = income * mult;
     const gap = target - existing;
-    document.getElementById('cvOut').innerHTML = gap > 0
-      ? '<div>' + escapeHTML(t.calcGap) + '<b>' + money(gap) + '</b>' +
+    const out = document.getElementById('cvOut');
+    out.innerHTML = gap > 0
+      ? '<div>' + escapeHTML(t.calcGap) + '<b>HK$0</b>' +
         '<div class="sub">' + mult + '× ' + money(income) + ' − ' + money(existing) + '</div></div>'
       : '<div><b>' + money(0) + '</b><div class="sub">' + escapeHTML(t.calcNoGap) + '</div></div>';
+    if (gap > 0) animateNumber(out.querySelector('b'), gap);
   };
   document.getElementById('coverBack').onclick = renderIntro;
   ['cvIncome', 'cvExisting', 'cvMult'].forEach(function(id) {
@@ -1438,9 +1502,12 @@ function renderPremium() {
     const months = y * 12;
     const i = r / 12;
     const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
-    document.getElementById('pmOut').innerHTML =
-      '<div>' + escapeHTML(t.calcPaid) + '<b>' + money(paid) + '</b>' +
-      '<div class="sub">' + escapeHTML(t.calcValue) + ': ' + money(value) + ' · ' + Math.round(r * 100) + '%</div></div>';
+    const out = document.getElementById('pmOut');
+    out.innerHTML =
+      '<div>' + escapeHTML(t.calcPaid) + '<b>HK$0</b>' +
+      '<div class="sub">' + escapeHTML(t.calcValue) + ': ' + money(value) + ' · ' + Math.round(r * 100) + '%</div>' +
+      premiumChart(m, y, r) + '</div>';
+    animateNumber(out.querySelector('b'), paid);
   };
   document.getElementById('premBack').onclick = renderIntro;
   ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
