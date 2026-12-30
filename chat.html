@@ -257,7 +257,7 @@
   .srcchip.note-chip{background:#FFF6D6;color:#6B4E00;border-radius:6px;padding:1px 6px}
   .transnote{margin-top:8px;font-size:12.5px;color:var(--muted-foreground);border-left:2px solid var(--border);padding-left:9px;line-height:1.45}
   .verdict{margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.45}
-  .verdict.ok{color:var(--jade)} .verdict.warn{color:var(--chop)}
+  .verdict.ok{color:var(--jade)} .verdict.warn{color:var(--chop)} .verdict.partial{color:#8A6A00}
   .calcgrid{margin-top:6px}
   .calcgrid .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .calcgrid label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
@@ -303,10 +303,6 @@
   .snapshot .snote{font-size:12.5px;color:var(--muted-foreground);margin-top:8px;line-height:1.5}
   .followchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .followchips button{border:1.5px solid var(--jade);color:var(--jade);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
-  .premchart{margin-top:14px}
-  .premchart svg{width:100%;height:auto;display:block}
-  .premchart .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted-foreground);margin-top:6px}
-  .premchart .legend i{display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle}
   :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 </style>
 </head>
@@ -470,11 +466,11 @@ const STRINGS = {
     disclaimer: 'Education only, not personal advice.',
     tagline: 'Check before you sign', trustH: 'Check before you sign', badges: ['Your file stays on your phone. Only the text needed to answer is sent.','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.', installHint: 'Add Lumio to your Home Screen for one-tap access — it also works offline for the guide shell.', installBtn: 'Add', installIos: 'Add Lumio to your Home Screen: tap Share, then “Add to Home Screen”.',
     uploadTitle: 'Upload policy PDF or image', askDoc: 'Ask about this document…',
-    piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat. Answers about the document are not saved: the chat shows a \u201cnot saved for privacy\u201d placeholder where the answer was.',
-    policyLoaded: function(name, pages) { return '' + name + ' · ' + pages + ' pages · ask me about your policy'; },
+    piiWarning: 'Before uploading: do not upload ID or passport pages. The file stays on your device, and only the text needed to answer is sent, but that text goes to DeepSeek, an AI company outside Hong Kong, and cannot be deleted afterwards. ID, passport, policy numbers and emails are removed before sending; names, addresses and health details may still be in the text. Removing the policy or starting a new chat clears its text from this device. Answers about the document are not saved: the chat shows a \u201cnot saved for privacy\u201d placeholder.',
+    policyLoaded: function(name, pages) { return '' + name + ' · ' + pages + ' ' + (pages === 1 ? 'page' : 'pages') + ' · ask me about your policy'; },
     greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document as a Policy Snapshot: what it is, guaranteed figures, projected or non-guaranteed figures (labelled as not guaranteed), premiums paid if stated, surrender value if stated, exclusions or conditions, and what to check next. Cite the page for every figure. Never claim surrender value exceeds premiums paid unless both figures are stated and the arithmetic supports it.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.',
     ncTitle: 'Start a new chat?', ncBody: 'Your current conversation and attached policy will be cleared from this device.', ncCancel: 'Cancel', ncGo: 'Start new chat',
-    verdictThree: 'Three checks completed. Company not checked. Lumio has not independently verified this agent \u2014 confirm with the insurer using its official contacts.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    verdictThree: 'Company not checked yet. The three register checks are complete; add the company to check the fourth. Lumio has not independently verified this agent \u2014 confirm with the insurer using its official contacts.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
     scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
@@ -485,19 +481,12 @@ const STRINGS = {
     calcH: 'Calculators', calcNote: 'Illustrative only, using the assumptions you chose. Charges, fees, tax, inflation and policy terms are excluded, and returns are not guaranteed. Plain arithmetic with the formula shown — not advice, not a recommendation, not a quote.',
     calcCover: 'Cover check', calcCoverSub: 'Income multiple, minus what you already have',
     calcIncome: 'Annual income (HK$)', calcExisting: 'Existing life cover (HK$)', calcMultiple: 'Income multiple',
+    calcMultiplePick: 'Choose a multiple', calcMultipleHint: 'Pick a multiple to see the arithmetic. Nothing is preselected.',
     calcGap: 'Arithmetic result (not a recommendation)', calcNoGap: 'Your existing cover already exceeds this illustration.',
-    calcPremium: 'Premium illustration', calcPremiumSub: 'What you pay, against an assumed return',
-    calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
-    calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
     calcCoverHow: 'How this works',
-    calcCoverHow1: 'The multiple is a rule of thumb, not a measured need. It is roughly how many years of your income the cover would replace. 10\u00d7 is the usual starting point for someone with a mortgage and children at home; 5\u00d7 suits fewer dependants; 15\u00d7 suits a large mortgage or several dependants. An insurer or adviser will use their own version of the same idea.',
+    calcCoverHow1: 'The multiple is a rule of thumb, not a measured need. It is roughly how many years of your income the cover would replace. Which multiple fits depends on your mortgage, dependants, savings and what you want the cover to do, and that is your call, not ours. An insurer or adviser will use their own version of the same idea.',
     calcCoverHow2: 'The result is your income \u00d7 the multiple, minus the life cover you already hold (employer group life, mortgage cover, existing policies). It does not add debts, school fees or funeral costs, so add those yourself if they matter. A number here is a starting point for a conversation, not a target to buy.',
     calcCoverYears: 'That target is about {n} years of your income; your existing cover is about {m} years.',
-    calcPremiumWhat: 'What this models',
-    calcPremiumWhat1: 'A regular-premium savings or whole-life plan of the kind sold in Hong Kong: a fixed monthly premium for a fixed number of years, invested by the insurer, with a surrender value you can take at the end. Real plans differ in charges, in how much of the value is guaranteed, and in what you get back if you stop early.',
-    calcPremiumWhat2: 'What you get back is the total you paid plus whatever growth the plan earns. Here the growth is assumed at the rate you picked, so treat the end value as a sketch: charges and fees usually take a bite, and most plans return less than you paid if you surrender in the first few years.',
-    calcBreakEven: 'Break-even at this assumed return: about year {n}.',
-    calcCompare: 'Looking at a real product, compare the guaranteed value against the projected value, the break-even year, the surrender charges in the early years, and the insurer\u2019s record on dividends or bonuses.',
     copy: 'Copy details', copied: 'Copied',
     verdictAll: 'Your four checks appear to match. Lumio has not independently verified this agent. Confirm with the insurer using its official contacts.',
     verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
@@ -517,13 +506,13 @@ const STRINGS = {
     newChat: '新對話', placeholder: '查詢香港保險…',
     intro: '查詢香港保險事宜。我會根據公開資料，講解投保前要留意甚麼。你亦可上載保單 PDF（+）並就內容提問——檔案只會留在你的裝置，只有相關頁面的文字會傳送以作答。本服務只作教育用途，並非保險建議。',
     disclaimer: '只作教育用途，並非個人化建議。',
-    tagline: '簽字前，先查一查', trustH: '簽字前，先查一查', badges: ['你的檔案只留在你的手機。只有作答所需的文字會傳送。','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '將 Lumio 加到主畫面，一撳即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '將 Lumio 加到主畫面：撳「分享」，再選「加入主畫面」。',
-    uploadTitle: '上載保單 PDF 或圖片', askDoc: '就呢份文件提問…',
-    piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。文件的答覆不會儲存：對話中會以「為保障私隱未儲存」的佔位提示代替答案。',
+    tagline: '簽字前，先查一查', trustH: '簽字前，先查一查', badges: ['你的檔案只留在你的手機。只有作答所需的文字會傳送。','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '將 Lumio 加到主畫面，一點即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '將 Lumio 加到主畫面：點按「分享」，再選「加入主畫面」。',
+    uploadTitle: '上載保單 PDF 或圖片', askDoc: '就這份文件提問…',
+    piiWarning: '上載前請注意：請勿上載身份證或護照頁面。檔案只留在你的裝置，只有作答所需的文字會傳送，但該文字會傳送至香港境外的 AI 公司 DeepSeek，傳送後無法刪除。傳送前會移除身份證號碼、護照號碼、保單號碼及電郵；姓名、地址及健康資料可能仍包含在文字內。移除保單或開始新對話，會從此裝置清除相關文字。文件的答覆不會儲存：對話中會以「為保障私隱未儲存」的提示代替答案。',
     policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
-    greet: '¡Hola! 我係 Señor Pico 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 + 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。',
+    greet: '¡Hola! 我是 Señor Pico，香港保險的任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或點按 + 上載保單 PDF 或相片，我會用淺白語言講解。', whoami: '我是 Señor Pico，Lumio 內的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 很高興幫到你。還有其他保障問題嗎？', bye: '¡Hasta luego! 隨時回來找我，保單記得收好。', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。',
     ncTitle: '開始新對話？', ncBody: '目前的對話和已附加的保單會從此裝置清除。', ncCancel: '取消', ncGo: '開始新對話',
-    verdictThree: '已完成三項查核，公司未查核。Lumio 並未獨立核實此代理人——請用保險公司官方聯絡資料再確認。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    verdictThree: '公司尚未查核。三項登記冊查核已完成；加入公司可查核第四項。Lumio 並未獨立核實此代理人——請用保險公司官方聯絡資料再確認。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
     scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
@@ -534,19 +523,12 @@ const STRINGS = {
     calcH: '計算工具', calcNote: '只作示意，採用你選擇的假設。不包括收費、費用、稅項、通脹及保單條款，回報並非保證。只顯示算式，並非建議，亦非報價。',
     calcCover: '保障需要試算', calcCoverSub: '收入倍數，減去你已有的保障',
     calcIncome: '年薪（港幣）', calcExisting: '現有人壽保障（港幣）', calcMultiple: '收入倍數',
+    calcMultiplePick: '請選擇倍數', calcMultipleHint: '請選擇倍數以顯示算式。系統不會預設任何數值。',
     calcGap: '算術結果（並非建議）', calcNoGap: '你現有的保障已高於此示意金額。',
-    calcPremium: '保費示意', calcPremiumSub: '你付的錢，對比假設回報',
-    calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
-    calcPaid: '總供款', calcValue: '期末示意價值',
     calcCoverHow: '這個數字怎樣來',
-    calcCoverHow1: '倍數是經驗法則，不是量度出來的實際需要。它大約代表保障相當於你幾多年的收入。有按揭、有小朋友在家，10 倍是常見起點；供養人數較少，5 倍已夠；按揭較大或供養多人，可用 15 倍。保險公司或中介會用他們自己的一套。',
+    calcCoverHow1: '倍數是經驗法則，不是量度出來的實際需要。它大約代表保障相當於你多少年的收入。哪個倍數合適，取決於你的按揭、供養人數、儲蓄，以及你希望保障做到甚麼，這由你決定。保險公司或中介會用他們自己的一套。',
     calcCoverHow2: '結果是你的收入 × 倍數，減去你已持有的壽險保障（公司團體壽險、按揭保險、現有保單）。未計債務、學費或殮葬費，如對你有關請自行加上。這裡的數字是討論的起點，不是要你買到的目標。',
     calcCoverYears: '這個目標約等於你 {n} 年的收入；你現有的保障約等於 {m} 年。',
-    calcPremiumWhat: '這個試算代表甚麼',
-    calcPremiumWhat1: '代表香港常見的定期供款儲蓄或終身壽險：每月供固定保費、供固定年數，由保險公司投資，期滿有可提取的現金價值。真實計劃的收費、保證與非保證比例、提早退保可得金額都不同。',
-    calcPremiumWhat2: '你會得到的是你付出的總額，加上計劃賺到的增長。這裡的增長是你選的假設利率，所以期末價值只是草圖：收費通常會扣一部分，而大多數計劃在最初幾年退保，可取回的會少於已付。',
-    calcBreakEven: '在此假設回報下，約第 {n} 年回本。',
-    calcCompare: '看真實產品時，請比較保證價值與預期價值、回本期、最初幾年的退保收費，以及保險公司過往的紅利或獎賞紀錄。',
     copy: '複製資料', copied: '已複製',
     verdictAll: '你的四項查核似乎吻合。Lumio 並未獨立核實這位代理。請用保險公司的官方聯絡方式確認。',
     verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
@@ -568,7 +550,7 @@ const STRINGS = {
     disclaimer: '只作教育用途，并非个人化建议。',
     tagline: '签字前，先查一查', trustH: '签字前，先查一查', badges: ['你的文件只留在你的手机。只有作答所需的文字会传送。','EN · 繁體 · 简体'], thanks: '谢谢你的意见。', installHint: '将 Lumio 添加到主屏幕，一点即开，离线也可打开指南界面。', installBtn: '添加', installIos: '将 Lumio 添加到主屏幕：点“分享”，再选“添加到主屏幕”。',
     uploadTitle: '上传保单 PDF 或图片', askDoc: '就这份文件提问…',
-    piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。文件的答复不会储存：对话中会以「为保障隐私未储存」的占位提示代替答案。',
+    piiWarning: '上传前请注意：请勿上传身份证或护照页面。文件只留在您的设备，只有作答所需的文字会传送，但该文字会传送至香港境外的 AI 公司 DeepSeek，传送后无法删除。传送前会移除身份证号码、护照号码、保单号码及电子邮件；姓名、地址及健康资料可能仍包含在文字内。移除保单或开始新对话，会从此设备清除相关文字。文件的答复不会储存：对话中会以「为保障隐私未储存」的提示代替答案。',
     policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
     greet: '¡Hola! 我是 Señor Pico 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 + 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。',
     ncTitle: '开始新对话？', ncBody: '当前的对话和已附加的保单会从此设备清除。', ncCancel: '取消', ncGo: '开始新对话',
@@ -583,19 +565,12 @@ const STRINGS = {
     calcH: '计算工具', calcNote: '仅作示意，采用你选择的假设。不包括收费、费用、税项、通胀及保单条款，回报并非保证。只显示算式，并非建议，也非报价。',
     calcCover: '保障需要试算', calcCoverSub: '收入倍数，减去你已有的保障',
     calcIncome: '年薪（港币）', calcExisting: '现有人寿保障（港币）', calcMultiple: '收入倍数',
+    calcMultiplePick: '请选择倍数', calcMultipleHint: '请选择倍数以显示算式。系统不会预设任何数值。',
     calcGap: '算术结果（并非建议）', calcNoGap: '你现有的保障已高于此示意金额。',
-    calcPremium: '保费示意', calcPremiumSub: '你付的钱，对比假设回报',
-    calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
-    calcPaid: '总供款', calcValue: '期末示意价值',
     calcCoverHow: '这个数字怎样来',
-    calcCoverHow1: '倍数是经验法则，不是量度出来的实际需要。它大约代表保障相当于你多少年的收入。有按揭、有孩子在家，10 倍是常见起点；供养人数较少，5 倍已够；按揭较大或供养多人，可用 15 倍。保险公司或中介会用他们自己的一套。',
+    calcCoverHow1: '倍数是经验法则，不是量度出来的实际需要。它大约代表保障相当于你多少年的收入。哪个倍数合适，取决于你的按揭、供养人数、储蓄，以及你希望保障做到什么，这由您决定。保险公司或中介会用他们自己的一套。',
     calcCoverHow2: '结果是你的收入 × 倍数，减去你已持有的人寿保障（公司团体寿险、按揭保险、现有保单）。未计债务、学费或殓葬费，如对你有关请自行加上。这里的数字是讨论的起点，不是要你买到的目标。',
     calcCoverYears: '这个目标约等于你 {n} 年的收入；你现有的保障约等于 {m} 年。',
-    calcPremiumWhat: '这个试算代表什么',
-    calcPremiumWhat1: '代表香港常见的定期供款储蓄或终身寿险：每月供固定保费、供固定年数，由保险公司投资，期满有可提取的现金价值。真实计划的收费、保证与非保证比例、提早退保可得金额都不同。',
-    calcPremiumWhat2: '你会得到的是你付出的总额，加上计划赚到的增长。这里的增长是你选的假设利率，所以期末价值只是草图：收费通常会扣一部分，而大多数计划在最初几年退保，可取回的会少于已付。',
-    calcBreakEven: '在此假设回报下，约第 {n} 年回本。',
-    calcCompare: '看真实产品时，请比较保证价值与预期价值、回本期、最初几年的退保收费，以及保险公司过往的红利或奖赏纪录。',
     copy: '复制资料', copied: '已复制',
     verdictAll: '你的四项查核似乎吻合。Lumio 并未独立核实这位代理。请用保险公司的官方联系方式确认。',
     verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
@@ -1217,7 +1192,7 @@ async function ask(q) {
     return /US\$|USD|人民幣|人民币|RMB|CNY|¥/.test(String(c.text || ''));
   }));
   const fxRelevant = asksFx || policyForeign;
-  if (fxRelevant && !document.getElementById('fxAmt')) fx = fxHTML();
+  if (fxRelevant && !document.getElementById('fxBox')) fx = fxHTML(hkdAmounts(plain));
   const trans = (currentLang !== 'en' && window.LumioLang)
     ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
   const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
@@ -1236,24 +1211,37 @@ function bindChips() {
 
 /* ===== FX mini-tool (free no-key API: Frankfurter / ECB rates) ===== */
 const FX_LABELS = {
-  en:{t:'Premium in your currency',hkd:'HK$',note:'Indicative ECB rate via Frankfurter — your bank/insurer rate will differ.'},
-  tc:{t:'保費換算',hkd:'港幣',note:'歐洲央行參考匯率（Frankfurter）— 銀行／保險公司匯率會有差異。'},
-  sc:{t:'保费换算',hkd:'港币',note:'欧洲央行参考汇率（Frankfurter）— 银行／保险公司汇率会有差异。'}
+  en:{t:'In your currency',other:'another amount',note:'Indicative ECB rate via Frankfurter — your bank/insurer rate will differ.'},
+  tc:{t:'換算為你的貨幣',other:'其他金額',note:'歐洲央行參考匯率（Frankfurter）— 銀行／保險公司匯率會有差異。'},
+  sc:{t:'换算为您的货币',other:'其他金额',note:'欧洲央行参考汇率（Frankfurter）— 银行／保险公司汇率会有差异。'}
 };
 let fxRates = null;
-function fxHTML(){
+let fxAmounts = [];
+/* The figures the answer is actually talking about, so a request for another
+   currency converts those and not an unrelated placeholder amount. */
+function hkdAmounts(text){
+  const out=[];const re=/HK\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)/g;let m;
+  while((m=re.exec(String(text||'')))){const v=parseFloat(m[1].replace(/,/g,''));if(v>0&&out.indexOf(v)<0)out.push(v);}
+  return out.slice(0,4);
+}
+function fxNum(n){return n.toLocaleString(undefined,{maximumFractionDigits:0});}
+function fxConv(v){return '≈ US$'+fxNum(v*fxRates.USD)+' · ¥'+fxNum(v*fxRates.CNY);}
+function fxHTML(amounts){
   const L = FX_LABELS[currentLang]||FX_LABELS.en;
-  return '<div class="fxbox"><label for="fxAmt">' + L.t + '</label>' +
-    '<div class="fxrow"><span>' + L.hkd + '</span><input id="fxAmt" type="number" inputmode="decimal" value="10000" min="0">' +
-    '<span class="fxout" id="fxOut">…</span></div><div class="fxnote" id="fxNote">' + L.note + '</div></div>';
+  fxAmounts = amounts || [];
+  const rows = fxAmounts.map(function(v,i){
+    return '<div class="fxrow"><span>HK$'+fxNum(v)+'</span><span class="fxout" id="fxFig'+i+'">…</span></div>';
+  }).join('');
+  return '<div class="fxbox" id="fxBox"><label>' + L.t + '</label>' + rows +
+    '<div class="fxrow"><span>HK$</span><input id="fxAmt" type="number" inputmode="decimal" placeholder="'+L.other+'" min="0">' +
+    '<span class="fxout" id="fxOut"></span></div><div class="fxnote" id="fxNote">' + L.note + '</div></div>';
 }
 function fxRender(){
-  const out=document.getElementById('fxOut'), amt=document.getElementById('fxAmt');
-  if(!out||!amt) return;
-  if(!fxRates){ out.textContent='—'; return; }
-  const v=parseFloat(amt.value)||0;
-  const fmt=function(n){return n.toLocaleString(undefined,{maximumFractionDigits:0});};
-  out.textContent='≈ ¥' + fmt(v*fxRates.CNY) + ' · US$' + fmt(v*fxRates.USD);
+  if(!fxRates) return;
+  fxAmounts.forEach(function(v,i){var el=document.getElementById('fxFig'+i);if(el)el.textContent=fxConv(v);});
+  const out=document.getElementById('fxOut'),amt=document.getElementById('fxAmt');
+  const v=amt?parseFloat(amt.value):0;
+  if(out) out.textContent = v>0 ? fxConv(v) : '';
   const note=document.getElementById('fxNote');
   if(note && fxRates.date) note.textContent=(FX_LABELS[currentLang]||FX_LABELS.en).note+' ('+fxRates.date+')';
 }
@@ -1284,7 +1272,7 @@ const HOME = {
     sellerH:'Check an insurance agent', sellerIntro:'Takes about two minutes. Ask them for these.',
     name:'Full name', namePh:'As on their name card',
     licence:'Licence number', licencePh:'Insurance Authority number',
-    company:'Company (optional)', companyPh:'Insurer, agency or broker',
+    company:'Company (optional)', companyPh:'Insurer, agency or broker', addCompany:'Add the company',
     warn:'<b>Stop and check if they</b> offer a rebate or gift, ask you to sign on the mainland, or ask you to pay a personal account.',
     start:'Start the check',
     resultH:'Now check the official register',
@@ -1299,17 +1287,17 @@ const HOME = {
     honest:'Lumio helps you check. It does not claim to have verified anyone.',
     checkH:'What would you like to understand?', askH:'Ask anything', askSub2:'Tap a starter, or type your own below. Señor Pico answers in plain words.' },
   tc: { pico:'問 Señor Pico', h1:'簽字前，<span class="hl">先查一查</span>',
-    lede:'用淺白語言講清香港保險。你買唔買，我哋都唔賺錢。',
+    lede:'用淺白語言講清香港保險。你買或不買，我們都不會賺取佣金。',
     seller:'查保險代理', sellerSub:'核對牌照是否與官方登記冊吻合',
     policy:'了解我的保單', policySub:'上載 PDF 或相片',
     ask:'隨便問', askSub:'醫療、儲蓄、理賠等',
-    also:'快速工具', quick:'快速工具', clinic:'搵診所或醫院',
+    also:'快速工具', quick:'快速工具', clinic:'尋找診所或醫院',
     surrenderQ:'提早取消可以取回多少？',
     back:'返回',
     sellerH:'查保險代理', sellerIntro:'大約兩分鐘。向對方索取以下資料。',
     name:'全名', namePh:'與名片相同',
     licence:'牌照號碼', licencePh:'保險業監管局牌照號碼',
-    company:'公司（可選）', companyPh:'保險公司、代理或經紀',
+    company:'公司（可選）', companyPh:'保險公司、代理或經紀', addCompany:'加入公司',
     warn:'<b>如對方</b>提供回佣或禮品、要求你在內地簽單，或要求付款到個人帳戶，<b>請停一停，先查核</b>。',
     start:'開始查核',
     resultH:'現在查官方登記冊',
@@ -1320,9 +1308,9 @@ const HOME = {
     shotNote:'登記冊截圖：與保單相片一樣在你的裝置上讀取；只有作答所需的文字會傳送。不要上載身份證或護照頁面。',
     openReg:'打開官方登記冊',
     mismatch:'<b>有不吻合？先不要付款。</b>用公司官方網站的聯絡資料，直接向公司查詢。',
-    uploadShot:'上載截圖，一齊睇',
+    uploadShot:'上載截圖，一起查看',
     honest:'Lumio 幫你查核，並不聲稱已核實任何人。',
-    checkH:'你想了解啲乜？', askH:'提個問題', askSub2:'撳一個起點，或在下方輸入你自己的問題。Señor Pico 用淺白語言作答。' },
+    checkH:'你想了解甚麼？', askH:'提個問題', askSub2:'點按一個起點，或在下方輸入你自己的問題。Señor Pico 用淺白語言作答。' },
   sc: { pico:'问 Señor Pico', h1:'签字前，<span class="hl">先查一查</span>',
     lede:'用简单的话讲清香港保险。您买不买，我们都不赚钱。',
     seller:'查保险代理', sellerSub:'核对牌照是否与官方登记册吻合',
@@ -1334,7 +1322,7 @@ const HOME = {
     sellerH:'查保险代理', sellerIntro:'大约两分钟。向对方索取以下资料。',
     name:'全名', namePh:'与名片相同',
     licence:'牌照号码', licencePh:'保险业监管局牌照号码',
-    company:'公司（可选）', companyPh:'保险公司、代理或经纪',
+    company:'公司（可选）', companyPh:'保险公司、代理或经纪', addCompany:'添加公司',
     warn:'<b>如对方</b>提供返佣或礼品、要求您在内地签单，或要求付款到个人账户，<b>请停一停，先查核</b>。',
     start:'开始查核',
     resultH:'现在查官方登记册',
@@ -1383,13 +1371,12 @@ function renderIntro() {
     '<div class="pico-line">' + escapeHTML(h.pico) + '</div>' +
     '<h1 style="font-size:26px">' + escapeHTML(h.checkH || h.askH) + '</h1>' +
     '<div class="choices">' +
-      '<button type="button" class="choice primary" id="choicePolicy"><span><b>' + escapeHTML(h.policy) + '</b><span>' + escapeHTML(h.policySub) + '</span></span><span class="arrow">→</span></button>' +
-      '<button type="button" class="choice" id="choiceSeller"><span><b>' + escapeHTML(h.seller) + '</b><span>' + escapeHTML(h.sellerSub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice primary" id="choiceSeller"><span><b>' + escapeHTML(h.seller) + '</b><span>' + escapeHTML(h.sellerSub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice" id="choicePolicy"><span><b>' + escapeHTML(h.policy) + '</b><span>' + escapeHTML(h.policySub) + '</span></span><span class="arrow">→</span></button>' +
       '<button type="button" class="choice" id="choiceAsk"><span><b>' + escapeHTML(h.ask) + '</b><span>' + escapeHTML(h.askSub) + '</span></span><span class="arrow">→</span></button>' +
     '</div>' +
     '<div class="also"><h2>' + escapeHTML(h.quick || h.also) + '</h2>' +
       '<button type="button" class="link" id="alsoCover">' + escapeHTML(T().calcCover) + ' →</button>' +
-      '<button type="button" class="link" id="alsoPremium">' + escapeHTML(T().calcPremium) + ' →</button>' +
       '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
     '</div>' +
     (prev ? '<div style="margin-top:14px"><button type="button" class="link" id="prevChat" style="background:none;border:0;font:inherit;cursor:pointer;color:var(--muted-foreground);font-size:13.5px;padding:6px 2px;text-decoration:underline">' +
@@ -1402,7 +1389,6 @@ function renderIntro() {
   document.getElementById('choicePolicy').onclick = renderPolicy;
   document.getElementById('choiceAsk').onclick = renderAsk;
   document.getElementById('alsoCover').onclick = renderCover;
-  document.getElementById('alsoPremium').onclick = renderPremium;
 }
 function renderPolicy() {
   setComposer(false);
@@ -1481,6 +1467,7 @@ function renderSellerResult(name, licence, company) {
       (company ? '<label><input type="checkbox"><span>' + escapeHTML(h.tickCo) + '</span></label>' : '') +
     '</div>' +
     '<div class="verdict" id="sellerVerdict" role="status" aria-live="polite"></div>' +
+    (!company ? '<button type="button" class="ghostbtn" id="addCompany">' + escapeHTML(h.addCompany) + '</button>' : '') +
     '<p class="mismatch">' + h.mismatch + '</p>' +
     '<button type="button" class="ghostbtn" id="copySeller">' + escapeHTML(T().copy) + '</button>' +
     '<button type="button" class="ghostbtn" id="uploadShot">' + escapeHTML(h.uploadShot) + '</button>' +
@@ -1494,6 +1481,8 @@ function renderSellerResult(name, licence, company) {
   document.getElementById('resultPolicy').onclick = renderPolicy;
   document.getElementById('resultAsk').onclick = renderAsk;
   document.getElementById('uploadShot').onclick = function() { document.getElementById('uploadBtn').click(); };
+  const ac = document.getElementById('addCompany');
+  if (ac) ac.onclick = renderSeller;
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.ticklist input'));
   const updateVerdict = function() {
     const n = boxes.filter(function(b) { return b.checked; }).length;
@@ -1501,7 +1490,7 @@ function renderSellerResult(name, licence, company) {
     const el = document.getElementById('sellerVerdict');
     const all = n === total;
     el.textContent = !all ? T().verdictSome : (total === 4 ? T().verdictAll : T().verdictThree);
-    el.className = 'verdict ' + (all ? 'ok' : 'warn');
+    el.className = 'verdict ' + (!all ? 'warn' : (total === 4 ? 'ok' : 'partial'));
   };
   boxes.forEach(function(b) { b.addEventListener('change', updateVerdict); });
   const copyBtn = document.getElementById('copySeller');
@@ -1516,9 +1505,9 @@ function renderAsk() {
   window.__lumioView = 'ask'; setComposer(true); queueTop();
   const h = H();
   const GROUPS = {
-    en: [['Everyday cover', [0,1,2]], ['Life, savings & risk', [3,4,5,7]], ['Claims & checks', [6,8]]],
-    tc: [['日常保障', [0,1,2]], ['人壽、儲蓄與風險', [3,4,5,7]], ['索償與查核', [6,8]]],
-    sc: [['日常保障', [0,1,2]], ['人寿、储蓄与风险', [3,4,5,7]], ['理赔与查核', [6,8]]]
+    en: [['Everyday cover', [0,1,3]], ['Claims & checks', [5,8]]],
+    tc: [['日常保障', [0,1,3]], ['索償與查核', [5,8]]],
+    sc: [['日常保障', [0,1,3]], ['理赔与查核', [5,8]]]
   };
   const chipBtn = function(c) {
     return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
@@ -1551,53 +1540,6 @@ function animateNumber(el, to, prefix) {
   requestAnimationFrame(step);
 }
 
-function premiumChart(monthly, years, rate) {
-  const W = 320, H = 118, P = 6, PL = 52, PB = 18;
-  const pts = [];
-  const paidPts = [];
-  const months = Math.max(1, Math.round(years * 12));
-  const i = rate / 12;
-  let max = 0;
-  const step = Math.max(1, Math.round(months / 24));
-  for (let m = 0; m <= months; m += step) {
-    const paid = monthly * m;
-    const val = i > 0 ? monthly * ((Math.pow(1 + i, m) - 1) / i) : paid;
-    pts.push([m, val]); paidPts.push([m, paid]);
-    max = Math.max(max, val, paid);
-  }
-  if (pts[pts.length - 1][0] !== months) { // always end exactly at the final month
-    const paid = monthly * months;
-    const val = i > 0 ? monthly * ((Math.pow(1 + i, months) - 1) / i) : paid;
-    pts.push([months, val]); paidPts.push([months, paid]);
-    max = Math.max(max, val, paid);
-  }
-  if (!max) max = 1;
-  const x = function (m) { return PL + (W - PL - P) * (m / months); };
-  const y = function (v) { return H - PB - (H - PB - P) * (v / max); };
-  const path = function (arr) { return arr.map(function (p, idx) { return (idx ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); };
-  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - PB) + ' L' + x(0).toFixed(1) + ' ' + (H - PB) + ' Z';
-  const fmtK = function(v) { return v >= 1000000 ? 'HK$' + (v/1000000).toFixed(1).replace(/\.0$/,'') + 'm' : 'HK$' + Math.round(v/1000) + 'k'; };
-  const axes = [0, max/2, max].map(function(v) {
-      return '<line x1="' + PL + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-P) + '" y2="' + y(v).toFixed(1) + '" stroke="#D3E0DB" stroke-width="1"/>' +
-        '<text x="' + (PL-5) + '" y="' + (y(v)+3).toFixed(1) + '" font-size="9" fill="#4A5A56" text-anchor="end">' + fmtK(v) + '</text>';
-    }).join('') +
-    '<text x="' + x(0) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56">Year 0</text>' +
-    '<text x="' + x(months/2) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="middle">Year ' + Math.round(years/2) + '</text>' +
-    '<text x="' + x(months) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="end">Year ' + years + '</text>';
-  if (!i) { // 0%: illustrative value equals total paid — a single straight line, no shaded "growth"
-    return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="At 0 percent, illustrative value equals total paid">' +
-      axes + '<path d="' + path(paidPts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
-      '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcPaid) + ' = ' + escapeHTML(T().calcValue) + ' (0%)</span></div></div>';
-  }
-  return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total paid against illustrative value over time">' +
-    '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4D45" stop-opacity=".22"/><stop offset="1" stop-color="#0E4D45" stop-opacity="0"/></linearGradient></defs>' +
-    axes + '<path d="' + area + '" fill="url(#pg)"/>' +
-    '<path d="' + path(paidPts) + '" fill="none" stroke="#8FA8A0" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-    '<path d="' + path(pts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
-    '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcValue) + '</span>' +
-    '<span><i style="background:#8FA8A0"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
-}
-
 function renderCover() {
   setComposer(false);
   window.__lumioView = 'cover'; queueTop();
@@ -1611,7 +1553,7 @@ function renderCover() {
       '<label for="cvExisting">' + escapeHTML(t.calcExisting) + '</label>' +
       '<input id="cvExisting" type="number" inputmode="numeric" min="0" step="1000" value="0">' +
       '<label for="cvMult">' + escapeHTML(t.calcMultiple) + '</label>' +
-      '<select id="cvMult"><option value="5">5×</option><option value="10" selected>10×</option><option value="15">15×</option></select>' +
+      '<select id="cvMult"><option value="" selected>' + escapeHTML(t.calcMultiplePick) + '</option><option value="5">5×</option><option value="10">10×</option><option value="15">15×</option></select>' +
     '</div>' +
     '<div class="calcresult" id="cvOut" role="status" aria-live="polite"></div>' +
     '<div class="explain"><h2>' + escapeHTML(t.calcCoverHow) + '</h2>' +
@@ -1623,10 +1565,11 @@ function renderCover() {
   const calc = function() {
     const income = Math.max(0, Number(document.getElementById('cvIncome').value) || 0);
     const existing = Math.max(0, Number(document.getElementById('cvExisting').value) || 0);
-    const mult = Number(document.getElementById('cvMult').value) || 10;
+    const mult = Number(document.getElementById('cvMult').value) || 0;
+    const out = document.getElementById('cvOut');
+    if (!mult) { out.innerHTML = '<div class="sub">' + escapeHTML(t.calcMultipleHint) + '</div>'; return; }
     const target = income * mult;
     const gap = target - existing;
-    const out = document.getElementById('cvOut');
     out.innerHTML = gap > 0
       ? '<div>' + escapeHTML(t.calcGap) + '<b>' + money(gap) + '</b>' +
          '<div class="sub">' + money(income) + ' × ' + mult + ' = ' + money(target) + ' − ' + money(existing) + ' existing = ' + money(gap) + '</div>' +
@@ -1636,64 +1579,6 @@ function renderCover() {
   };
   document.getElementById('coverBack').onclick = goBackTo;
   ['cvIncome', 'cvExisting', 'cvMult'].forEach(function(id) {
-    document.getElementById(id).addEventListener('input', calc);
-    document.getElementById(id).addEventListener('change', calc);
-  });
-  calc();
-}
-
-function breakEvenText(m, r) {
-  var t = T();
-  if (!(m > 0) || !(r > 0)) return t.calcBreakEven.replace('{n}', '\u2014');
-  for (var yr = 1; yr <= 40; yr++) {
-    var i = r / 12, n = yr * 12;
-    var v = m * ((Math.pow(1 + i, n) - 1) / i);
-    if (v >= m * n) return t.calcBreakEven.replace('{n}', String(yr));
-  }
-  return t.calcBreakEven.replace('{n}', '40+');
-}
-function renderPremium() {
-  setComposer(false);
-  window.__lumioView = 'premium'; queueTop();
-  const t = T();
-  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
-    '<button type="button" class="back" id="premBack">← ' + escapeHTML(H().back) + '</button>' +
-    '<h1>' + escapeHTML(t.calcPremium) + '</h1><p class="sub">' + escapeHTML(t.calcPremiumSub) + '</p>' +
-    '<div class="calcgrid">' +
-      '<div class="row2">' +
-        '<div><label for="pmMonthly">' + escapeHTML(t.calcMonthly) + '</label>' +
-        '<input id="pmMonthly" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>' +
-        '<div><label for="pmYears">' + escapeHTML(t.calcYears) + '</label>' +
-        '<input id="pmYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="10"></div>' +
-      '</div>' +
-      '<label for="pmRate">' + escapeHTML(t.calcRate) + '</label>' +
-      '<select id="pmRate"><option value="0">0%</option><option value="0.02">2%</option><option value="0.04" selected>4%</option><option value="0.06">6%</option></select>' +
-    '</div>' +
-    '<div class="calcresult" id="pmOut" role="status" aria-live="polite"></div>' +
-    '<div class="explain"><h2>' + escapeHTML(t.calcPremiumWhat) + '</h2>' +
-      '<p>' + escapeHTML(t.calcPremiumWhat1) + '</p>' +
-      '<p>' + escapeHTML(t.calcPremiumWhat2) + '</p>' +
-      '<p>' + escapeHTML(t.calcCompare) + '</p></div>' +
-    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
-    '</div></div>';
-  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
-  const calc = function() {
-    const m = Math.max(0, Number(document.getElementById('pmMonthly').value) || 0);
-    const y = Math.min(40, Math.max(1, Number(document.getElementById('pmYears').value) || 1));
-    const r = Number(document.getElementById('pmRate').value) || 0;
-    const paid = m * 12 * y;
-    const months = y * 12;
-    const i = r / 12;
-    const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
-    const out = document.getElementById('pmOut');
-    out.innerHTML =
-      '<div>' + escapeHTML(t.calcPaid) + '<b>' + money(paid) + '</b>' +
-       '<div class="sub">' + money(m) + ' × 12 × ' + y + ' years = ' + money(paid) + ' paid. If it grew ' + Math.round(r*100) + '% a year, compounded monthly: ' + money(value) + '. Growth is assumed, not promised.</div>' +
-       '<div class="sub">' + escapeHTML(breakEvenText(m, r)) + '</div>' +
-      premiumChart(m, y, r) + '</div>';
-  };
-  document.getElementById('premBack').onclick = goBackTo;
-  ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', calc);
     document.getElementById(id).addEventListener('change', calc);
   });
@@ -1723,7 +1608,6 @@ function applyLang(lang) {
     const v = window.__lumioView;
     if (v === 'seller') renderSeller(); else if (v === 'policy') renderPolicy();
     else if (v === 'ask') renderAsk(); else if (v === 'cover') renderCover();
-    else if (v === 'premium') renderPremium();
   }
 }
 document.querySelectorAll('.langbar button').forEach(function(b) {
@@ -1948,7 +1832,6 @@ async function sendAttachment(att, rawQuestion) {
   if (params.get('intent') === 'ask') renderAsk();
   if (params.get('intent') === 'policy') renderPolicy();
   if (params.get('intent') === 'cover') renderCover();
-  if (params.get('intent') === 'premium') renderPremium();
   if (params.get('intent') === 'surrender') {
     renderAsk();
     // Ask the surrender question for them, but only after the submit handler is

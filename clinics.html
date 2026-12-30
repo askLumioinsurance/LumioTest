@@ -31,7 +31,7 @@ main{display:flex;height:calc(100dvh - 128px);min-height:480px}
 .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#0E4D45;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}.pin.h{background:#0E4D45}.count{padding:2px 4px 10px;font-size:13px;color:#7a6470}
 footer{padding:12px 16px;font-size:12.5px;color:#7a6470;line-height:1.6;background:#fff;border-top:1px solid #ecdfe7}
 footer a{color:#0E4D45}
-@media(max-width:760px){.tag{display:none}main{flex-direction:column;height:auto}#map{order:1;height:40dvh;min-height:260px;flex:none;margin:0 12px 12px;border-radius:14px}#list{order:2;max-width:none;overflow:visible}}
+@media(max-width:760px){.tag{display:none}main{flex-direction:column;height:auto}#map{order:1;height:210px;min-height:210px;flex:none;margin:0 12px 12px;border-radius:14px}#list{order:2;max-width:none;overflow:visible}}
 
   /* Design polish: taste + micro-interactions (Instagram design repos roundup) */
   *{-webkit-tap-highlight-color:transparent}
@@ -58,6 +58,7 @@ header{background:#fff;color:#17211F;border-bottom:1px solid #D3E0DB}
 .tag{color:#4A5A56;opacity:1}
 .lang{background:none}.lang button{color:#4A5A56;border-radius:0;border-bottom:2px solid transparent}
 .lang button.on{background:none;color:#0E4D45;border-bottom-color:#0E4D45;font-weight:800}
+.navback{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border:1.5px solid rgba(14,77,69,.28);border-radius:999px;background:#fff;color:#0E4D45;font-size:17px;line-height:1;text-decoration:none}
 .bar{border-bottom:1px solid #D3E0DB}.bar input,.bar select{border:1.5px solid #D3E0DB;border-radius:12px}
 .honestnote{margin:10px 12px 0;background:#EAF3F0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:#17211F}
 .card{border:1.5px solid #D3E0DB;border-radius:16px}
@@ -105,7 +106,7 @@ body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK"
 .leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto}
 #map{background:#EAF3F0}
 </style></head><body>
-<header><a href="./" id="backHome" style="color:#0E4D45;font-weight:700;text-decoration:none;font-size:14px">← Back</a><a class="logo" href="./" style="text-decoration:none">Lumio</a><div class="tag" id="tag"></div>
+<header><a href="./" id="backHome" class="navback" aria-label="Back">←</a><a class="logo" href="./" style="text-decoration:none">Lumio</a><div class="tag" id="tag"></div>
 <div class="lang"><button data-l="en" class="on">EN</button><button data-l="tc">繁體</button><button data-l="sc">简体</button></div></header>
 <div class="bar">
 <input id="q" type="search">
@@ -132,7 +133,7 @@ try{
  map=L.map('map',{scrollWheelZoom:true}).setView([22.32,114.17],11);
  var tiles=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'© OpenStreetMap contributors'});
  var tileErrors=0;
- tiles.on('tileerror',function(){ if(++tileErrors===8 && !document.getElementById('tileNote')){var n=document.createElement('div');n.id='tileNote';n.style.cssText='position:relative;z-index:900;background:#fff;border:1px solid #D3E0DB;border-radius:10px;margin:10px;padding:10px 12px;font-size:13px';n.textContent='Map tiles could not load — the list below still works.';document.getElementById('map').appendChild(n);} });
+ tiles.on('tileerror',function(){ if(++tileErrors===4 && !document.getElementById('tileNote')){var n=document.createElement('div');n.id='tileNote';n.style.cssText='position:relative;z-index:900;background:#fff;border:1px solid #D3E0DB;border-radius:10px;margin:10px;padding:10px 12px;font-size:13px';n.textContent='Map tiles did not load on this connection — the list below has every place.';document.getElementById('map').appendChild(n);} });
  tiles.addTo(map);layer=L.layerGroup().addTo(map);
  // Container size settles after fonts/layout on mobile: recalc or tiles stay grey/misplaced.
  requestAnimationFrame(function(){map.invalidateSize();render();});
@@ -172,14 +173,13 @@ function render(){
  document.getElementById('list').innerHTML='<div class="count">'+t.results(rows.length)+'</div>'+rows.map(p=>
   '<div class="card" data-id="'+p.id+'"><h3>'+name(p)+'</h3><div class="tc">'+(lang==='en'?p.name_tc:p.name)+'</div>'+
   '<div class="meta"><span class="pill '+(p.type==='hospital'?'hosp':'')+'">'+t[p.type]+'</span><span class="pill">'+dist(p)+'</span>'+(p.chain?'<span class="pill">'+p.chain+'</span>':'')+
-  '<br>'+p.address+'</div>'+
-  (p.verified?'<div class="verified">'+t.verified+'</div>':'<div class="verified" style="color:#8a7a84">'+t.callFirst+'</div>')+'</div>').join('');
+  '<br>'+p.address+'</div></div>').join('');
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
   const p=PLACES.find(x=>x.id==c.dataset.id);if(map)map.setView([p.lat,p.lng],15);markers[p.id]&&markers[p.id].openPopup();
   if(innerWidth<=760)document.getElementById('map').scrollIntoView({behavior:'smooth'});
  });
- if(rows.length&&map)map.fitBounds(rows.map(p=>[p.lat,p.lng]),{padding:[30,30]});
+ if(rows.length&&map)map.fitBounds(rows.map(p=>[p.lat,p.lng]),{padding:[24,24],maxZoom:12});
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));render()});
 ['q','district','type'].forEach(id=>document.getElementById(id).addEventListener('input',render));

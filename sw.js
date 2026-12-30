@@ -3,7 +3,7 @@
    otherwise cache-first shell will keep serving the previous version.
    30 Dec 2026: navigations are network-first now, so a deploy is live on the
    next load instead of the load after that. */
-const CACHE_VERSION = 'lumio-v19';
+const CACHE_VERSION = 'lumio-v20';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [

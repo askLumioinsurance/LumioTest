@@ -81,7 +81,7 @@ p.note{font-size:15.5px;line-height:1.65;margin-top:12px}
   <h2 data-i="leaveH">What leaves your device</h2>
   <ul>
     <li data-i="leave1"><b>Your typed question</b> goes to our server and then to DeepSeek, an AI provider, so an answer can be written. DeepSeek processes text outside Hong Kong.</li>
-    <li data-i="leave2"><b>When you ask about a policy</b>, only the page excerpts needed to answer are sent, after ID numbers, passport numbers, emails and policy numbers are automatically removed. The file itself is never uploaded.</li>
+    <li data-i="leave2"><b>When you ask about a policy</b>, only the page excerpts needed to answer are sent, after ID numbers, passport numbers, emails and policy numbers are automatically removed. Names, addresses and health details are not removed automatically: they may still be in the text sent. The file itself is never uploaded.</li>
     <li data-i="leave3"><b>A rating</b> (“helpful” or “not helpful”) with no text, so we know whether answers land.</li>
     <li data-i="leave4"><b>We do not store your questions, answers or documents on our server.</b> Server logs record counts and error codes only.</li>
     <li data-i="leave5"><b>How long DeepSeek keeps it.</b> DeepSeek publishes no fixed retention period for API requests. Its privacy policy says data is kept for as long as needed to provide the service, meet legal obligations and keep it secure, and that data end users send through an app built on its API is governed by that app’s policy, not theirs. Once text has been sent we cannot delete it from their systems, and clearing the policy or the chat on your phone does not reach it.</li>
@@ -91,7 +91,7 @@ p.note{font-size:15.5px;line-height:1.65;margin-top:12px}
   <div class="flow" role="img" aria-label="Data flow: your phone, excerpts only, Lumio server, AI provider">
     <div class="step" data-i="flow1"><b>Your phone.</b> Your policy file or register screenshot is read here, in your browser. The file itself never leaves.</div>
     <div class="arrow" aria-hidden="true">↓ excerpts only</div>
-    <div class="step" data-i="flow2"><b>Lumio server.</b> Receives your question and only the page excerpts needed to answer, with ID, passport, email and policy numbers removed. Nothing is stored.</div>
+    <div class="step" data-i="flow2"><b>Lumio server.</b> Receives your question and only the page excerpts needed to answer, with ID, passport, email and policy numbers removed; names, addresses and health details are not. Nothing is stored.</div>
     <div class="arrow" aria-hidden="true">↓</div>
     <div class="step" data-i="flow3"><b>DeepSeek (AI provider, outside Hong Kong).</b> Writes the answer from those excerpts, then the answer comes back to your phone. Its terms set no fixed retention period.</div>
     <div class="arrow" aria-hidden="true">↓</div>
@@ -120,7 +120,7 @@ p.note{font-size:15.5px;line-height:1.65;margin-top:12px}
   </div>
 
   <h2 data-i="contactH">Questions about your data</h2>
-  <p class="note" data-i="contact1">This is a test build. Ask the person who shared the link with you, or open an issue on the project’s repository.</p>
+  <p class="note" data-i="contact1">This is a test build. For anything about your data, email <a href="mailto:asklumio.app@gmail.com">asklumio.app@gmail.com</a>.</p>
 </main>
 
 <footer><div class="wrap">
@@ -164,7 +164,7 @@ const T = {
     ctrl1: 'Removes the saved chat, the review log, your language choice and cached rates from this browser. Nothing is deleted on our side because nothing is kept there.',
     ctrlBtn: 'Delete everything',
     contactH: 'Questions about your data',
-    contact1: 'This is a test build. Ask the person who shared the link with you, or open an issue on the project’s repository.',
+    contact1: 'This is a test build. For anything about your data, email <a href="mailto:asklumio.app@gmail.com">asklumio.app@gmail.com</a>.',
     footer: 'Education only, not personal advice. Always confirm with your insurer or a licensed intermediary.',
     home: 'Back to Lumio', done: 'Deleted from this browser.'
   },
@@ -201,7 +201,7 @@ const T = {
     ctrl1: '從此瀏覽器移除已儲存的對話、檢視紀錄、語言選擇及匯率快取。我們一方沒有資料可刪，因為我們不保存。',
     ctrlBtn: '全部刪除',
     contactH: '關於你的資料',
-    contact1: '此為測試版本。請向與你分享連結的人查詢，或在專案儲存庫提出問題。',
+    contact1: '此為測試版本。如對你的資料有任何疑問，請電郵 <a href="mailto:asklumio.app@gmail.com">asklumio.app@gmail.com</a>。',
     footer: '只作教育用途，並非個人化建議。請向你的保險公司或持牌中介確認。',
     home: '返回 Lumio', done: '已從此瀏覽器刪除。'
   },
@@ -238,7 +238,7 @@ const T = {
     ctrl1: '从此浏览器移除已保存的对话、查看记录、语言选择及汇率缓存。我们一方没有数据可删，因为我们不保存。',
     ctrlBtn: '全部删除',
     contactH: '关于你的数据',
-    contact1: '这是测试版本。请向与你分享链接的人查询，或在项目仓库提出问题。',
+    contact1: '这是测试版本。如对您的数据有任何疑问，请电邮 <a href="mailto:asklumio.app@gmail.com">asklumio.app@gmail.com</a>。',
     footer: '仅作教育用途，并非个人化建议。请向你的保险公司或持牌中介确认。',
     home: '返回 Lumio', done: '已从此浏览器删除。'
   }
