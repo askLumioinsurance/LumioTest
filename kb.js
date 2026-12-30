@@ -4018,7 +4018,7 @@ const KB = [
 "status": "G", 
 "sources": "S1;S8", 
 "q": "Guaranteed vs non-guaranteed: can you show a worked example?", 
-"a": "Example only, not a real product. Suppose you pay HK$100,000 a year for 5 years, total HK$500,000. At year 10 the illustration shows surrender value HK$650,000, made of HK$420,000 guaranteed plus HK$230,000 non-guaranteed. The guaranteed part alone is below what you paid in. If dividends are half of illustrated, you might get about HK$535,000; if dividends are zero, HK$420,000. Always compare the guaranteed column with total premiums paid, at the year you might actually need the money.", 
+"a": "No worked example here, on purpose: any numbers would be invented. What the illustration itself shows is a guaranteed column and a non-guaranteed (projected) column for each year. The guaranteed column is what the insurer must pay. The non-guaranteed column depends on dividends or bonuses and can be lower than illustrated, including zero. To see the effect on you, take the year you might need the money, compare the guaranteed value in that row with the total premiums paid by then, and look separately at the non-guaranteed column. Lumio does that arithmetic on your own policy if you upload it.", 
 "q_tc": "保證與非保證回報有甚麼分別？可以舉例嗎？", 
 "q_sc": "保证与非保证回报有甚么分别？可以举例吗？"
 }, 
@@ -4099,7 +4099,7 @@ const KB = [
 "status": "G", 
 "sources": "S8", 
 "q": "What happens if I surrender a savings policy in the early years?", 
-"a": "In the early years the surrender value is commonly below total premiums paid, sometimes far below, because of upfront costs, commission and the way bonuses build. Example only: paying HK$100,000 a year, surrendering after year 3 might return well under HK$300,000 paid in. Break-even on guaranteed value alone can take many years. Before buying, find the year where guaranteed surrender value first exceeds total premiums, and only commit money you can leave untouched until then.", 
+"a": "In the early years the surrender value is commonly below total premiums paid, sometimes far below, because of upfront costs, commission and the way bonuses build. How far below depends on the plan, so read the guaranteed surrender value for that year against the total premiums paid by then. Break-even on guaranteed value alone can take many years. Before buying, find the year where guaranteed surrender value first exceeds total premiums, and only commit money you can leave untouched until then.", 
 "q_tc": "儲蓄保單早期退保會怎樣？", 
 "q_sc": "储蓄保单早期退保会怎样？"
 }, 
