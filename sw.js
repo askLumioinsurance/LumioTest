@@ -3,7 +3,7 @@
    otherwise cache-first shell will keep serving the previous version.
    30 Dec 2026: navigations are network-first now, so a deploy is live on the
    next load instead of the load after that. */
-const CACHE_VERSION = 'lumio-v15';
+const CACHE_VERSION = 'lumio-v17';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
@@ -58,6 +58,9 @@ self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET' && req.method !== 'POST') return;
   const url = new URL(req.url);
+  /* Map tiles: let the browser load them directly. Intercepting tile
+     requests (opaque/504 responses) left the clinic map grey. */
+  if (/(^|\.)tile\.openstreetmap\.org$/.test(url.hostname)) return;
 
   /* API: network-first, NEVER cached (answers/feedback must not be replayed). */
   if (url.origin === self.location.origin && url.pathname.indexOf('/api/') !== -1) {

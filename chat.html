@@ -27,8 +27,8 @@
   .hactions{display:flex;gap:6px;align-items:center;flex:none}
   .tag{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   #thread{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;max-width:720px;margin:0 auto;width:100%}
-  @keyframes blurFade{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
-  .rise{animation:blurFade .55s ease both}.rise2{animation:blurFade .55s .12s ease both}
+  @keyframes blurFade{from{opacity:0}to{opacity:1}}
+  .rise{animation:blurFade .25s ease both}.rise2{animation:blurFade .25s ease both}
   .msg{max-width:88%}
   .msg.bot{align-self:flex-start}
   .msg.user{align-self:flex-end}
@@ -50,7 +50,7 @@
   .chip b{display:block;font-size:13.5px;color:var(--primary);line-height:1.3}
   .chip span{font-size:11.5px;color:var(--muted-foreground);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
   .collapsed .starters,.collapsed .trust{display:none}
-  .composer{position:sticky;bottom:0;z-index:4;background:rgba(250,247,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none;padding:5px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left))}
+  .composer{position:relative;bottom:auto;z-index:4;background:#fff;flex:none;padding:5px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left))}
   .composerBox{max-width:720px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:4px}
   .composerBox:focus-within{border-color:var(--primary)}
   .composer .inner{display:flex;gap:2px;align-items:flex-end}
@@ -137,13 +137,13 @@
   button:active,.chip:active{transform:scale(.97)}
   .chip:hover{transform:translateY(-1px);box-shadow:0 4px 14px -6px rgba(81,3,61,.25)}
   .msg{animation:msgIn .28s cubic-bezier(.22,1,.36,1)}
-  @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes msgIn{from{opacity:0}to{opacity:1}}
   .composerBox{transition:border-color .18s,box-shadow .18s}
   .composerBox:focus-within{box-shadow:0 0 0 3px rgba(224,32,80,.14),var(--shadow)}
   button.send:hover{filter:brightness(1.07)}
   .bubble{line-height:1.5}
   .bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
-  #thread{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  #thread{scroll-behavior:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
   .badge{letter-spacing:.01em}
 
   .fxbox{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:9px 11px;background:var(--muted,#faf7f9)}
@@ -173,7 +173,7 @@
   .chip b{color:var(--foreground);font-size:14px}
   .msg{animation:msgIn .22s cubic-bezier(.23,1,.32,1)}
   button:active,.chip:active{transform:scale(.98)}
-  .composer{background:rgba(255,255,255,.94)}
+  .composer{background:#fff}
   .fxbox{border-radius:0;background:#fff;border-left:3px solid var(--accent)}
 
   /* === Redesign 29 Dec 2026 (concept PDF): jade buttons, chop red warnings only,
@@ -209,7 +209,7 @@
   #installBtn{background:var(--jade)}
   /* Home: three choices */
   h1,.logo{font-family:Inter,"Noto Sans TC","Noto Sans SC",sans-serif}
-  .home{max-width:100%;padding:10px 2px 4px}
+  .home{max-width:100%;padding:10px 2px 4px;background:#fff;color:var(--ink2)}
   .home .pico-line{font-size:13px;font-weight:700;color:var(--jade);letter-spacing:.01em}
   .home h1{font-size:34px;line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:8px 0 8px;max-width:12em}
   .home h1 .hl{box-shadow:inset 0 -12px 0 var(--marker)}
@@ -250,7 +250,9 @@
   .mismatch b{color:var(--chop)}
   .starters2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
   .starters2 .chip{border:1.5px solid var(--border);border-radius:14px;box-shadow:none;min-height:64px;padding:12px}
-  @media(max-width:380px){.home h1{font-size:30px}.starters2{grid-template-columns:1fr}}
+  @media(max-width:380px){.home h1{font-size:30px}.starters2{grid-template-columns:1fr}
+    header{gap:4px;padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}
+    .logo{font-size:18px}.langbar button{padding:5px 6px;font-size:11.5px}.newchat{padding:5px 2px;font-size:11.5px}}
   /* --- additions 30 Dec 2026 --- */
   .srcchip.note-chip{background:#FFF6D6;color:#6B4E00;border-radius:6px;padding:1px 6px}
   .transnote{margin-top:8px;font-size:12.5px;color:var(--muted-foreground);border-left:2px solid var(--border);padding-left:9px;line-height:1.45}
@@ -263,92 +265,23 @@
   .calcresult{margin-top:18px;background:var(--mist);border-radius:14px;padding:15px 16px;font-size:14.5px;line-height:1.5}
   .calcresult b{display:block;font-size:23px;margin-top:3px;color:var(--jade);letter-spacing:-.02em}
   .calcresult .sub{font-size:12.5px;color:var(--muted-foreground);margin-top:6px}
-  #privacyLine{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-  #privacyLine a{color:var(--jade);font-weight:700;text-decoration:none;border-bottom:1px solid var(--jade)}
+  #disclaimerLine{padding-bottom:calc(4px + env(safe-area-inset-bottom));margin-bottom:0}
+  #disclaimerLine a{border-bottom:1px solid var(--jade)}
   @media(max-width:520px){.calcgrid .row2{grid-template-columns:1fr}}
-  /* --- anti-slop pass, 30 Dec 2026: dark home with a glow, kinetic numbers --- */
-  .home{position:relative;background:#0A0F0E;color:#F4F1EC;border-radius:22px;padding:26px 18px 22px;overflow:hidden}
-  .home:before{content:"";position:absolute;width:460px;height:460px;left:50%;top:-190px;transform:translateX(-50%);
-    background:radial-gradient(circle at 50% 50%,rgba(23,163,152,.55),rgba(122,90,248,.34) 46%,transparent 70%);
-    filter:blur(28px);pointer-events:none;animation:glowDrift 15s ease-in-out infinite alternate}
-  @keyframes glowDrift{from{transform:translateX(-50%) translateY(-4px) scale(1)}to{transform:translateX(-50%) translateY(12px) scale(1.07)}}
-  .home>*{position:relative}
-  .home .pico-line{color:#9FD8CF;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-  .home h1{color:#fff;font-size:34px;line-height:1.04;letter-spacing:-.04em}
-  .home h1 .hl{color:#FFE58A;box-shadow:none;font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
-  .home .lede{color:#CFD8D5}
-  .home .choice{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);color:#fff}
-  .home .choice b{color:#fff}
-  .home .choice span span{color:#9FB0AC}
-  .home .choice.primary{background:rgba(255,229,138,.12);border-color:rgba(255,229,138,.45)}
-  .home .choice .arrow{color:#FFE58A}
-  .home .also h2{color:#9FD8CF}
-  .home .also a,.home .also .link{color:#F4F1EC;border-color:rgba(255,255,255,.22)}
-  .home .choice,.home .also a,.home .also .link{transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
-  .home .choice:hover,.home .also a:hover,.home .also .link:hover{transform:translateY(-1px);border-color:rgba(255,229,138,.6)}
+  /* Chat home stays jade editorial (dark glow removed 30 Dec — Chirag bug video) */
   .calcresult b{font-variant-numeric:tabular-nums}
+  .snapshot{margin-top:12px;background:var(--mist);border-radius:14px;padding:14px 16px}
+  .snapshot h3{font-size:15px;margin:0 0 8px;color:var(--jade)}
+  .snapshot .srow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--border);font-size:14px}
+  .snapshot .srow b{text-align:right;font-variant-numeric:tabular-nums}
+  .snapshot .snote{font-size:12.5px;color:var(--muted-foreground);margin-top:8px;line-height:1.5}
+  .followchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .followchips button{border:1.5px solid var(--jade);color:var(--jade);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
   .premchart{margin-top:14px}
-  .premchart svg{width:100%;height:96px;display:block}
+  .premchart svg{width:100%;height:auto;display:block}
   .premchart .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted-foreground);margin-top:6px}
   .premchart .legend i{display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle}
   :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
-  @media(prefers-reduced-motion:reduce){.home:before{animation:none}.home .choice,.home .also a,.home .also .link{transition:none}}
-</style>
-<style>
-/* --- spacing pass, 30 Dec 2026: rhythm, padding and radius only. No type, colour, copy or layout-structure changes. --- */
-:root{--r-sm:10px;--r-md:14px;--r-lg:20px}
-#thread{padding:14px 14px 12px;gap:12px}
-.bubble{padding:11px 14px;border-radius:var(--r-md)}
-.msg.bot .bubble{border-bottom-left-radius:8px}
-.msg.user .bubble{border-bottom-right-radius:8px}
-.bubble p{margin:0 0 8px}
-.bubble h3{margin:10px 0 4px}
-.bubble ul{margin:6px 0 8px;padding-left:20px}
-.bubble li{margin:4px 0}
-.msg{max-width:min(92%,640px)}
-.timestamp{margin-top:4px;padding:0 8px}
-.meta{margin-top:8px}
-.fb{gap:8px;margin-top:8px}
-.home{padding:28px 22px 24px;border-radius:var(--r-lg)}
-.home h1{margin:10px 0 12px}
-.home .lede{margin-bottom:18px}
-.choices{gap:12px;margin-top:20px}
-.home .choice{padding:16px;border-radius:var(--r-md)}
-.choice span{margin-top:4px}
-.home .also{margin-top:22px;padding-top:18px}
-.home .also h2{margin-bottom:8px}
-.home .also a,.home .also .link{padding:11px 0}
-.home .edu{margin-top:20px}
-.panel{padding:8px 4px}
-.panel h1{margin:6px 0 8px}
-.field{margin-top:18px}
-.field label{margin-bottom:8px}
-.field input{padding:14px}
-.warn{margin-top:22px;padding:15px 17px;border-radius:var(--r-md)}
-.bigbtn{margin-top:20px;padding:16px;border-radius:var(--r-md)}
-.ghostbtn{margin-top:12px;padding:15px;border-radius:var(--r-md)}
-.ticklist{margin-top:18px;gap:10px}
-.ticklist label{padding:14px 15px;gap:12px}
-.mismatch{margin-top:18px}
-.verdict{margin-top:16px}
-.starters2{gap:10px;margin-top:20px}
-.starters2 .chip{padding:14px}
-.calcgrid label{margin:16px 0 8px}
-.calcgrid .row2{gap:12px}
-.calcresult{margin-top:20px;padding:18px;border-radius:var(--r-md)}
-.calcresult b{margin-top:4px}
-.calcresult .sub{margin-top:8px}
-.premchart{margin-top:18px}
-.composerBox{padding:6px;border-radius:24px}
-#input{padding:10px 4px}
-#policyBar{padding:8px 12px 0}
-#policyBar .inner{padding:8px 12px}
-.note{padding:4px 12px calc(6px + env(safe-area-inset-bottom))}
-#disclaimer,#privacyLine{padding:4px 12px}
-.fxbox{margin-top:14px;padding:11px 13px}
-.trustcard{padding:22px 6px 6px}
-.starters{margin-top:16px}
-.chip{padding:12px 10px}
 </style>
 </head>
 <body>
@@ -388,8 +321,7 @@
   </div>
   <div id="dbgList"></div>
 </div></section>
-<div class="note" id="disclaimer">Education only, not personal advice.</div>
-<div class="note" id="privacyLine"><a href="privacy.html" id="privacyLink">Privacy &amp; data</a></div>
+<div class="note" id="disclaimerLine"><span id="disclaimer">Education only, not personal advice.</span> · <a href="privacy.html" id="privacyLink" style="color:var(--jade);font-weight:700;text-decoration:none">Privacy &amp; data</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
 <script src="lang.js"></script>
@@ -496,15 +428,15 @@ const STRINGS = {
     uploadTitle: 'Upload policy PDF or image', askDoc: 'Ask about this document…',
     piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
     policyLoaded: function(name, pages) { return '' + name + ' · ' + pages + ' pages · ask me about your policy'; },
-    greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document and give me the important details: what it is, key figures, cover, exclusions or conditions, and what to check next.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document as a Policy Snapshot: what it is, guaranteed figures, projected or non-guaranteed figures (labelled as not guaranteed), premiums paid if stated, surrender value if stated, exclusions or conditions, and what to check next. Cite the page for every figure. Never claim surrender value exceeds premiums paid unless both figures are stated and the arithmetic supports it.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
     scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
     noInfo: 'Hmm, that one is outside what I can verify, amigo. Try me on a specific cover — <strong>VHIS</strong>, <strong>helper</strong>, <strong>travel</strong>, <strong>home</strong>, <strong>car</strong>, <strong>life</strong> or <strong>critical illness</strong> — or upload your policy (+) and ask me about it directly.',
-    basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'General guide',
+    basedOn: 'Based on: ', yourPolicy: 'Your policy', generalGuide: 'Official sources',
     kbChecked: function(d, m) { return 'KB checked ' + d + (m >= 6 ? ' · ' + m + ' months old, confirm current rules' : ''); },
     generalNote: 'General practice, not a named official document.',
-    calcH: 'Calculators', calcNote: 'Education only: plain arithmetic with the formula shown. Not advice, not a recommendation, not a quote. How much cover you need depends on debts, dependants and existing cover.',
+    calcH: 'Calculators', calcNote: 'Illustrative only, using the assumptions you chose. Charges, fees, tax, inflation and policy terms are excluded, and returns are not guaranteed. Plain arithmetic with the formula shown — not advice, not a recommendation, not a quote.',
     calcCover: 'Cover check', calcCoverSub: 'Income multiple, minus what you already have',
     calcIncome: 'Annual income (HK$)', calcExisting: 'Existing life cover (HK$)', calcMultiple: 'Income multiple',
     calcGap: 'Arithmetic result (not a recommendation)', calcNoGap: 'Your existing cover already exceeds this illustration.',
@@ -512,7 +444,7 @@ const STRINGS = {
     calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
     calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
     copy: 'Copy details', copied: 'Copied',
-    verdictAll: 'All four match. Confirm with the company anyway.',
+    verdictAll: 'Your four checks appear to match. Lumio has not independently verified this agent. Confirm with the insurer using its official contacts.',
     verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
     chips: [
       ['Helper', 'Is employees compensation insurance required for a helper?'],
@@ -539,10 +471,10 @@ const STRINGS = {
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
     noInfo: '我沒有足夠經核實的資料回答這一點。<br><br>可以查詢具體保障——自願醫保、外傭、旅遊、家居、汽車、人壽或危疾。',
-    basedOn: '資料來源：', yourPolicy: '你的保單', generalGuide: '一般指南',
+    basedOn: '資料來源：', yourPolicy: '你的保單', generalGuide: '官方來源',
     kbChecked: function(d, m) { return '知識庫覆核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 個月，請確認最新規則' : ''); },
     generalNote: '一般行業做法，並非具名官方文件。',
-    calcH: '計算工具', calcNote: '只作示意，並非建議，亦非報價。',
+    calcH: '計算工具', calcNote: '只作示意，採用你選擇的假設。不包括收費、費用、稅項、通脹及保單條款，回報並非保證。只顯示算式，並非建議，亦非報價。',
     calcCover: '保障需要試算', calcCoverSub: '收入倍數，減去你已有的保障',
     calcIncome: '年薪（港幣）', calcExisting: '現有人壽保障（港幣）', calcMultiple: '收入倍數',
     calcGap: '算術結果（並非建議）', calcNoGap: '你現有的保障已高於此示意金額。',
@@ -550,7 +482,7 @@ const STRINGS = {
     calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
     calcPaid: '總供款', calcValue: '期末示意價值',
     copy: '複製資料', copied: '已複製',
-    verdictAll: '四項都吻合。仍請向公司確認。',
+    verdictAll: '你的四項查核似乎吻合。Lumio 並未獨立核實這位代理。請用保險公司的官方聯絡方式確認。',
     verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
     chips: [
       ['外傭', '聘請外傭是否必須購買勞工保險？'],
@@ -577,10 +509,10 @@ const STRINGS = {
     pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
     tooBig: '文件太大（上限 25MB／150 页）。',
     noInfo: '我没有足够经核实的资料回答这一点。<br><br>可以查询具体保障——自愿医保、外佣、旅游、家居、汽车、人寿或重疾。',
-    basedOn: '资料来源：', yourPolicy: '你的保单', generalGuide: '一般指南',
+    basedOn: '资料来源：', yourPolicy: '你的保单', generalGuide: '官方来源',
     kbChecked: function(d, m) { return '知识库复核 ' + d + (m >= 6 ? ' · 已 ' + m + ' 个月，请确认最新规则' : ''); },
     generalNote: '一般行业做法，并非具名官方文件。',
-    calcH: '计算工具', calcNote: '仅作示意，并非建议，也非报价。',
+    calcH: '计算工具', calcNote: '仅作示意，采用你选择的假设。不包括收费、费用、税项、通胀及保单条款，回报并非保证。只显示算式，并非建议，也非报价。',
     calcCover: '保障需要试算', calcCoverSub: '收入倍数，减去你已有的保障',
     calcIncome: '年薪（港币）', calcExisting: '现有人寿保障（港币）', calcMultiple: '收入倍数',
     calcGap: '算术结果（并非建议）', calcNoGap: '你现有的保障已高于此示意金额。',
@@ -588,7 +520,7 @@ const STRINGS = {
     calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
     calcPaid: '总供款', calcValue: '期末示意价值',
     copy: '复制资料', copied: '已复制',
-    verdictAll: '四项都吻合。仍请向公司确认。',
+    verdictAll: '你的四项查核似乎吻合。Lumio 并未独立核实这位代理。请用保险公司的官方联系方式确认。',
     verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
     chips: [
       ['外佣', '聘请外佣是否必须购买劳工保险？'],
@@ -1202,8 +1134,9 @@ async function ask(q) {
     if (src.general.length) chips += '<span class="srcchip note-chip">' + escapeHTML(T().generalNote) + '</span>';
   }
   let fx = '';
-  if (/HK\$|premium|保費|保费|surrender|退保|¥|RMB|CNY|人民幣|人民币/i.test(q + ' ' + plain) &&
-      !document.getElementById('fxAmt')) fx = fxHTML();
+  const fxRelevant = /RMB|CNY|USD|US\$|¥|人民幣|人民币|美元|exchange rate|convert|in yuan|in dollars|匯率|汇率|換算|换算/i.test(q) ||
+    (/premium|surrender|claim amount|保費|保费|退保|索償金額|索赔金额/i.test(q) && /HK\$[\d,]+/.test(plain));
+  if (fxRelevant && !document.getElementById('fxAmt')) fx = fxHTML();
   const trans = (currentLang !== 'en' && window.LumioLang)
     ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
   const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
@@ -1261,73 +1194,79 @@ function fxInit(){
 const HOME = {
   en: { pico:'Ask Señor Pico', h1:'Check before <span class="hl">you sign</span>',
     lede:'Hong Kong insurance in plain words. We earn nothing if you buy.',
-    seller:'Check a seller', sellerSub:'See if their licence matches',
-    policy:'Check my policy', policySub:'Upload a PDF or photo',
-    ask:'Ask a question', askSub:'Medical, savings, claims and more',
-    also:'Also useful', clinic:'Find a clinic or hospital',
+    seller:'Check an insurance agent', sellerSub:'See if their licence matches the official register',
+    policy:'Understand my policy', policySub:'Upload a PDF or photo',
+    ask:'Ask anything', askSub:'Medical, savings, claims and more',
+    also:'Quick tools', quick:'Quick tools', clinic:'Find a clinic or hospital',
     surrenderQ:'What can I get back if I cancel early?',
     back:'Back',
-    sellerH:'Check a seller', sellerIntro:'Takes about two minutes. Ask them for these.',
+    sellerH:'Check an insurance agent', sellerIntro:'Takes about two minutes. Ask them for these.',
     name:'Full name', namePh:'As on their name card',
     licence:'Licence number', licencePh:'Insurance Authority number',
-    company:'Company', companyPh:'Insurer, agency or broker',
+    company:'Company (optional)', companyPh:'Insurer, agency or broker',
     warn:'<b>Stop and check if they</b> offer a rebate or gift, ask you to sign on the mainland, or ask you to pay a personal account.',
     start:'Start the check',
     resultH:'Now check the official register',
-    resultSub:'Open the register at ia.org.hk and search the name or licence number. Tick what matches:',
-    tickName:'The name is the same', tickLic:'The licence number is the same',
-    tickActive:'The licence is currently active', tickCo:'The company is the same',
+    resultSub:'Open the register at ia.org.hk and search the name or licence number.',
+    tickHead:'I checked against the official register:',
+    tickName:'I checked — the name matches', tickLic:'I checked — the licence number matches',
+    tickActive:'I checked — the licence is currently active', tickCo:'I checked — the company matches',
+    shotNote:'Register screenshot: it is read on your device like a policy photo; only the text needed to answer is sent. Do not upload ID or passport pages.',
     openReg:'Open the official register',
     mismatch:'<b>Something doesn\u2019t match? Don\u2019t pay yet.</b> Ask the company directly, using contact details from its official website.',
     uploadShot:'Upload a screenshot to read together',
     honest:'Lumio helps you check. It does not claim to have verified anyone.',
-    askH:'Ask a question', askSub2:'Tap a starter, or type your own below. Señor Pico answers in plain words.' },
+    checkH:'What would you like to understand?', askH:'Ask anything', askSub2:'Tap a starter, or type your own below. Señor Pico answers in plain words.' },
   tc: { pico:'問 Señor Pico', h1:'簽字前，<span class="hl">先查一查</span>',
     lede:'用淺白語言講清香港保險。你買唔買，我哋都唔賺錢。',
-    seller:'查保險銷售人員', sellerSub:'核對牌照資料',
-    policy:'查我的保單', policySub:'上載 PDF 或相片',
-    ask:'提個問題', askSub:'醫療、儲蓄、理賠等',
-    also:'其他有用', clinic:'搵診所或醫院',
+    seller:'查保險代理', sellerSub:'核對牌照是否與官方登記冊吻合',
+    policy:'了解我的保單', policySub:'上載 PDF 或相片',
+    ask:'隨便問', askSub:'醫療、儲蓄、理賠等',
+    also:'快速工具', quick:'快速工具', clinic:'搵診所或醫院',
     surrenderQ:'提早取消可以取回多少？',
     back:'返回',
-    sellerH:'查保險銷售人員', sellerIntro:'大約兩分鐘。向對方索取以下資料。',
+    sellerH:'查保險代理', sellerIntro:'大約兩分鐘。向對方索取以下資料。',
     name:'全名', namePh:'與名片相同',
     licence:'牌照號碼', licencePh:'保險業監管局牌照號碼',
-    company:'公司', companyPh:'保險公司、代理或經紀',
+    company:'公司（可選）', companyPh:'保險公司、代理或經紀',
     warn:'<b>如對方</b>提供回佣或禮品、要求你在內地簽單，或要求付款到個人帳戶，<b>請停一停，先查核</b>。',
     start:'開始查核',
     resultH:'現在查官方登記冊',
-    resultSub:'打開 ia.org.hk 登記冊，搜尋姓名或牌照號碼。剔選吻合的項目：',
-    tickName:'姓名相同', tickLic:'牌照號碼相同',
-    tickActive:'牌照現正有效', tickCo:'公司相同',
+    resultSub:'打開 ia.org.hk 登記冊，搜尋姓名或牌照號碼。',
+    tickHead:'我已對照官方登記冊查核：',
+    tickName:'我查過 — 姓名吻合', tickLic:'我查過 — 牌照號碼吻合',
+    tickActive:'我查過 — 牌照現正有效', tickCo:'我查過 — 公司吻合',
+    shotNote:'登記冊截圖：與保單相片一樣在你的裝置上讀取；只有作答所需的文字會傳送。不要上載身份證或護照頁面。',
     openReg:'打開官方登記冊',
     mismatch:'<b>有不吻合？先不要付款。</b>用公司官方網站的聯絡資料，直接向公司查詢。',
     uploadShot:'上載截圖，一齊睇',
     honest:'Lumio 幫你查核，並不聲稱已核實任何人。',
-    askH:'提個問題', askSub2:'撳一個起點，或在下方輸入你自己的問題。Señor Pico 用淺白語言作答。' },
+    checkH:'你想了解啲乜？', askH:'提個問題', askSub2:'撳一個起點，或在下方輸入你自己的問題。Señor Pico 用淺白語言作答。' },
   sc: { pico:'问 Señor Pico', h1:'签字前，<span class="hl">先查一查</span>',
     lede:'用简单的话讲清香港保险。您买不买，我们都不赚钱。',
-    seller:'查保险销售人员', sellerSub:'核对牌照资料',
-    policy:'查我的保单', policySub:'上传 PDF 或照片',
-    ask:'提个问题', askSub:'医疗、储蓄、理赔等',
-    also:'其他有用', clinic:'找诊所或医院',
+    seller:'查保险代理', sellerSub:'核对牌照是否与官方登记册吻合',
+    policy:'了解我的保单', policySub:'上传 PDF 或照片',
+    ask:'随便问', askSub:'医疗、储蓄、理赔等',
+    also:'快速工具', quick:'快速工具', clinic:'找诊所或医院',
     surrenderQ:'提早取消可以取回多少？',
     back:'返回',
-    sellerH:'查保险销售人员', sellerIntro:'大约两分钟。向对方索取以下资料。',
+    sellerH:'查保险代理', sellerIntro:'大约两分钟。向对方索取以下资料。',
     name:'全名', namePh:'与名片相同',
     licence:'牌照号码', licencePh:'保险业监管局牌照号码',
-    company:'公司', companyPh:'保险公司、代理或经纪',
+    company:'公司（可选）', companyPh:'保险公司、代理或经纪',
     warn:'<b>如对方</b>提供返佣或礼品、要求您在内地签单，或要求付款到个人账户，<b>请停一停，先查核</b>。',
     start:'开始查核',
     resultH:'现在查官方登记册',
-    resultSub:'打开 ia.org.hk 登记册，搜索姓名或牌照号码。勾选吻合的项目：',
-    tickName:'姓名相同', tickLic:'牌照号码相同',
-    tickActive:'牌照现正有效', tickCo:'公司相同',
+    resultSub:'打开 ia.org.hk 登记册，搜索姓名或牌照号码。',
+    tickHead:'我已对照官方登记册查核：',
+    tickName:'我查过 — 姓名吻合', tickLic:'我查过 — 牌照号码吻合',
+    tickActive:'我查过 — 牌照现正有效', tickCo:'我查过 — 公司吻合',
+    shotNote:'登记册截图：与保单照片一样在你的设备上读取；只有作答所需的文字会传送。不要上传身份证或护照页面。',
     openReg:'打开官方登记册',
     mismatch:'<b>有不吻合？先不要付款。</b>用公司官方网站的联系资料，直接向公司查询。',
     uploadShot:'上传截图，一起看',
     honest:'Lumio 帮您查核，并不声称已核实任何人。',
-    askH:'提个问题', askSub2:'点一个起点，或在下方输入您自己的问题。Señor Pico 用简单的话作答。' }
+    checkH:'您想了解什么？', askH:'提个问题', askSub2:'点一个起点，或在下方输入您自己的问题。Señor Pico 用简单的话作答。' }
 };
 function H() { return HOME[currentLang] || HOME.en; }
 const PREV_LABEL = { en:['Previous chat','Saved on this device only'],
@@ -1336,40 +1275,67 @@ function hasPreviousChat() {
   if (chatRestored || chatSessionActive) return false;
   const s = chatLoad(); return !!(s && s.messages && s.messages.length);
 }
+function setComposer(show){document.getElementById('form').style.display=show?'':'none';}
 function renderIntro() {
+  window.__lumioView = 'intro'; setComposer(true);
   const h = H();
   const prev = hasPreviousChat() ? PREV_LABEL[currentLang] || PREV_LABEL.en : null;
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="home rise">' +
     '<div class="pico-line">' + escapeHTML(h.pico) + '</div>' +
-    '<h1>' + h.h1 + '</h1><p class="lede">' + escapeHTML(h.lede) + '</p>' +
+    '<h1 style="font-size:26px">' + escapeHTML(h.checkH || h.askH) + '</h1>' +
     '<div class="choices">' +
-      '<button type="button" class="choice primary" id="choiceSeller"><span><b>' + escapeHTML(h.seller) + '</b><span>' + escapeHTML(h.sellerSub) + '</span></span><span class="arrow">→</span></button>' +
-      '<button type="button" class="choice" id="choicePolicy"><span><b>' + escapeHTML(h.policy) + '</b><span>' + escapeHTML(h.policySub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice primary" id="choicePolicy"><span><b>' + escapeHTML(h.policy) + '</b><span>' + escapeHTML(h.policySub) + '</span></span><span class="arrow">→</span></button>' +
+      '<button type="button" class="choice" id="choiceSeller"><span><b>' + escapeHTML(h.seller) + '</b><span>' + escapeHTML(h.sellerSub) + '</span></span><span class="arrow">→</span></button>' +
       '<button type="button" class="choice" id="choiceAsk"><span><b>' + escapeHTML(h.ask) + '</b><span>' + escapeHTML(h.askSub) + '</span></span><span class="arrow">→</span></button>' +
     '</div>' +
-    (prev ? '<div class="also"><button type="button" class="link" id="prevChat">' +
-      escapeHTML(prev[0]) + ' →</button><div style="font-size:12.5px;color:var(--muted-foreground);margin-top:2px">' +
-      escapeHTML(prev[1]) + '</div></div>' : '') +
-    '<div class="also"><h2>' + escapeHTML(h.also) + '</h2>' +
-      '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
-      '<button type="button" class="link" id="alsoSurrender">' + escapeHTML(h.surrenderQ) + ' →</button>' +
+    '<div class="also"><h2>' + escapeHTML(h.quick || h.also) + '</h2>' +
       '<button type="button" class="link" id="alsoCover">' + escapeHTML(T().calcCover) + ' →</button>' +
       '<button type="button" class="link" id="alsoPremium">' + escapeHTML(T().calcPremium) + ' →</button>' +
-    '</div></div></div>';
+      '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
+    '</div>' +
+    (prev ? '<div style="margin-top:14px"><button type="button" class="link" id="prevChat" style="background:none;border:0;font:inherit;cursor:pointer;color:var(--muted-foreground);font-size:13.5px;padding:6px 2px;text-decoration:underline">' +
+      escapeHTML(prev[0]) + '</button><span style="font-size:12px;color:var(--muted-foreground)"> · ' +
+      escapeHTML(prev[1]) + '</span></div>' : '') +
+    '</div></div>';
   const pc = document.getElementById('prevChat');
   if (pc) pc.onclick = function() { restoreChat(); };
   document.getElementById('choiceSeller').onclick = renderSeller;
-  document.getElementById('choicePolicy').onclick = function() { document.getElementById('uploadBtn').click(); };
+  document.getElementById('choicePolicy').onclick = renderPolicy;
   document.getElementById('choiceAsk').onclick = renderAsk;
-  document.getElementById('alsoSurrender').onclick = function() {
-    const chips = T().chips || [];
-    input.value = chips[5] ? chips[5][1] : h.surrenderQ;
-    form.requestSubmit();
-  };
   document.getElementById('alsoCover').onclick = renderCover;
   document.getElementById('alsoPremium').onclick = renderPremium;
 }
+function renderPolicy() {
+  setComposer(false);
+  window.__lumioView = 'policy';
+  const h = H();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="policyBack">← ' + escapeHTML(h.back) + '</button>' +
+    '<h1>' + escapeHTML(h.policy) + '</h1><p class="sub">' + escapeHTML(h.policySub) + '</p>' +
+    '<div class="warn" style="border-color:var(--border)">' + escapeHTML(T().piiWarning) + '</div>' +
+    '<div id="dropZone" role="button" tabindex="0" style="margin-top:16px;border:2px dashed var(--jade);border-radius:16px;padding:26px 16px;text-align:center;background:var(--mist);cursor:pointer"><b>' + escapeHTML(h.policySub) + '</b><div class="sub" style="margin-top:4px">PDF, JPG or PNG</div></div>' +
+    '<button type="button" class="bigbtn" id="policyUpload">' + escapeHTML(h.policySub) + ' →</button>' +
+    '</div></div>';
+  document.getElementById('policyBack').onclick = renderIntro;
+  document.getElementById('policyUpload').onclick = function() { document.getElementById('policyFile').click(); };
+  const dz = document.getElementById('dropZone');
+  dz.onclick = function() { document.getElementById('policyFile').click(); };
+  dz.ondragover = function(e) { e.preventDefault(); dz.style.background = '#DCEDE7'; };
+  dz.ondragleave = function() { dz.style.background = 'var(--mist)'; };
+  dz.ondrop = function(e) {
+    e.preventDefault(); dz.style.background = 'var(--mist)';
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!file) return;
+    const isImage = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (!isImage && !isPdf) { setComposer(true); add(T().unsupported, 'bot', false, { noSave: true }); return; }
+    setComposer(true);
+    sendAttachment({ file: file, isImage: isImage, url: isImage ? URL.createObjectURL(file) : null }, '');
+  };
+}
 function renderSeller() {
+  setComposer(false);
+  window.__lumioView = 'seller';
   const h = H();
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
     '<button type="button" class="back" id="sellerBack">← ' + escapeHTML(h.back) + '</button>' +
@@ -1400,6 +1366,7 @@ function renderSeller() {
   };
 }
 function renderSellerResult(name, licence, company) {
+  setComposer(false); window.__lumioView='sellerResult';
   const h = H();
   const who = [name, licence ? h.licence + ' ' + licence : '', company].filter(Boolean).join(', ');
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
@@ -1408,6 +1375,7 @@ function renderSellerResult(name, licence, company) {
     (who ? '<p class="sub"><b>' + escapeHTML(who) + '</b></p>' : '') +
     '<p class="sub" style="margin-top:6px">' + escapeHTML(h.resultSub) + '</p>' +
     '<a class="bigbtn" href="https://iir.ia.org.hk/#/index" target="_blank" rel="noopener">' + escapeHTML(h.openReg) + ' →</a>' +
+    '<p class="sub" style="margin-top:16px;font-weight:700;color:var(--ink2)">' + escapeHTML(h.tickHead) + '</p>' +
     '<div class="ticklist">' +
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickName) + '</span></label>' +
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickLic) + '</span></label>' +
@@ -1418,9 +1386,15 @@ function renderSellerResult(name, licence, company) {
     '<p class="mismatch">' + h.mismatch + '</p>' +
     '<button type="button" class="ghostbtn" id="copySeller">' + escapeHTML(T().copy) + '</button>' +
     '<button type="button" class="ghostbtn" id="uploadShot">' + escapeHTML(h.uploadShot) + '</button>' +
+    '<p class="sub" style="margin-top:8px;font-size:12.5px">' + escapeHTML(h.shotNote) + '</p>' +
     '<p class="sub" style="margin-top:12px">' + escapeHTML(h.honest) + '</p>' +
-    '</div></div>';
-  document.getElementById('resultBack').onclick = renderSeller;
+    '<div class="also"><h2>' + escapeHTML(h.quick || h.also) + '</h2>' +
+      '<button type="button" class="link" id="resultPolicy">' + escapeHTML(h.policy) + ' →</button>' +
+      '<button type="button" class="link" id="resultAsk">' + escapeHTML(h.ask) + ' →</button>' +
+    '</div></div></div>';
+  document.getElementById('resultBack').onclick = renderIntro;
+  document.getElementById('resultPolicy').onclick = renderPolicy;
+  document.getElementById('resultAsk').onclick = renderAsk;
   document.getElementById('uploadShot').onclick = function() { document.getElementById('uploadBtn').click(); };
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.ticklist input'));
   const updateVerdict = function() {
@@ -1439,17 +1413,28 @@ function renderSellerResult(name, licence, company) {
   };
 }
 function renderAsk() {
+  window.__lumioView = 'ask'; setComposer(true);
   const h = H();
-  const chips = T().chips.map(function(c) {
+  const GROUPS = {
+    en: [['Everyday cover', [0,1,2]], ['Life, savings & risk', [3,4,5,7]], ['Claims & checks', [6,8]]],
+    tc: [['日常保障', [0,1,2]], ['人壽、儲蓄與風險', [3,4,5,7]], ['索償與查核', [6,8]]],
+    sc: [['日常保障', [0,1,2]], ['人寿、储蓄与风险', [3,4,5,7]], ['理赔与查核', [6,8]]]
+  };
+  const chipBtn = function(c) {
     return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
+  };
+  const groups = (GROUPS[currentLang] || GROUPS.en).map(function(g) {
+    return '<h2 style="font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);margin:18px 0 0">' +
+      escapeHTML(g[0]) + '</h2><div class="starters2" style="margin-top:8px">' +
+      g[1].map(function(i) { return chipBtn(T().chips[i]); }).join('') + '</div>';
   }).join('');
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
     '<button type="button" class="back" id="askBack">← ' + escapeHTML(h.back) + '</button>' +
     '<h1>' + escapeHTML(h.askH) + '</h1><p class="sub">' + escapeHTML(h.askSub2) + '</p>' +
-    '<div class="starters2">' + chips + '</div></div></div>';
+    groups + '</div></div>';
   document.getElementById('askBack').onclick = renderIntro;
   bindChips();
-  input.focus();
+  if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) input.focus();
 }
 function animateNumber(el, to, prefix) {
   if (!el) return;
@@ -1467,33 +1452,55 @@ function animateNumber(el, to, prefix) {
 }
 
 function premiumChart(monthly, years, rate) {
-  const W = 320, H = 96, P = 6;
+  const W = 320, H = 118, P = 6, PL = 52, PB = 18;
   const pts = [];
   const paidPts = [];
   const months = Math.max(1, Math.round(years * 12));
   const i = rate / 12;
   let max = 0;
-  for (let m = 0; m <= months; m += Math.max(1, Math.round(months / 24))) {
+  const step = Math.max(1, Math.round(months / 24));
+  for (let m = 0; m <= months; m += step) {
     const paid = monthly * m;
     const val = i > 0 ? monthly * ((Math.pow(1 + i, m) - 1) / i) : paid;
     pts.push([m, val]); paidPts.push([m, paid]);
     max = Math.max(max, val, paid);
   }
+  if (pts[pts.length - 1][0] !== months) { // always end exactly at the final month
+    const paid = monthly * months;
+    const val = i > 0 ? monthly * ((Math.pow(1 + i, months) - 1) / i) : paid;
+    pts.push([months, val]); paidPts.push([months, paid]);
+    max = Math.max(max, val, paid);
+  }
   if (!max) max = 1;
-  const x = function (m) { return P + (W - 2 * P) * (m / months); };
-  const y = function (v) { return H - P - (H - 2 * P) * (v / max); };
+  const x = function (m) { return PL + (W - PL - P) * (m / months); };
+  const y = function (v) { return H - PB - (H - PB - P) * (v / max); };
   const path = function (arr) { return arr.map(function (p, idx) { return (idx ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); };
-  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - P) + ' L' + x(0).toFixed(1) + ' ' + (H - P) + ' Z';
+  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - PB) + ' L' + x(0).toFixed(1) + ' ' + (H - PB) + ' Z';
+  const fmtK = function(v) { return v >= 1000000 ? 'HK$' + (v/1000000).toFixed(1).replace(/\.0$/,'') + 'm' : 'HK$' + Math.round(v/1000) + 'k'; };
+  const axes = [0, max/2, max].map(function(v) {
+      return '<line x1="' + PL + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-P) + '" y2="' + y(v).toFixed(1) + '" stroke="#D3E0DB" stroke-width="1"/>' +
+        '<text x="' + (PL-5) + '" y="' + (y(v)+3).toFixed(1) + '" font-size="9" fill="#4A5A56" text-anchor="end">' + fmtK(v) + '</text>';
+    }).join('') +
+    '<text x="' + x(0) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56">Year 0</text>' +
+    '<text x="' + x(months/2) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="middle">Year ' + Math.round(years/2) + '</text>' +
+    '<text x="' + x(months) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="end">Year ' + years + '</text>';
+  if (!i) { // 0%: illustrative value equals total paid — a single straight line, no shaded "growth"
+    return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="At 0 percent, illustrative value equals total paid">' +
+      axes + '<path d="' + path(paidPts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
+      '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcPaid) + ' = ' + escapeHTML(T().calcValue) + ' (0%)</span></div></div>';
+  }
   return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total paid against illustrative value over time">' +
     '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4D45" stop-opacity=".22"/><stop offset="1" stop-color="#0E4D45" stop-opacity="0"/></linearGradient></defs>' +
-    '<path d="' + area + '" fill="url(#pg)"/>' +
-    '<path d="' + path(paidPts) + '" fill="none" stroke="#C9D6D1" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    axes + '<path d="' + area + '" fill="url(#pg)"/>' +
+    '<path d="' + path(paidPts) + '" fill="none" stroke="#8FA8A0" stroke-width="1.5" stroke-dasharray="4 4"/>' +
     '<path d="' + path(pts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
     '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcValue) + '</span>' +
-    '<span><i style="background:#C9D6D1"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
+    '<span><i style="background:#8FA8A0"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
 }
 
 function renderCover() {
+  setComposer(false);
+  window.__lumioView = 'cover';
   const t = T();
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
     '<button type="button" class="back" id="coverBack">← ' + escapeHTML(H().back) + '</button>' +
@@ -1531,6 +1538,8 @@ function renderCover() {
 }
 
 function renderPremium() {
+  setComposer(false);
+  window.__lumioView = 'premium';
   const t = T();
   thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
     '<button type="button" class="back" id="premBack">← ' + escapeHTML(H().back) + '</button>' +
@@ -1589,7 +1598,13 @@ function applyLang(lang) {
   if (pl && window.LumioLang) pl.textContent = LumioLang.t(lang, 'privacy');
   if (typeof refreshInstallHint === 'function') refreshInstallHint();
   if (policyDoc) document.getElementById('policyInfo').textContent = T().policyLoaded(policyDoc.name, policyDoc.pages);
-  if (!history.length && !thread.querySelector('.history-divider') && thread.querySelectorAll('.msg').length <= 1) renderIntro();
+  if (!history.length && (thread.querySelector('.home') || !thread.querySelector('.msg'))) renderIntro();
+  else if (!history.length && thread.querySelector('.panel')) {
+    const v = window.__lumioView;
+    if (v === 'seller') renderSeller(); else if (v === 'policy') renderPolicy();
+    else if (v === 'ask') renderAsk(); else if (v === 'cover') renderCover();
+    else if (v === 'premium') renderPremium();
+  }
 }
 document.querySelectorAll('.langbar button').forEach(function(b) {
   b.onclick = function() { applyLang(b.dataset.lang); };
@@ -1611,7 +1626,6 @@ document.getElementById('resetBtn').onclick = function() {
 
 /* Policy upload wiring */
 document.getElementById('uploadBtn').onclick = function() {
-  add(T().piiWarning, 'bot', false, { noSave: true });
   document.getElementById('policyFile').click();
 };
 document.getElementById('removePolicyBtn').onclick = function() { clearPolicy(false); };
@@ -1686,6 +1700,62 @@ document.getElementById('policyFile').onchange = function() {
 };
 /* Send a staged attachment: file bubble -> analysing -> answer the typed
    question about the document, or auto-summary when sent with no text. */
+
+const SNAP_LABELS = {
+  en: { title:'Policy Snapshot', guaranteed:'Guaranteed', projected:'Projected / non-guaranteed', paid:'Premiums paid (as stated)', surrender:'Surrender value (as stated)',
+    notFound:'Not found in the pages provided', page:'p.',
+    noCompare:'Surrender-versus-paid comparison cannot be made from the pages provided — one or both figures are missing.',
+    compare:function(sv, pd) { return 'Stated surrender value HK$' + sv.toLocaleString() + ' vs stated premiums paid HK$' + pd.toLocaleString() + ' — difference HK$' + Math.abs(sv - pd).toLocaleString() + (sv > pd ? ' higher' : sv < pd ? ' lower' : ' (equal)') + ', from the figures above only.'; },
+    follow:['What is guaranteed in my policy?','What could I get if I surrender early?','What is excluded?','What should I check next?'] },
+  tc: { title:'保單快照', guaranteed:'保證金額', projected:'預計／非保證金額', paid:'已付保費（如有列明）', surrender:'退保價值（如有列明）',
+    notFound:'所提供頁面未有列明', page:'第',
+    noCompare:'所提供頁面缺少退保價值或已付保費其中一項，無法作比較。',
+    compare:function(sv, pd) { return '列明退保價值 HK$' + sv.toLocaleString() + ' 對列明已付保費 HK$' + pd.toLocaleString() + ' — 相差 HK$' + Math.abs(sv - pd).toLocaleString() + '（只按以上數字）。'; },
+    follow:['我的保單有甚麼是保證的？','提早退保可以取回多少？','有甚麼除外責任？','下一步應該查核甚麼？'] },
+  sc: { title:'保单快照', guaranteed:'保证金额', projected:'预计／非保证金额', paid:'已付保费（如有列明）', surrender:'退保价值（如有列明）',
+    notFound:'所提供页面未有列明', page:'第',
+    noCompare:'所提供页面缺少退保价值或已付保费其中一项，无法作比较。',
+    compare:function(sv, pd) { return '列明退保价值 HK$' + sv.toLocaleString() + ' 对列明已付保费 HK$' + pd.toLocaleString() + ' — 相差 HK$' + Math.abs(sv - pd).toLocaleString() + '（只按以上数字）。'; },
+    follow:['我的保单有什么是保证的？','提早退保可以取回多少？','有什么除外责任？','下一步应该查核什么？'] }
+};
+function snapshotFigure(patterns) {
+  if (!policyDoc) return null;
+  for (const c of policyDoc.chunks) {
+    for (const re of patterns) {
+      const m = c.text.match(re);
+      if (m) {
+        const num = parseFloat(String(m[1]).replace(/,/g, ''));
+        if (isFinite(num) && num > 0) return { value: num, page: c.page };
+      }
+    }
+  }
+  return null;
+}
+function policySnapshotHTML() {
+  const L = SNAP_LABELS[currentLang] || SNAP_LABELS.en;
+  const amt = '(?:HK\\$|HKD|\\$)?\\s*([\\d,]+(?:\\.\\d+)?)';
+  const g = snapshotFigure([new RegExp('guaranteed[^0-9]{0,70}' + amt, 'i'), new RegExp('(?:保證|保证)[^0-9]{0,40}' + amt)]);
+  const pr = snapshotFigure([new RegExp('(?:projected|illustrated|non[- ]guaranteed)[^0-9]{0,70}' + amt, 'i'), new RegExp('(?:預計|预计|非保證|非保证)[^0-9]{0,40}' + amt)]);
+  const pd = snapshotFigure([new RegExp('(?:total premiums? paid|premiums? paid to date|premiums? paid)[^0-9]{0,50}' + amt, 'i'), new RegExp('(?:已付保費|已付保费|累計保費|累计保费)[^0-9]{0,30}' + amt)]);
+  const sv = snapshotFigure([new RegExp('surrender value[^0-9]{0,50}' + amt, 'i'), new RegExp('(?:退保價值|退保价值)[^0-9]{0,30}' + amt)]);
+  const row = function(label, f) {
+    return '<div class="srow"><span>' + escapeHTML(label) + '</span><b>' +
+      (f ? 'HK$' + Math.round(f.value).toLocaleString() + ' (' + L.page + f.page + (currentLang === 'en' ? '' : '頁') + ')' : escapeHTML(L.notFound)) + '</b></div>';
+  };
+  // Surrender guard: compare ONLY when both figures were actually found.
+  const note = (sv && pd) ? L.compare(Math.round(sv.value), Math.round(pd.value)) : L.noCompare;
+  return '<div class="snapshot"><h3>' + escapeHTML(L.title) + '</h3>' +
+    row(L.guaranteed, g) + row(L.projected, pr) + row(L.paid, pd) + row(L.surrender, sv) +
+    '<div class="snote">' + escapeHTML(note) + '</div></div>' +
+    '<div class="followchips">' + L.follow.map(function(q) {
+      return '<button type="button" class="followchip" data-q="' + escapeHTML(q) + '">' + escapeHTML(q) + '</button>';
+    }).join('') + '</div>';
+}
+function bindFollowChips(root) {
+  (root || document).querySelectorAll('.followchip').forEach(function(b) {
+    b.onclick = function() { input.value = b.dataset.q; form.requestSubmit(); };
+  });
+}
 async function sendAttachment(att, rawQuestion) {
   const file = att.file, isImage = att.isImage;
   addFileBubble(file, isImage);
@@ -1710,7 +1780,8 @@ async function sendAttachment(att, rawQuestion) {
     document.getElementById('policyInfo').textContent = T().policyLoaded(doc.name, doc.pages);
     document.getElementById('policyBar').style.display = 'block';
     const ans = await ask(q);
-    bubble.innerHTML = ans;
+    bubble.innerHTML = ans + ((!rawQuestion || SUMMARY_INTENT.test(q)) ? policySnapshotHTML() : '');
+    bindFollowChips(bubble);
     // Privacy: store placeholders only — never the document or its answer.
     saveMessage(T().policyAnswerNotSaved, 'bot', false, 'policy-answer');
     if (!lastSmalltalk) attachFeedback(bubble, q, lastReviewId);
@@ -1732,7 +1803,10 @@ async function sendAttachment(att, rawQuestion) {
   if (params.get('restore') === '1') restoreChat();
   if (params.get('intent') === 'licence') renderSeller();
   if (params.get('intent') === 'ask') renderAsk();
-  // intent=policy / no intent: stay on clean home; user taps Check my policy
+  if (params.get('intent') === 'policy') renderPolicy();
+  if (params.get('intent') === 'cover') renderCover();
+  if (params.get('intent') === 'premium') renderPremium();
+  if (params.get('intent') === 'surrender') { renderAsk(); const c = T().chips[5]; if (c) { input.value = c[1]; form.requestSubmit(); } }
   // Strip one-shot params so a reload is the clean three-choice home.
   try { const u = new URL(location.href); u.searchParams.delete('intent');
     u.searchParams.delete('restore'); window.history.replaceState(null, '', u); } catch (_) {}
