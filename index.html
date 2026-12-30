@@ -82,6 +82,26 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
     footer{padding:26px 0 30px}
     footer .wrap{border-top:1px solid var(--line);padding-top:22px}
   }
+
+/* === iOS Safari scroll-ghosting fix (30 Dec, Chirag video) ===
+   Text double-printed while scrolling: entrance animations, transform
+   transitions, soft shadows and sticky/blur layers force repaints at old
+   and new positions as iOS toolbars collapse. Repaint-safe overrides:
+   no animation/transform motion, no soft shadows, solid backgrounds,
+   solid marker highlight. Leaflet panes/tiles/pins keep their transforms
+   (map breaks without them) — excluded below. */
+html,body{scroll-behavior:auto!important;background:#fff}
+*,*::before,*::after{animation:none!important;transition:none!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;content-visibility:visible!important}
+button:active,.chip:active,.btn:active,.choice:active,.bigbtn:active,button.danger:active,.langbar button:active{transform:none!important}
+.btn:hover{padding-left:2px!important}.btn:hover .arrow{transform:none!important}
+.chip:hover{transform:none!important}
+.msg,.rise,.rise2,.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:none!important;opacity:1!important;transform:none!important}
+.msg.bot .bubble,.trustcard,.chip,.composerBox,#installHint .inner,.dbgcard,.card,.card:hover,.card.sel{box-shadow:none!important}
+.composerBox:focus-within{box-shadow:0 0 0 3px rgba(14,77,69,.14)!important}
+h1 .pico,.lede strong,.home h1 .hl{background:#FFE58A!important;box-shadow:none!important;padding:0 .08em}
+#thread{-webkit-overflow-scrolling:auto!important;scroll-behavior:auto!important}
+header,.composer,.bar{background:#fff}
+@media(max-width:760px){.bar{position:static!important}}
 </style>
 </head>
 <body>

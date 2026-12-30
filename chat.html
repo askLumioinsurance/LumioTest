@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0E4D45">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Lumio">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.svg">
@@ -315,6 +315,28 @@
   .followchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .followchips button{border:1.5px solid var(--jade);color:var(--jade);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
   :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+
+/* === iOS Safari scroll-ghosting fix (30 Dec, Chirag video) ===
+   Text double-printed while scrolling: entrance animations, transform
+   transitions, soft shadows and sticky/blur layers force repaints at old
+   and new positions as iOS toolbars collapse. Repaint-safe overrides:
+   no animation/transform motion, no soft shadows, solid backgrounds,
+   solid marker highlight. Leaflet panes/tiles/pins keep their transforms
+   (map breaks without them) — excluded below. */
+html,body{scroll-behavior:auto!important;background:#fff}
+*,*::before,*::after{animation:none!important;transition:none!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;content-visibility:visible!important}
+button:active,.chip:active,.btn:active,.choice:active,.bigbtn:active,button.danger:active,.langbar button:active{transform:none!important}
+.btn:hover{padding-left:2px!important}.btn:hover .arrow{transform:none!important}
+.chip:hover{transform:none!important}
+.msg,.rise,.rise2,.hero .eyebrow,.hero h1,.hero .lede,.hero .cta{animation:none!important;opacity:1!important;transform:none!important}
+.msg.bot .bubble,.trustcard,.chip,.composerBox,#installHint .inner,.dbgcard,.card,.card:hover,.card.sel{box-shadow:none!important}
+.composerBox:focus-within{box-shadow:0 0 0 3px rgba(14,77,69,.14)!important}
+h1 .pico,.lede strong,.home h1 .hl{background:#FFE58A!important;box-shadow:none!important;padding:0 .08em}
+#thread{-webkit-overflow-scrolling:auto!important;scroll-behavior:auto!important}
+header,.composer,.bar{background:#fff}
+.composer{box-shadow:none!important}
+.analysing .adots span{animation:dots 1.2s infinite!important}
+@media(max-width:760px){.bar{position:static!important}}
 </style>
 </head>
 <body>
@@ -325,12 +347,16 @@
 (function () {
   var vv = window.visualViewport;
   var root = document.documentElement;
+  var lastH = 0;
   function setH() {
     var h = vv ? vv.height : window.innerHeight;
-    if (h) root.style.setProperty('--app-h', h + 'px');
+    /* Only resize the shell on a material change (keyboard / rotation).
+       Resizing on every scroll tick as iOS toolbars collapse forced text
+       repaints at old + new positions — the scroll-ghosting bug. */
+    if (h && Math.abs(h - lastH) > 60) { lastH = h; root.style.setProperty('--app-h', h + 'px'); }
   }
   setH();
-  if (vv) { vv.addEventListener('resize', setH); vv.addEventListener('scroll', setH); }
+  if (vv) { vv.addEventListener('resize', setH); }
   window.addEventListener('resize', setH);
   window.addEventListener('orientationchange', function () { setTimeout(setH, 250); });
 })();
