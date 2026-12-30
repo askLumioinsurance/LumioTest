@@ -294,6 +294,62 @@
   :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
   @media(prefers-reduced-motion:reduce){.home:before{animation:none}.home .choice,.home .also a,.home .also .link{transition:none}}
 </style>
+<style>
+/* --- spacing pass, 30 Dec 2026: rhythm, padding and radius only. No type, colour, copy or layout-structure changes. --- */
+:root{--r-sm:10px;--r-md:14px;--r-lg:20px}
+#thread{padding:14px 14px 12px;gap:12px}
+.bubble{padding:11px 14px;border-radius:var(--r-md)}
+.msg.bot .bubble{border-bottom-left-radius:8px}
+.msg.user .bubble{border-bottom-right-radius:8px}
+.bubble p{margin:0 0 8px}
+.bubble h3{margin:10px 0 4px}
+.bubble ul{margin:6px 0 8px;padding-left:20px}
+.bubble li{margin:4px 0}
+.msg{max-width:min(92%,640px)}
+.timestamp{margin-top:4px;padding:0 8px}
+.meta{margin-top:8px}
+.fb{gap:8px;margin-top:8px}
+.home{padding:28px 22px 24px;border-radius:var(--r-lg)}
+.home h1{margin:10px 0 12px}
+.home .lede{margin-bottom:18px}
+.choices{gap:12px;margin-top:20px}
+.home .choice{padding:16px;border-radius:var(--r-md)}
+.choice span{margin-top:4px}
+.home .also{margin-top:22px;padding-top:18px}
+.home .also h2{margin-bottom:8px}
+.home .also a,.home .also .link{padding:11px 0}
+.home .edu{margin-top:20px}
+.panel{padding:8px 4px}
+.panel h1{margin:6px 0 8px}
+.field{margin-top:18px}
+.field label{margin-bottom:8px}
+.field input{padding:14px}
+.warn{margin-top:22px;padding:15px 17px;border-radius:var(--r-md)}
+.bigbtn{margin-top:20px;padding:16px;border-radius:var(--r-md)}
+.ghostbtn{margin-top:12px;padding:15px;border-radius:var(--r-md)}
+.ticklist{margin-top:18px;gap:10px}
+.ticklist label{padding:14px 15px;gap:12px}
+.mismatch{margin-top:18px}
+.verdict{margin-top:16px}
+.starters2{gap:10px;margin-top:20px}
+.starters2 .chip{padding:14px}
+.calcgrid label{margin:16px 0 8px}
+.calcgrid .row2{gap:12px}
+.calcresult{margin-top:20px;padding:18px;border-radius:var(--r-md)}
+.calcresult b{margin-top:4px}
+.calcresult .sub{margin-top:8px}
+.premchart{margin-top:18px}
+.composerBox{padding:6px;border-radius:24px}
+#input{padding:10px 4px}
+#policyBar{padding:8px 12px 0}
+#policyBar .inner{padding:8px 12px}
+.note{padding:4px 12px calc(6px + env(safe-area-inset-bottom))}
+#disclaimer,#privacyLine{padding:4px 12px}
+.fxbox{margin-top:14px;padding:11px 13px}
+.trustcard{padding:22px 6px 6px}
+.starters{margin-top:16px}
+.chip{padding:12px 10px}
+</style>
 </head>
 <body>
 <header>
