@@ -1211,7 +1211,8 @@ async function ask(q) {
     if (src.general.length) chips += '<span class="srcchip note-chip">' + escapeHTML(T().generalNote) + '</span>';
   }
   let fx = '';
-  const asksFx = /RMB|CNY|USD|US\$|¥|人民幣|人民币|美元|exchange rate|convert|conversion|in yuan|in dollars|匯率|汇率|換算|换算/i.test(q);
+  const fxQ = q.replace(/hong\s*kong\s*dollars?/ig, ' ');
+  const asksFx = /USD|US\$|US dollars?|in dollars|dollars\b|RMB|CNY|yuan|renminbi|¥|人民幣|人民币|美元|exchange rate|convert|conversion|匯率|汇率|換算|换算/i.test(fxQ);
   const policyForeign = !!(policyChunks && policyChunks.length && policyChunks.some(function(c) {
     return /US\$|USD|人民幣|人民币|RMB|CNY|¥/.test(String(c.text || ''));
   }));
