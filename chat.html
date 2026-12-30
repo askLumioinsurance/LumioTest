@@ -264,6 +264,28 @@
   .calcgrid input,.calcgrid select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink2);min-height:48px}
   .calcresult{margin-top:18px;background:var(--mist);border-radius:14px;padding:15px 16px;font-size:14.5px;line-height:1.5}
   .calcresult b{display:block;font-size:23px;margin-top:3px;color:var(--jade);letter-spacing:-.02em}
+  /* App shell: the header and the composer stay pinned, only the thread scrolls.
+     --app-h is kept in sync with the visual viewport (keyboard, iOS toolbars). */
+  html{height:100%}
+  body{height:var(--app-h,100dvh);overflow:hidden}
+  #thread{overscroll-behavior:contain}
+  /* Back lives in the header, so it is always one tap away however far the
+     panel is scrolled. The in-panel copy stays in the DOM (its click handler is
+     reused) but is not shown twice. */
+  .panel .back{display:none}
+  .navback{display:none;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
+    border:1.5px solid rgba(14,77,69,.28);border-radius:999px;background:#fff;color:var(--primary);
+    font-size:17px;line-height:1;cursor:pointer;padding:0}
+  .navback.on{display:inline-flex}
+  .navback:active{opacity:.6}
+  /* Footer: one compact bar, composer then the disclaimer, hairline above. */
+  .composer{padding:6px calc(10px + env(safe-area-inset-right)) 2px calc(10px + env(safe-area-inset-left));box-shadow:0 -1px 0 var(--border)}
+  .note{padding:2px 10px calc(6px + env(safe-area-inset-bottom));font-size:11px}
+  #thread{padding-bottom:18px}
+  /* Header: one clear primary action, not a second language tab. */
+  .newchat{background:var(--jade);border:0;color:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:12.5px;line-height:1.15;min-height:34px;letter-spacing:.01em}
+  .newchat:active{opacity:.85}
+  .hactions{gap:8px}
   .calcresult .sub{font-size:12.5px;color:var(--muted-foreground);margin-top:6px}
   #disclaimerLine{padding-bottom:calc(4px + env(safe-area-inset-bottom));margin-bottom:0}
   #disclaimerLine a{border-bottom:1px solid var(--jade)}
@@ -289,7 +311,25 @@
 </style>
 </head>
 <body>
+<script>
+/* Keep the app shell exactly the height of the visible screen: iOS toolbars and
+   the on-screen keyboard resize the visual viewport, not the layout viewport.
+   Without this the composer floated up with dead space below it. */
+(function () {
+  var vv = window.visualViewport;
+  var root = document.documentElement;
+  function setH() {
+    var h = vv ? vv.height : window.innerHeight;
+    if (h) root.style.setProperty('--app-h', h + 'px');
+  }
+  setH();
+  if (vv) { vv.addEventListener('resize', setH); vv.addEventListener('scroll', setH); }
+  window.addEventListener('resize', setH);
+  window.addEventListener('orientationchange', function () { setTimeout(setH, 250); });
+})();
+</script>
 <header>
+  <button id="navBack" class="navback" type="button" aria-label="Back">←</button>
   <span class="brand"><a class="logo" id="logo" href="./" title="Lumio — home" style="color:#fff;text-decoration:none">Lumio</a><span class="tag" id="tagline">Hong Kong insurance, explained plainly</span></span>
   <span class="hactions">
     <span class="langbar" role="group" aria-label="Language">
@@ -304,7 +344,7 @@
 <div id="installHint"><div class="inner"><span class="grow" id="installText"></span><button type="button" id="installBtn">Install</button><button type="button" id="installDismiss" aria-label="Dismiss">✕</button></div></div>
 <div id="thread" aria-live="polite" aria-relevant="additions" role="log"></div>
 <div id="policyBar"><div class="inner"><span id="policyInfo"></span><button id="removePolicyBtn" type="button">Remove</button></div></div>
-<form class="composer" id="form"><div class="composerBox">
+<form class="composer" id="form" onsubmit="return false"><div class="composerBox">
   <div id="attachPreview" aria-live="polite"></div>
   <div class="inner">
     <button type="button" class="upload" id="uploadBtn" aria-label="Upload policy PDF or image" title="Upload policy PDF or image">+</button>
@@ -1875,10 +1915,35 @@ async function sendAttachment(att, rawQuestion) {
   if (params.get('intent') === 'policy') renderPolicy();
   if (params.get('intent') === 'cover') renderCover();
   if (params.get('intent') === 'premium') renderPremium();
-  if (params.get('intent') === 'surrender') { renderAsk(); const c = T().chips[5]; if (c) { input.value = c[1]; form.requestSubmit(); } }
+  if (params.get('intent') === 'surrender') {
+    renderAsk();
+    // Ask the surrender question for them, but only after the submit handler is
+    // wired: this block runs before form.onsubmit is assigned, and a native
+    // submit reloads to a bare chat.html, so the question was silently lost.
+    setTimeout(function () {
+      const c = T().chips[5];
+      if (!c || typeof form.onsubmit !== 'function') return;
+      input.value = c[1];
+      form.requestSubmit();
+    }, 80);
+  }
   // Strip one-shot params so a reload is the clean three-choice home.
   try { const u = new URL(location.href); u.searchParams.delete('intent');
     u.searchParams.delete('restore'); window.history.replaceState(null, '', u); } catch (_) {}
+})();
+
+/* One Back control, in the header: whenever the current view has a panel with a
+   back button, the header arrow does the same thing, so it never scrolls away. */
+(function navBackSync() {
+  const nb = document.getElementById('navBack');
+  if (!nb) return;
+  function sync() {
+    const b = thread.querySelector('.back');
+    if (b) { nb.classList.add('on'); nb.onclick = function () { b.click(); }; }
+    else { nb.classList.remove('on'); nb.onclick = null; }
+  }
+  sync();
+  new MutationObserver(sync).observe(thread, { childList: true, subtree: true });
 })();
 
 function classifyError(err) {
