@@ -1310,9 +1310,13 @@ function setComposer(show){document.getElementById('form').style.display=show?''
 /* Back: return to where the person came from. If they arrived from the landing
    page (chat.html?intent=…), Back goes back to the landing page — that is the
    "main page" they came from. Inside the app it returns to the home panel. */
-var arrivedWithIntent = /[?&]intent=/.test(location.search);
+var cameFromLanding = /[?&]intent=/.test(location.search);
+/* Once they use the app's own home panel, Back returns to that panel, not the landing. */
+document.addEventListener('click', function (e) {
+  try { if (cameFromLanding && e.target && e.target.closest && e.target.closest('.home')) cameFromLanding = false; } catch (err) {}
+}, true);
 function goBackTo() {
-  if (arrivedWithIntent) { location.assign('./'); return; }
+  if (cameFromLanding) { location.assign('./'); return; }
   renderIntro();
 }
 /* Every view opens at its top, keyboard closed, so nothing lands half-scrolled. */
@@ -1322,7 +1326,6 @@ function queueTop() {
   requestAnimationFrame(go); setTimeout(go, 90);
 }
 function renderIntro() {
-  arrivedWithIntent = false;
   window.__lumioView = 'intro'; setComposer(true); queueTop();
   const h = H();
   const prev = hasPreviousChat() ? PREV_LABEL[currentLang] || PREV_LABEL.en : null;
