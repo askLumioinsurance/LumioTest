@@ -183,5 +183,6 @@ function render(){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));render()});
 ['q','district','type'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+['district','type'].forEach(id=>document.getElementById(id).addEventListener('change',render));
 render();
 </script></body></html>

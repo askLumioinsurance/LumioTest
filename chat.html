@@ -486,7 +486,7 @@ const STRINGS = {
     calcCoverHow: 'How this works',
     calcCoverHow1: 'The multiple is a rule of thumb, not a measured need. It is roughly how many years of your income the cover would replace. Which multiple fits depends on your mortgage, dependants, savings and what you want the cover to do, and that is your call, not ours. An insurer or adviser will use their own version of the same idea.',
     calcCoverHow2: 'The result is your income \u00d7 the multiple, minus the life cover you already hold (employer group life, mortgage cover, existing policies). It does not add debts, school fees or funeral costs, so add those yourself if they matter. A number here is a starting point for a conversation, not a target to buy.',
-    calcCoverYears: 'That target is about {n} years of your income; your existing cover is about {m} years.',
+    calcCoverYears: 'That figure is about {n} years of your income; your existing cover is about {m} years.',
     copy: 'Copy details', copied: 'Copied',
     verdictAll: 'Your four checks appear to match. Lumio has not independently verified this agent. Confirm with the insurer using its official contacts.',
     verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
@@ -528,7 +528,7 @@ const STRINGS = {
     calcCoverHow: '這個數字怎樣來',
     calcCoverHow1: '倍數是經驗法則，不是量度出來的實際需要。它大約代表保障相當於你多少年的收入。哪個倍數合適，取決於你的按揭、供養人數、儲蓄，以及你希望保障做到甚麼，這由你決定。保險公司或中介會用他們自己的一套。',
     calcCoverHow2: '結果是你的收入 × 倍數，減去你已持有的壽險保障（公司團體壽險、按揭保險、現有保單）。未計債務、學費或殮葬費，如對你有關請自行加上。這裡的數字是討論的起點，不是要你買到的目標。',
-    calcCoverYears: '這個目標約等於你 {n} 年的收入；你現有的保障約等於 {m} 年。',
+    calcCoverYears: '這個數字約等於你 {n} 年的收入；你現有的保障約等於 {m} 年。',
     copy: '複製資料', copied: '已複製',
     verdictAll: '你的四項查核似乎吻合。Lumio 並未獨立核實這位代理。請用保險公司的官方聯絡方式確認。',
     verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
@@ -570,7 +570,7 @@ const STRINGS = {
     calcCoverHow: '这个数字怎样来',
     calcCoverHow1: '倍数是经验法则，不是量度出来的实际需要。它大约代表保障相当于你多少年的收入。哪个倍数合适，取决于你的按揭、供养人数、储蓄，以及你希望保障做到什么，这由您决定。保险公司或中介会用他们自己的一套。',
     calcCoverHow2: '结果是你的收入 × 倍数，减去你已持有的人寿保障（公司团体寿险、按揭保险、现有保单）。未计债务、学费或殓葬费，如对你有关请自行加上。这里的数字是讨论的起点，不是要你买到的目标。',
-    calcCoverYears: '这个目标约等于你 {n} 年的收入；你现有的保障约等于 {m} 年。',
+    calcCoverYears: '这个数字约等于你 {n} 年的收入；你现有的保障约等于 {m} 年。',
     copy: '复制资料', copied: '已复制',
     verdictAll: '你的四项查核似乎吻合。Lumio 并未独立核实这位代理。请用保险公司的官方联系方式确认。',
     verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
@@ -1192,7 +1192,7 @@ async function ask(q) {
     return /US\$|USD|人民幣|人民币|RMB|CNY|¥/.test(String(c.text || ''));
   }));
   const fxRelevant = asksFx || policyForeign;
-  if (fxRelevant && !document.getElementById('fxBox')) fx = fxHTML(hkdAmounts(plain));
+  if (fxRelevant && !document.getElementById('fxBox')) fx = fxHTML(hkdAmounts(plain, policyChunks));
   const trans = (currentLang !== 'en' && window.LumioLang)
     ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
   const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
@@ -1219,9 +1219,12 @@ let fxRates = null;
 let fxAmounts = [];
 /* The figures the answer is actually talking about, so a request for another
    currency converts those and not an unrelated placeholder amount. */
-function hkdAmounts(text){
+function hkdAmounts(text, policyChunks){
   const out=[];const re=/HK\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)/g;let m;
   while((m=re.exec(String(text||'')))){const v=parseFloat(m[1].replace(/,/g,''));if(v>0&&out.indexOf(v)<0)out.push(v);}
+  /* Only the person's own figures: with no document attached there is nothing of
+     theirs to convert, so the box offers the amount field and no rows. */
+  if(!(policyChunks && policyChunks.length)) return [];
   return out.slice(0,4);
 }
 function fxNum(n){return n.toLocaleString(undefined,{maximumFractionDigits:0});}
@@ -1280,7 +1283,7 @@ const HOME = {
     tickHead:'I checked against the official register:',
     tickName:'I checked — the name matches', tickLic:'I checked — the licence number matches',
     tickActive:'I checked — the licence is currently active', tickCo:'I checked — the company matches',
-    shotNote:'Register screenshot: it is read on your device like a policy photo; only the text needed to answer is sent. Do not upload ID or passport pages.',
+    shotNote:'Register screenshot: it is read on your device like a policy photo, but the text needed to answer goes to DeepSeek, an AI company outside Hong Kong, and cannot be deleted afterwards. Do not upload ID or passport pages.',
     openReg:'Open the official register',
     mismatch:'<b>Something doesn\u2019t match? Don\u2019t pay yet.</b> Ask the company directly, using contact details from its official website.',
     uploadShot:'Upload a screenshot to read together',
@@ -1305,7 +1308,7 @@ const HOME = {
     tickHead:'我已對照官方登記冊查核：',
     tickName:'我查過 — 姓名吻合', tickLic:'我查過 — 牌照號碼吻合',
     tickActive:'我查過 — 牌照現正有效', tickCo:'我查過 — 公司吻合',
-    shotNote:'登記冊截圖：與保單相片一樣在你的裝置上讀取；只有作答所需的文字會傳送。不要上載身份證或護照頁面。',
+    shotNote:'登記冊截圖：與保單相片一樣在你的裝置上讀取，但作答所需的文字會傳送至香港境外的 AI 公司 DeepSeek，傳送後無法刪除。不要上載身份證或護照頁面。',
     openReg:'打開官方登記冊',
     mismatch:'<b>有不吻合？先不要付款。</b>用公司官方網站的聯絡資料，直接向公司查詢。',
     uploadShot:'上載截圖，一起查看',
@@ -1330,7 +1333,7 @@ const HOME = {
     tickHead:'我已对照官方登记册查核：',
     tickName:'我查过 — 姓名吻合', tickLic:'我查过 — 牌照号码吻合',
     tickActive:'我查过 — 牌照现正有效', tickCo:'我查过 — 公司吻合',
-    shotNote:'登记册截图：与保单照片一样在你的设备上读取；只有作答所需的文字会传送。不要上传身份证或护照页面。',
+    shotNote:'登记册截图：与保单照片一样在你的设备上读取，但作答所需的文字会传送至香港境外的 AI 公司 DeepSeek，传送后无法删除。不要上传身份证或护照页面。',
     openReg:'打开官方登记册',
     mismatch:'<b>有不吻合？先不要付款。</b>用公司官方网站的联系资料，直接向公司查询。',
     uploadShot:'上传截图，一起看',
@@ -1701,7 +1704,8 @@ function renderAttachPreview() {
   box.innerHTML = '<div class="attachCard">' + visual +
     '<div><div class="aname">' + escapeHTML(f.name) + '</div>' +
     '<div class="ameta">' + (pendingAttachment.isImage ? 'Image' : 'PDF') + ' · ' + fmtSize(f.size) + '</div></div>' +
-    '<button type="button" class="attachX" id="attachRemove" aria-label="' + escapeHTML(T().remove) + '">✕</button></div>';
+    '<button type="button" class="attachX" id="attachRemove" aria-label="' + escapeHTML(T().remove) + '">✕</button></div>' +
+    '<div class="warn" style="margin-top:8px;font-size:12px;line-height:1.45">' + escapeHTML(T().piiWarning) + '</div>';
   box.className = 'show';
   document.getElementById('attachRemove').onclick = function() { clearPendingAttachment(); input.focus(); };
 }

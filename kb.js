@@ -3902,8 +3902,8 @@ const KB = [
 "sources": "S1", 
 "q": "Must I sign a Hong Kong policy in Hong Kong?", 
 "a": "Mainland visitors buying Hong Kong insurance should complete the application and signing in Hong Kong, with a licensed Hong Kong intermediary, and pay the insurer directly. Soliciting or selling Hong Kong policies inside the mainland by unlicensed persons is illegal there, and a policy arranged through illegal channels can create claim and enforcement problems later. Keep evidence of where you signed, such as travel records, as insurers may ask.", 
-"q_tc": "買香港保單係咪一定要喺香港簽？", 
-"q_sc": "买香港保单系咪一定要喺香港签？"
+"q_tc": "購買香港保單是否一定要在香港簽署？", 
+"q_sc": "购买香港保单是否一定要在香港签署？"
 }, 
 {
 "id": "NRC-06", 
