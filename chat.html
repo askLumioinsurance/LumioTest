@@ -470,9 +470,11 @@ const STRINGS = {
     disclaimer: 'Education only, not personal advice.',
     tagline: 'Check before you sign', trustH: 'Check before you sign', badges: ['Your file stays on your phone. Only the text needed to answer is sent.','EN · 繁體 · 简体'], thanks: 'Thanks for the feedback.', installHint: 'Add Lumio to your Home Screen for one-tap access — it also works offline for the guide shell.', installBtn: 'Add', installIos: 'Add Lumio to your Home Screen: tap Share, then “Add to Home Screen”.',
     uploadTitle: 'Upload policy PDF or image', askDoc: 'Ask about this document…',
-    piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat.',
+    piiWarning: 'Before uploading: do not upload ID/passport pages. The file stays on your device; only the relevant text is sent to answer your question, and it is cleared when you remove it or start a new chat. Answers about the document are not saved: the chat shows a \u201cnot saved for privacy\u201d placeholder where the answer was.',
     policyLoaded: function(name, pages) { return '' + name + ' · ' + pages + ' pages · ask me about your policy'; },
-    greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document as a Policy Snapshot: what it is, guaranteed figures, projected or non-guaranteed figures (labelled as not guaranteed), premiums paid if stated, surrender value if stated, exclusions or conditions, and what to check next. Cite the page for every figure. Never claim surrender value exceeds premiums paid unless both figures are stated and the arithmetic supports it.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
+    greet: '¡Hola! I\u2019m Señor Pico Ask me anything about Hong Kong insurance — VHIS, helper, travel, life, critical illness — or tap + to upload your policy PDF or a photo of it and I\u2019ll explain it in plain language.', whoami: 'I\u2019m Señor Pico, your friendly guide inside Lumio. I explain Hong Kong insurance in plain language (EN · 繁體 · 简体) and can read your uploaded policy PDF or photo — education only, I never sell or recommend products.', thanksReply: '¡De nada! Happy to help. Anything else about your cover?', bye: '¡Hasta luego! Come back any time — and keep that policy safe.', analysing: 'Wait a moment, I\u2019m analysing your document', analysingImage: 'Wait a moment, I\u2019m reading your image (OCR runs on your device; first time may take a while)', summaryQ: 'Analyse my document as a Policy Snapshot: what it is, guaranteed figures, projected or non-guaranteed figures (labelled as not guaranteed), premiums paid if stated, surrender value if stated, exclusions or conditions, and what to check next. Cite the page for every figure. Never claim surrender value exceeds premiums paid unless both figures are stated and the arithmetic supports it.', unsupported: 'Please upload a PDF, JPG or PNG file.', ocrFail: 'I could not read enough text from that image. Try a clearer, straight-on photo with good light, or upload the digital PDF.', remove: 'Remove', historyRestored: 'Previous chat restored', historyNote: 'Saved on this device only · documents are not saved', documentNotSaved: 'Document uploaded — document not saved for privacy. Upload it again to ask about it.', policyAnswerNotSaved: 'Policy answer not saved for privacy.', clearHistoryConfirm: 'Start a new chat? Your saved chat history on this device will be cleared.',
+    ncTitle: 'Start a new chat?', ncBody: 'Your current conversation and attached policy will be cleared from this device.', ncCancel: 'Cancel', ncGo: 'Start new chat',
+    verdictThree: 'Three checks completed. Company not checked. Lumio has not independently verified this agent \u2014 confirm with the insurer using its official contacts.', clearHistory: 'Clear saved chat', policyRemoved: 'Policy removed. Its text has been cleared from this chat.',
     scanned: 'This PDF looks scanned — I could not read text from it. Please upload the insurer\u2019s digital PDF instead. (Tip: upload a clear photo/screenshot of each page as JPG/PNG and I will OCR it.)',
     pdfError: 'I could not open that PDF. If it is password-protected, unlock it first, then try again.',
     tooBig: 'That file is too large (max 25MB / 150 pages).',
@@ -517,9 +519,11 @@ const STRINGS = {
     disclaimer: '只作教育用途，並非個人化建議。',
     tagline: '簽字前，先查一查', trustH: '簽字前，先查一查', badges: ['你的檔案只留在你的手機。只有作答所需的文字會傳送。','EN · 繁體 · 简体'], thanks: '多謝你的意見。', installHint: '將 Lumio 加到主畫面，一撳即開，離線亦可開啟指南介面。', installBtn: '加入', installIos: '將 Lumio 加到主畫面：撳「分享」，再選「加入主畫面」。',
     uploadTitle: '上載保單 PDF 或圖片', askDoc: '就呢份文件提問…',
-    piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。',
+    piiWarning: '上載前請注意：不要上載身份證／護照頁面。PDF 只會留在你的裝置，只有相關頁面的文字會傳送以作答；移除保單或開始新對話時會即時清除。文件的答覆不會儲存：對話中會以「為保障私隱未儲存」的佔位提示代替答案。',
     policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 頁 · 可以就你的保單提問'; },
-    greet: '¡Hola! 我係 Señor Pico 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 + 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
+    greet: '¡Hola! 我係 Señor Pico 香港保險任何問題都可以問我——自願醫保、外傭、旅遊、人壽、危疾——或者撳 + 上載你的保單 PDF 或相片，我會用淺白語言講解。', whoami: '我係 Señor Pico，Lumio 入面的友善嚮導。我用淺白語言（EN · 繁體 · 简体）講解香港保險，亦可閱讀你上載的保單 PDF 或相片——只作教育用途，絕不銷售或推薦產品。', thanksReply: '¡De nada! 幫到你就好。仲有其他保障問題嗎？', bye: '¡Hasta luego! 隨時返嚟搵我，保單記得收好。🌶️', analysing: '請稍等，我正在分析你的文件', analysingImage: '請稍等，我正在辨識你的圖片（OCR 在你的裝置上運行，首次可能需時較久）', summaryQ: '分析我的文件，給我重要詳情：這是甚麼、關鍵數字、保障、除外責任或條件，以及下一步要查核甚麼。', unsupported: '請上載 PDF、JPG 或 PNG 檔案。', ocrFail: '無法從圖片讀取足夠文字。請試清楚、正面的相片（光線充足），或上載電子版 PDF。', remove: '移除', historyRestored: '已還原之前的對話', historyNote: '只儲存在此裝置 · 文件不會被儲存', documentNotSaved: '已上載文件 — 為保障私隱，文件不會被儲存。如要提問請重新上載。', policyAnswerNotSaved: '為保障私隱，保單答覆不會被儲存。', clearHistoryConfirm: '開始新對話？此裝置上已儲存的對話紀錄將會清除。',
+    ncTitle: '開始新對話？', ncBody: '目前的對話和已附加的保單會從此裝置清除。', ncCancel: '取消', ncGo: '開始新對話',
+    verdictThree: '已完成三項查核，公司未查核。Lumio 並未獨立核實此代理人——請用保險公司官方聯絡資料再確認。', clearHistory: '清除已儲存對話', policyRemoved: '保單已移除，其文字已從本次對話清除。',
     scanned: '這份 PDF 似乎是掃描檔，我無法讀取文字。請改為上載保險公司提供的電子版 PDF。（相片／掃描辨識功能稍後推出。）',
     pdfError: '無法開啟這份 PDF。如檔案設有密碼，請先解除密碼再試。',
     tooBig: '檔案太大（上限 25MB／150 頁）。',
@@ -564,9 +568,11 @@ const STRINGS = {
     disclaimer: '只作教育用途，并非个人化建议。',
     tagline: '签字前，先查一查', trustH: '签字前，先查一查', badges: ['你的文件只留在你的手机。只有作答所需的文字会传送。','EN · 繁體 · 简体'], thanks: '谢谢你的意见。', installHint: '将 Lumio 添加到主屏幕，一点即开，离线也可打开指南界面。', installBtn: '添加', installIos: '将 Lumio 添加到主屏幕：点“分享”，再选“添加到主屏幕”。',
     uploadTitle: '上传保单 PDF 或图片', askDoc: '就这份文件提问…',
-    piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。',
+    piiWarning: '上传前请注意：不要上传身份证／护照页面。PDF 只会留在你的设备，只有相关页面的文字会传送以作答；移除保单或开始新对话时会即时清除。文件的答复不会储存：对话中会以「为保障隐私未储存」的占位提示代替答案。',
     policyLoaded: function(name, pages) { return '' + name + ' · 共 ' + pages + ' 页 · 可以就你的保单提问'; },
-    greet: '¡Hola! 我是 Señor Pico 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 + 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
+    greet: '¡Hola! 我是 Señor Pico 香港保险任何问题都可以问我——自愿医保、外佣、旅游、人寿、重疾——或者点 + 上传你的保单 PDF 或照片，我会用通俗语言讲解。', whoami: '我是 Señor Pico，Lumio 里的友善向导。我用通俗语言（EN · 繁體 · 简体）讲解香港保险，也可以阅读你上传的保单 PDF 或照片——只作教育用途，绝不销售或推荐产品。', thanksReply: '¡De nada! 帮到你就好。还有其他保障问题吗？', bye: '¡Hasta luego! 随时回来找我，保单记得收好。🌶️', analysing: '请稍等，我正在分析你的文件', analysingImage: '请稍等，我正在识别你的图片（OCR 在你的设备上运行，首次可能需时较久）', summaryQ: '分析我的文件，给我重要详情：这是什么、关键数字、保障、除外责任或条件，以及下一步要查核什么。', unsupported: '请上传 PDF、JPG 或 PNG 文件。', ocrFail: '无法从图片读取足够文字。请试清晰、正面的照片（光线充足），或上传电子版 PDF。', remove: '移除', historyRestored: '已恢复之前的对话', historyNote: '只储存在此设备 · 文件不会被储存', documentNotSaved: '已上传文件 — 为保障隐私，文件不会被储存。如要提问请重新上传。', policyAnswerNotSaved: '为保障隐私，保单答复不会被储存。', clearHistoryConfirm: '开始新对话？此设备上已储存的对话记录将会清除。',
+    ncTitle: '开始新对话？', ncBody: '当前的对话和已附加的保单会从此设备清除。', ncCancel: '取消', ncGo: '开始新对话',
+    verdictThree: '已完成三项查核，公司未查核。Lumio 并未独立核实此代理人——请用保险公司官方联络资料再确认。', clearHistory: '清除已储存对话', policyRemoved: '保单已移除，其文字已从本次对话清除。',
     scanned: '这份 PDF 似乎是扫描件，我无法读取文字。请改为上传保险公司提供的电子版 PDF。（照片／扫描识别功能稍后推出。）',
     pdfError: '无法打开这份 PDF。如文件设有密码，请先解除密码再试。',
     tooBig: '文件太大（上限 25MB／150 页）。',
@@ -1205,8 +1211,11 @@ async function ask(q) {
     if (src.general.length) chips += '<span class="srcchip note-chip">' + escapeHTML(T().generalNote) + '</span>';
   }
   let fx = '';
-  const fxRelevant = /RMB|CNY|USD|US\$|¥|人民幣|人民币|美元|exchange rate|convert|in yuan|in dollars|匯率|汇率|換算|换算/i.test(q) ||
-    (/premium|surrender|claim amount|保費|保费|退保|索償金額|索赔金额/i.test(q) && /HK\$[\d,]+/.test(plain));
+  const asksFx = /RMB|CNY|USD|US\$|¥|人民幣|人民币|美元|exchange rate|convert|conversion|in yuan|in dollars|匯率|汇率|換算|换算/i.test(q);
+  const policyForeign = !!(policyChunks && policyChunks.length && policyChunks.some(function(c) {
+    return /US\$|USD|人民幣|人民币|RMB|CNY|¥/.test(String(c.text || ''));
+  }));
+  const fxRelevant = asksFx || policyForeign;
   if (fxRelevant && !document.getElementById('fxAmt')) fx = fxHTML();
   const trans = (currentLang !== 'en' && window.LumioLang)
     ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
@@ -1403,12 +1412,11 @@ function renderPolicy() {
     '<h1>' + escapeHTML(h.policy) + '</h1><p class="sub">' + escapeHTML(h.policySub) + '</p>' +
     '<div class="warn" style="border-color:var(--border)">' + escapeHTML(T().piiWarning) + '</div>' +
     '<div id="dropZone" role="button" tabindex="0" style="margin-top:16px;border:2px dashed var(--jade);border-radius:16px;padding:26px 16px;text-align:center;background:var(--mist);cursor:pointer"><b>' + escapeHTML(h.policySub) + '</b><div class="sub" style="margin-top:4px">PDF, JPG or PNG</div></div>' +
-    '<button type="button" class="bigbtn" id="policyUpload">' + escapeHTML(h.policySub) + ' →</button>' +
     '</div></div>';
   document.getElementById('policyBack').onclick = goBackTo;
-  document.getElementById('policyUpload').onclick = function() { document.getElementById('policyFile').click(); };
   const dz = document.getElementById('dropZone');
   dz.onclick = function() { document.getElementById('policyFile').click(); };
+  dz.onkeydown = function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('policyFile').click(); } };
   dz.ondragover = function(e) { e.preventDefault(); dz.style.background = '#DCEDE7'; };
   dz.ondragleave = function() { dz.style.background = 'var(--mist)'; };
   dz.ondrop = function(e) {
@@ -1469,7 +1477,7 @@ function renderSellerResult(name, licence, company) {
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickName) + '</span></label>' +
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickLic) + '</span></label>' +
       '<label><input type="checkbox"><span>' + escapeHTML(h.tickActive) + '</span></label>' +
-      '<label><input type="checkbox"><span>' + escapeHTML(h.tickCo) + '</span></label>' +
+      (company ? '<label><input type="checkbox"><span>' + escapeHTML(h.tickCo) + '</span></label>' : '') +
     '</div>' +
     '<div class="verdict" id="sellerVerdict" role="status" aria-live="polite"></div>' +
     '<p class="mismatch">' + h.mismatch + '</p>' +
@@ -1488,9 +1496,11 @@ function renderSellerResult(name, licence, company) {
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.ticklist input'));
   const updateVerdict = function() {
     const n = boxes.filter(function(b) { return b.checked; }).length;
+    const total = boxes.length;
     const el = document.getElementById('sellerVerdict');
-    el.textContent = n === 4 ? T().verdictAll : T().verdictSome;
-    el.className = 'verdict ' + (n === 4 ? 'ok' : 'warn');
+    const all = n === total;
+    el.textContent = !all ? T().verdictSome : (total === 4 ? T().verdictAll : T().verdictThree);
+    el.className = 'verdict ' + (all ? 'ok' : 'warn');
   };
   boxes.forEach(function(b) { b.addEventListener('change', updateVerdict); });
   const copyBtn = document.getElementById('copySeller');
@@ -1718,19 +1728,42 @@ function applyLang(lang) {
 document.querySelectorAll('.langbar button').forEach(function(b) {
   b.onclick = function() { applyLang(b.dataset.lang); };
 });
+function confirmNewChat(onGo) {
+  const s = T();
+  const wrap = document.createElement('div');
+  wrap.id = 'ncOverlay';
+  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(10,25,22,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px';
+  wrap.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="ncTitle" aria-describedby="ncBody" style="background:#fff;border-radius:18px;max-width:340px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.28)">' +
+    '<h2 id="ncTitle" style="margin:0 0 8px;font-size:18px;line-height:1.25">' + escapeHTML(s.ncTitle || 'Start a new chat?') + '</h2>' +
+    '<p id="ncBody" style="margin:0 0 18px;color:var(--muted-foreground);font-size:14px;line-height:1.45">' + escapeHTML(s.ncBody || 'Your current conversation and attached policy will be cleared from this device.') + '</p>' +
+    '<div style="display:flex;gap:10px">' +
+      '<button type="button" class="ghostbtn" id="ncCancel" style="flex:1;margin:0">' + escapeHTML(s.ncCancel || 'Cancel') + '</button>' +
+      '<button type="button" class="bigbtn" id="ncGo" style="flex:1;margin:0">' + escapeHTML(s.ncGo || 'Start new chat') + '</button>' +
+    '</div></div>';
+  document.body.appendChild(wrap);
+  const onKey = function(e) { if (e.key === 'Escape') close(); };
+  function close() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); document.removeEventListener('keydown', onKey); }
+  document.addEventListener('keydown', onKey);
+  wrap.addEventListener('click', function(e) { if (e.target === wrap) close(); });
+  document.getElementById('ncCancel').onclick = close;
+  document.getElementById('ncGo').onclick = function() { close(); onGo(); };
+  setTimeout(function() { const b = document.getElementById('ncCancel'); if (b) b.focus(); }, 30);
+}
 document.getElementById('resetBtn').onclick = function() {
   const saved = chatLoad();
-  if ((saved && saved.messages.length) || history.length) {
-    if (!window.confirm(T().clearHistoryConfirm || 'Start a new chat? Your saved chat history on this device will be cleared.')) return;
-  }
-  clearSavedChat();
-  chatRestored = false; chatSessionActive = false;
-  if (typeof clearPendingAttachment === 'function') clearPendingAttachment();
-  history.length = 0;
-  currentTopic = '';
-  clearPolicy(true);
-  renderIntro();
-  input.focus();
+  const hasWork = !!(saved && saved.messages.length) || history.length > 0 || !!policyDoc || !!pendingAttachment;
+  const doReset = function() {
+    clearSavedChat();
+    chatRestored = false; chatSessionActive = false;
+    if (typeof clearPendingAttachment === 'function') clearPendingAttachment();
+    history.length = 0;
+    currentTopic = '';
+    clearPolicy(true);
+    renderIntro();
+    input.focus();
+  };
+  if (hasWork) { confirmNewChat(doReset); return; }
+  doReset();
 };
 
 /* Policy upload wiring */
