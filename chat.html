@@ -1192,7 +1192,7 @@ async function ask(q) {
     return /US\$|USD|人民幣|人民币|RMB|CNY|¥/.test(String(c.text || ''));
   }));
   const fxRelevant = asksFx || policyForeign;
-  if (fxRelevant && !document.getElementById('fxBox')) fx = fxHTML(hkdAmounts(plain, policyChunks));
+  if (fxRelevant && !document.getElementById('fxBox')) fx = fxHTML(hkdAmounts(plain, policyDoc && policyDoc.chunks));
   const trans = (currentLang !== 'en' && window.LumioLang)
     ? '<div class="transnote">' + escapeHTML(LumioLang.t(currentLang, 'transNote')) + '</div>' : '';
   const out = formatAnswer(plain) + trans + fx + (chips ? '<div class="meta">' + chips + '</div>' : '');
