@@ -70,6 +70,18 @@ footer{padding:22px 0 calc(10px + env(safe-area-inset-bottom));color:var(--muted
 footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-size:18px;margin-bottom:5px}
 @media(max-width:520px){.lede{margin-left:0}.row:nth-child(odd){margin-left:0}.example{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* Desktop: the 720px column stays the measure, and the chrome aligns to it instead of running edge to edge. */
+  @media(min-width:820px){
+    header{padding:24px 0 0;border-bottom:0}
+    header .wrap{border-bottom:3px double var(--plum);padding-bottom:14px}
+    .hero{padding:44px 0 6px}
+    section{padding:44px 0 0}
+    .lede{max-width:34em}
+    .section-note{max-width:38em}
+    .row p{max-width:40em}
+    footer{padding:26px 0 30px}
+    footer .wrap{border-top:1px solid var(--line);padding-top:22px}
+  }
 </style>
 </head>
 <body>

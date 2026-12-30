@@ -101,6 +101,13 @@
   .analysing .adots span:nth-child(2){animation-delay:.2s}
   .analysing .adots span:nth-child(3){animation-delay:.4s}
   @media(max-width:520px){.msg{max-width:94%}.msg.intro{max-width:100%}}
+  /* Desktop: the app column keeps its 720px measure; header and composer align to it, and the home panel fills it. */
+  @media(min-width:820px){
+    header{padding-left:calc((100% - 720px)/2 + 10px);padding-right:calc((100% - 720px)/2 + 10px)}
+    .composer{padding-left:calc((100% - 720px)/2);padding-right:calc((100% - 720px)/2)}
+    .msg.intro{max-width:100%;width:100%}
+    .msg{max-width:min(88%,660px)}
+  }
   @media(max-width:520px){.tag{display:none}}@media(max-width:380px){.tag{display:none}.chip{padding:9px 10px}.trustcard{padding:14px}.trustcard h1{font-size:20px}}
   #installHint{display:none;flex:none;max-width:720px;margin:0 auto;width:100%;padding:10px 16px 0}
   #installHint .inner{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow)}

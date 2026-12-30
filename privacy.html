@@ -39,6 +39,15 @@ button.danger:active{transform:scale(.99)}
 footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--plum)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* Desktop: same 720px measure, chrome aligned to the column, and room above the title. */
+  @media(min-width:820px){
+    header{padding:24px 0 0;border-bottom:0}
+    header .wrap{border-bottom:3px double var(--plum);padding-bottom:14px}
+    main{padding-top:40px;padding-bottom:48px}
+    .lede{max-width:34em}
+    footer{border-top:0;padding-top:0}
+    footer .wrap{border-top:1px solid var(--line);padding-top:24px}
+  }
 body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang HK",sans-serif;font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
 .wrap{max-width:720px;padding:0 24px}
 h1{font-size:clamp(34px,8vw,46px);letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}
