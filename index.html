@@ -126,6 +126,7 @@ footer .flogo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-s
     <nav class="cta" style="margin-top:14px" aria-label="Quick tools">
       <a class="btn" id="ctaSurrender" href="chat.html?intent=surrender"><span><span data-i="ctaSurrender">What can I get back if I cancel early?</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn" id="ctaCover" href="chat.html?intent=cover"><span><span data-i="ctaCover">Cover check</span><span class="sub" data-i="ctaCoverSub">Illustrative arithmetic, formula shown</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" id="ctaPremium" href="chat.html?intent=premium"><span><span data-i="ctaPremium">Premium illustration</span><span class="sub" data-i="ctaPremiumSub">What you pay, against an assumed return</span></span><span class="arrow" aria-hidden="true">→</span></a>
     </nav>
   </section>
   <section aria-label="Who is Señor Pico" style="padding:34px 0 6px">
@@ -181,7 +182,7 @@ const STRINGS = {
     exH: 'How a check sounds',
     exQ: '“Seller says he’s licensed, licence IA12345, extra rebate if I sign today.”',
     exA: 'Let’s check him together — two minutes, on the official register. <span class="flag">Red flag already:</span> rebates are illegal in Hong Kong insurance, and signing must happen in Hong Kong. Screenshot the register result and I’ll read it with you.',
-    quickH: 'Quick tools', ctaSurrender: 'What can I get back if I cancel early?', ctaCover: 'Cover check', ctaCoverSub: 'Illustrative arithmetic, formula shown',
+    quickH: 'Quick tools', ctaSurrender: 'What can I get back if I cancel early?', ctaCover: 'Cover check', ctaCoverSub: 'Illustrative arithmetic, formula shown', ctaPremium: 'Premium illustration', ctaPremiumSub: 'What you pay, against an assumed return',
     picoH: 'Who is Señor Pico?',
     picoP: 'Señor Pico is the guide inside Lumio. He explains Hong Kong insurance in plain words, helps you check an agent against the official register, and reads your own policy document with you. <strong>Independent insurance education. No selling. No commissions.</strong> Pico earns nothing if you buy, and never recommends a product or insurer.',
     trustH: 'Pico’s rules',
@@ -215,7 +216,7 @@ const STRINGS = {
     exH: '查核的過程',
     exQ: '「銷售人員表示已持牌，牌照 IA12345，今日簽約有額外回佣。」',
     exA: '我們一起查核——只需兩分鐘，到官方登記冊。<span class="flag">已經出現警號：</span>香港保險回佣屬違法，簽單必須在香港境內進行。請把登記冊結果截圖給我，我會與你一起查看。',
-    quickH: '快速工具', ctaSurrender: '提早取消可以取回多少？', ctaCover: '保障需要試算', ctaCoverSub: '示意算術，顯示算式',
+    quickH: '快速工具', ctaSurrender: '提早取消可以取回多少？', ctaCover: '保障需要試算', ctaCoverSub: '示意算術，顯示算式', ctaPremium: '保費示意', ctaPremiumSub: '你付的錢，對比假設回報',
     picoH: '誰是 Señor Pico？',
     picoP: 'Señor Pico 是 Lumio 內的嚮導。它以淺白語言說明香港保險，協助你對照官方登記冊查核代理，並與你一起查看你自己的保單。<strong>獨立保險教育。不銷售。不收佣金。</strong>無論你購買與否，Pico 都不會賺取分毫，亦永不推薦任何產品或保險公司。',
     trustH: 'Pico 的原則',
@@ -249,7 +250,7 @@ const STRINGS = {
     exH: '查核是怎样的',
     exQ: '“销售说他持牌，牌照 IA12345，今天签有额外返佣。”',
     exA: '一起查他——两分钟，去官方登记册。<span class="flag">已经有红旗：</span>香港保险返佣是违法的，签单必须在香港境内。把登记册结果截图给我，我和你一起看。',
-    quickH: '快速工具', ctaSurrender: '提早取消可以取回多少？', ctaCover: '保障需要试算', ctaCoverSub: '示意算术，显示算式',
+    quickH: '快速工具', ctaSurrender: '提早取消可以取回多少？', ctaCover: '保障需要试算', ctaCoverSub: '示意算术，显示算式', ctaPremium: '保费示意', ctaPremiumSub: '你付的钱，对比假设回报',
     picoH: '谁是 Señor Pico？',
     picoP: 'Señor Pico 是 Lumio 里的向导。他用通俗语言讲解香港保险，帮你对照官方登记册查核代理，并和你一起看你自己的保单。<strong>独立保险教育。不销售。不收佣金。</strong>您买不买，Pico 都不赚钱，也永不推荐产品或保险公司。',
     trustH: 'Pico 的原则',
@@ -290,6 +291,7 @@ function applyLang(lang) {
   document.getElementById('ctaClinics').href = 'clinics.html?lang=' + lang;
   document.getElementById('ctaSurrender').href = 'chat.html?intent=surrender&lang=' + lang;
   document.getElementById('ctaCover').href = 'chat.html?intent=cover&lang=' + lang;
+  document.getElementById('ctaPremium').href = 'chat.html?intent=premium&lang=' + lang;
   if (window.LumioLang) LumioLang.set(lang);
   try { localStorage.setItem('lumioLandingLang', lang); } catch (_) {}
 }

@@ -299,6 +299,10 @@
   @media(max-width:520px){.calcgrid .row2{grid-template-columns:1fr}}
   /* Chat home stays jade editorial (dark glow removed 30 Dec — Chirag bug video) */
   .calcresult b{font-variant-numeric:tabular-nums}
+  .premchart{margin-top:14px}
+  .premchart svg{width:100%;height:auto;display:block}
+  .premchart .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted-foreground);margin-top:6px}
+  .premchart .legend i{display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle}
   .explain{margin-top:18px;border-top:1px solid var(--border);padding-top:14px}
   .explain h2{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground)}
   .explain p{font-size:14px;line-height:1.55;color:var(--ink2);margin-top:8px}
@@ -494,6 +498,10 @@ const STRINGS = {
     calcCoverHow1: 'The multiple is a rule of thumb, not a measured need. It is roughly how many years of your income the cover would replace. Which multiple fits depends on your mortgage, dependants, savings and what you want the cover to do, and that is your call, not ours. An insurer or adviser will use their own version of the same idea.',
     calcCoverHow2: 'The result is your income \u00d7 the multiple, minus the life cover you already hold (employer group life, mortgage cover, existing policies). It does not add debts, school fees or funeral costs, so add those yourself if they matter. A number here is a starting point for a conversation, not a target to buy.',
     calcCoverYears: 'That figure is about {n} years of your income; your existing cover is about {m} years.',
+    calcPremium: 'Premium illustration', calcPremiumSub: 'What you pay, against an assumed return',
+    calcMonthly: 'Monthly premium (HK$)', calcYears: 'Years paying', calcRate: 'Assumed yearly return',
+    calcPaid: 'Total paid', calcValue: 'Illustrative value at the end',
+    calcPremFormula: '{m} \u00d7 12 \u00d7 {y} years = {paid} paid. If it grew {r}% a year, compounded monthly: {value}. Growth is assumed, not promised.',
     copy: 'Copy details', copied: 'Copied',
     verdictAll: 'Your four checks appear to match. Lumio has not independently verified this agent. Confirm with the insurer using its official contacts.',
     verdictSome: 'Something does not match. Do not pay. Ask the company using the contact details on its official site.',
@@ -536,6 +544,10 @@ const STRINGS = {
     calcCoverHow1: '倍數是經驗法則，不是量度出來的實際需要。它大約代表保障相當於你多少年的收入。哪個倍數合適，取決於你的按揭、供養人數、儲蓄，以及你希望保障做到甚麼，這由你決定。保險公司或中介會用他們自己的一套。',
     calcCoverHow2: '結果是你的收入 × 倍數，減去你已持有的壽險保障（公司團體壽險、按揭保險、現有保單）。未計債務、學費或殮葬費，如對你有關請自行加上。這裡的數字是討論的起點，不是要你買到的目標。',
     calcCoverYears: '這個數字約等於你 {n} 年的收入；你現有的保障約等於 {m} 年。',
+    calcPremium: '保費示意', calcPremiumSub: '你付的錢，對比假設回報',
+    calcMonthly: '每月保費（港幣）', calcYears: '供款年數', calcRate: '假設年回報',
+    calcPaid: '總供款', calcValue: '期末示意價值',
+    calcPremFormula: '{m} \u00d7 12 \u00d7 {y} 年 = 已付 {paid}。如每年增長 {r}%，按月複息：{value}。增長只是假設，並非保證。',
     copy: '複製資料', copied: '已複製',
     verdictAll: '你的四項查核似乎吻合。Lumio 並未獨立核實這位代理。請用保險公司的官方聯絡方式確認。',
     verdictSome: '有不吻合。請勿付款。用公司官方網站的聯絡資料直接查詢。',
@@ -578,6 +590,10 @@ const STRINGS = {
     calcCoverHow1: '倍数是经验法则，不是量度出来的实际需要。它大约代表保障相当于你多少年的收入。哪个倍数合适，取决于你的按揭、供养人数、储蓄，以及你希望保障做到什么，这由您决定。保险公司或中介会用他们自己的一套。',
     calcCoverHow2: '结果是你的收入 × 倍数，减去你已持有的人寿保障（公司团体寿险、按揭保险、现有保单）。未计债务、学费或殓葬费，如对你有关请自行加上。这里的数字是讨论的起点，不是要你买到的目标。',
     calcCoverYears: '这个数字约等于你 {n} 年的收入；你现有的保障约等于 {m} 年。',
+    calcPremium: '保费示意', calcPremiumSub: '你付的钱，对比假设回报',
+    calcMonthly: '每月保费（港币）', calcYears: '供款年数', calcRate: '假设年回报',
+    calcPaid: '总供款', calcValue: '期末示意价值',
+    calcPremFormula: '{m} \u00d7 12 \u00d7 {y} 年 = 已付 {paid}。如每年增长 {r}%，按月复息：{value}。增长只是假设，并非保证。',
     copy: '复制资料', copied: '已复制',
     verdictAll: '你的四项查核似乎吻合。Lumio 并未独立核实这位代理。请用保险公司的官方联系方式确认。',
     verdictSome: '有不吻合。请勿付款。用公司官方网站的联系资料直接查询。',
@@ -1387,6 +1403,7 @@ function renderIntro() {
     '</div>' +
     '<div class="also"><h2>' + escapeHTML(h.quick || h.also) + '</h2>' +
       '<button type="button" class="link" id="alsoCover">' + escapeHTML(T().calcCover) + ' →</button>' +
+      '<button type="button" class="link" id="alsoPremium">' + escapeHTML(T().calcPremium) + ' →</button>' +
       '<a href="clinics.html?lang=' + currentLang + '">' + escapeHTML(h.clinic) + ' →</a>' +
     '</div>' +
     (prev ? '<div style="margin-top:14px"><button type="button" class="link" id="prevChat" style="background:none;border:0;font:inherit;cursor:pointer;color:var(--muted-foreground);font-size:13.5px;padding:6px 2px;text-decoration:underline">' +
@@ -1399,6 +1416,7 @@ function renderIntro() {
   document.getElementById('choicePolicy').onclick = renderPolicy;
   document.getElementById('choiceAsk').onclick = renderAsk;
   document.getElementById('alsoCover').onclick = renderCover;
+  document.getElementById('alsoPremium').onclick = renderPremium;
 }
 function renderPolicy() {
   setComposer(false);
@@ -1515,9 +1533,9 @@ function renderAsk() {
   window.__lumioView = 'ask'; setComposer(true); queueTop();
   const h = H();
   const GROUPS = {
-    en: [['Everyday cover', [0,1,3]], ['Claims & checks', [5,8]]],
-    tc: [['日常保障', [0,1,3]], ['索償與查核', [5,8]]],
-    sc: [['日常保障', [0,1,3]], ['理赔与查核', [5,8]]]
+    en: [['Everyday cover', [0,1,2,3]], ['Life, savings & risk', [4,7]], ['Claims & checks', [5,6,8]]],
+    tc: [['日常保障', [0,1,2,3]], ['人壽、儲蓄與風險', [4,7]], ['索償與查核', [5,6,8]]],
+    sc: [['日常保障', [0,1,2,3]], ['人寿、储蓄与风险', [4,7]], ['理赔与查核', [5,6,8]]]
   };
   const chipBtn = function(c) {
     return '<button class="chip" data-q="' + escapeHTML(c[1]) + '"><b>' + escapeHTML(c[0]) + '</b><span>' + escapeHTML(c[1]) + '</span></button>';
@@ -1595,6 +1613,99 @@ function renderCover() {
   calc();
 }
 
+function premiumChart(monthly, years, rate) {
+  const W = 320, H = 118, P = 6, PL = 52, PB = 18;
+  const pts = [];
+  const paidPts = [];
+  const months = Math.max(1, Math.round(years * 12));
+  const i = rate / 12;
+  let max = 0;
+  const step = Math.max(1, Math.round(months / 24));
+  for (let m = 0; m <= months; m += step) {
+    const paid = monthly * m;
+    const val = i > 0 ? monthly * ((Math.pow(1 + i, m) - 1) / i) : paid;
+    pts.push([m, val]); paidPts.push([m, paid]);
+    max = Math.max(max, val, paid);
+  }
+  if (pts[pts.length - 1][0] !== months) { // always end exactly at the final month
+    const paid = monthly * months;
+    const val = i > 0 ? monthly * ((Math.pow(1 + i, months) - 1) / i) : paid;
+    pts.push([months, val]); paidPts.push([months, paid]);
+    max = Math.max(max, val, paid);
+  }
+  if (!max) max = 1;
+  const x = function (m) { return PL + (W - PL - P) * (m / months); };
+  const y = function (v) { return H - PB - (H - PB - P) * (v / max); };
+  const path = function (arr) { return arr.map(function (p, idx) { return (idx ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); };
+  const area = path(pts) + ' L' + x(months).toFixed(1) + ' ' + (H - PB) + ' L' + x(0).toFixed(1) + ' ' + (H - PB) + ' Z';
+  const fmtK = function(v) { return v >= 1000000 ? 'HK$' + (v/1000000).toFixed(1).replace(/\.0$/,'') + 'm' : 'HK$' + Math.round(v/1000) + 'k'; };
+  const axes = [0, max/2, max].map(function(v) {
+      return '<line x1="' + PL + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-P) + '" y2="' + y(v).toFixed(1) + '" stroke="#D3E0DB" stroke-width="1"/>' +
+        '<text x="' + (PL-5) + '" y="' + (y(v)+3).toFixed(1) + '" font-size="9" fill="#4A5A56" text-anchor="end">' + fmtK(v) + '</text>';
+    }).join('') +
+    '<text x="' + x(0) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56">' + (currentLang === 'en' ? 'Year 0' : '第 0 年') + '</text>' +
+    '<text x="' + x(months/2) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="middle">' + (currentLang === 'en' ? 'Year ' + Math.round(years/2) : '第 ' + Math.round(years/2) + ' 年') + '</text>' +
+    '<text x="' + x(months) + '" y="' + (H-4) + '" font-size="9" fill="#4A5A56" text-anchor="end">' + (currentLang === 'en' ? 'Year ' + years : '第 ' + years + ' 年') + '</text>';
+  if (!i) { // 0%: illustrative value equals total paid — a single straight line, no shaded "growth"
+    return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="At 0 percent, illustrative value equals total paid">' +
+      axes + '<path d="' + path(paidPts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
+      '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcPaid) + ' = ' + escapeHTML(T().calcValue) + ' (0%)</span></div></div>';
+  }
+  return '<div class="premchart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total paid against illustrative value over time">' +
+    '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E4D45" stop-opacity=".22"/><stop offset="1" stop-color="#0E4D45" stop-opacity="0"/></linearGradient></defs>' +
+    axes + '<path d="' + area + '" fill="url(#pg)"/>' +
+    '<path d="' + path(paidPts) + '" fill="none" stroke="#8FA8A0" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    '<path d="' + path(pts) + '" fill="none" stroke="#0E4D45" stroke-width="2" stroke-linejoin="round"/>' +
+    '</svg><div class="legend"><span><i style="background:#0E4D45"></i>' + escapeHTML(T().calcValue) + '</span>' +
+    '<span><i style="background:#8FA8A0"></i>' + escapeHTML(T().calcPaid) + '</span></div></div>';
+}
+
+function renderPremium() {
+  setComposer(false);
+  window.__lumioView = 'premium'; queueTop();
+  const t = T();
+  thread.innerHTML = '<div class="msg bot intro" style="max-width:100%"><div class="panel rise">' +
+    '<button type="button" class="back" id="premBack">← ' + escapeHTML(H().back) + '</button>' +
+    '<h1>' + escapeHTML(t.calcPremium) + '</h1><p class="sub">' + escapeHTML(t.calcPremiumSub) + '</p>' +
+    '<div class="calcgrid">' +
+      '<div class="row2">' +
+        '<div><label for="pmMonthly">' + escapeHTML(t.calcMonthly) + '</label>' +
+        '<input id="pmMonthly" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>' +
+        '<div><label for="pmYears">' + escapeHTML(t.calcYears) + '</label>' +
+        '<input id="pmYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="10"></div>' +
+      '</div>' +
+      '<label for="pmRate">' + escapeHTML(t.calcRate) + '</label>' +
+      '<select id="pmRate"><option value="0">0%</option><option value="0.02">2%</option><option value="0.04" selected>4%</option><option value="0.06">6%</option></select>' +
+    '</div>' +
+    '<div class="calcresult" id="pmOut" role="status" aria-live="polite"></div>' +
+    '<p class="sub" style="margin-top:14px">' + escapeHTML(t.calcNote) + '</p>' +
+    '</div></div>';
+  const money = function(n) { return 'HK$' + Math.round(n).toLocaleString(); };
+  const calc = function() {
+    const m = Math.max(0, Number(document.getElementById('pmMonthly').value) || 0);
+    const y = Math.min(40, Math.max(1, Number(document.getElementById('pmYears').value) || 1));
+    const r = Number(document.getElementById('pmRate').value) || 0;
+    const paid = m * 12 * y;
+    const months = y * 12;
+    const i = r / 12;
+    const value = i > 0 ? m * ((Math.pow(1 + i, months) - 1) / i) : paid;
+    const formula = t.calcPremFormula
+      .replace('{m}', money(m)).replace('{y}', y).replace('{paid}', money(paid))
+      .replace('{r}', Math.round(r * 100)).replace('{value}', money(value));
+    document.getElementById('pmOut').innerHTML =
+      '<div>' + escapeHTML(t.calcPaid) + '<b>' + money(paid) + '</b></div>' +
+      '<div style="margin-top:10px">' + escapeHTML(t.calcValue) + '<b>' + money(value) + '</b>' +
+       '<div class="sub">' + escapeHTML(formula) + '</div>' +
+      premiumChart(m, y, r) + '</div>';
+  };
+  document.getElementById('premBack').onclick = goBackTo;
+  ['pmMonthly', 'pmYears', 'pmRate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+}
+
 function applyLang(lang) {
   currentLang = lang;
   if (window.LumioLang) LumioLang.set(lang);
@@ -1618,6 +1729,7 @@ function applyLang(lang) {
     const v = window.__lumioView;
     if (v === 'seller') renderSeller(); else if (v === 'policy') renderPolicy();
     else if (v === 'ask') renderAsk(); else if (v === 'cover') renderCover();
+    else if (v === 'premium') renderPremium();
   }
 }
 document.querySelectorAll('.langbar button').forEach(function(b) {
@@ -1843,6 +1955,7 @@ async function sendAttachment(att, rawQuestion) {
   if (params.get('intent') === 'ask') renderAsk();
   if (params.get('intent') === 'policy') renderPolicy();
   if (params.get('intent') === 'cover') renderCover();
+  if (params.get('intent') === 'premium') renderPremium();
   if (params.get('intent') === 'surrender') {
     renderAsk();
     // Ask the surrender question for them, but only after the submit handler is
